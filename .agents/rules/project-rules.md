@@ -41,3 +41,9 @@ Siga estas regras rigorosamente em todas as alterações de código, componentes
   - **Recomendação automática após alterações:** sempre que uma tarefa criar, editar ou remover arquivos no repositório, identifique o **contexto atual da solicitação** (e os arquivos modificados) e inclua ao final da resposta uma **sugestão de mensagem de commit** pronta para uso.
   - Se a entrega envolver contextos distintos, sugira commits separados indicando quais arquivos pertencem a cada um.
   - Apenas **recomende** os commits — nunca execute `git commit` automaticamente sem solicitação explícita do usuário.
+
+### 6.1. Padrão de Branches
+- Use nomes descritivos em inglês no formato `tipo/escopo-descritivo` (ex.: `feat/store-persistence`, `fix/search-bug`, `refactor/ui-theme`).
+- Considere `main` (produção) e `dev` (desenvolvimento) como branches protegidas — não commite implementações diretamente nelas.
+- Ao finalizar alterações, verifique a branch atual (`git branch --show-current`). Se estiver em `main`, `dev` ou em uma branch incompatível com o escopo da tarefa, inclua na recomendação final o comando para criar a nova branch adequada (`git checkout -b tipo/escopo-descritivo`) junto com a(s) mensagem(ns) de commit.
+- Apenas **recomende** a criação da branch — nunca execute `git checkout` ou `git switch` automaticamente sem solicitação explícita do usuário.
