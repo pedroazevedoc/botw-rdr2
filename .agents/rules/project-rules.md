@@ -30,3 +30,14 @@ Siga estas regras rigorosamente em todas as alterações de código, componentes
 - Construa a interface priorizando componentes do **`shadcn/ui`** e ícones do **`lucide-react`**, estilizados com tokens CSS/Tailwind do tema **Wheeler, Rawson & Co.**
 - Toda nova tela ou componente deve funcionar perfeitamente tanto no **Tema Catálogo (Claro)** quanto no **Tema Noturno (Escuro)**, mantendo contraste legível.
 - Projete pensando em uso **mobile-first** e **segundo monitor** (layout limpo, cliques rápidos para incrementar/marcar peles sem modais desnecessários).
+
+## 6. Padrão de Commits e Sugestão Automática
+- Siga o padrão **Conventional Commits** no formato `tipo(escopo): descrição` (escopo opcional, mas recomendado):
+  - **Tipos:** `feat` (nova funcionalidade), `fix` (correção de bug), `refactor` (refatoração sem mudar comportamento), `style` (ajustes visuais/CSS/formatação), `docs` (documentação), `test` (testes), `perf` (performance), `build` (build/dependências) e `chore` (tarefas de manutenção, configs, skills e regras).
+  - **Escopo:** área ou módulo afetado em `kebab-case` (ex.: `ui`, `store`, `data`, `i18n`, `search`, `hunting-list`, `theme`, `skills`, `rules`, `docs`).
+  - **Descrição:** em **português**, iniciando com letra minúscula, direta e objetiva (no presente/imperativo), sem ponto final.
+    - Exemplos: `feat(store): adiciona persistência do inventário de peles via zustand`, `chore(skills): mescla e atualiza a skill documentation-writer`.
+  - **Atomicidade:** prefira commits pequenos e coesos; evite misturar mudanças de contextos distintos no mesmo commit.
+  - **Recomendação automática após alterações:** sempre que uma tarefa criar, editar ou remover arquivos no repositório, identifique o **contexto atual da solicitação** (e os arquivos modificados) e inclua ao final da resposta uma **sugestão de mensagem de commit** pronta para uso.
+  - Se a entrega envolver contextos distintos, sugira commits separados indicando quais arquivos pertencem a cada um.
+  - Apenas **recomende** os commits — nunca execute `git commit` automaticamente sem solicitação explícita do usuário.
