@@ -93,14 +93,33 @@
   "catalogPage": {
     "title": "Catálogo por Vendedor",
     "description": "Filtre receitas e acompanhe ingredientes necessários para o Pearson, Armadilheiro e Receptador.",
-    "comingSoonTitle": "Dados e persistência chegam na Fase 2",
-    "comingSoonDescription": "Aqui você poderá marcar receitas fabricadas e acompanhar cada ingrediente necessário por vendedor."
+    "progressSummary": "{completed} de {total} fabricados",
+    "markCrafted": "Marcar fabricado",
+    "unmarkCrafted": "Desmarcar fabricado",
+    "readyToCraft": "Pronto para fabricar",
+    "prerequisitesPending": "Requer receitas anteriores",
+    "inHorseShort": "{count} no cavalo",
+    "vendorComingSoonTitle": "Catálogo em expansão (Fase 4)",
+    "vendorComingSoonDescription": "As receitas completas do Armadilheiro e do Receptador serão adicionadas na Fase 4 do roadmap."
   },
   "huntingListPage": {
     "title": "Lista de Caça Consolidada",
     "description": "Visão reversa com tudo o que ainda falta caçar, o que está no cavalo e o que já foi entregue.",
-    "comingSoonTitle": "Cálculo da Visão Reversa chega na Fase 2",
-    "comingSoonDescription": "Este painel consolidará automaticamente todos os materiais pendentes entre Pearson, Armadilheiro e Receptador."
+    "summaryToHunt": "Unidades para caçar",
+    "summaryInInventory": "No inventário / cavalo",
+    "summaryReadyDelivered": "Materiais entregues",
+    "remainingToHuntLabel": "Falta caçar",
+    "inInventoryLabel": "No cavalo",
+    "deliveredLabel": "Entregue",
+    "deliverOne": "Entregar",
+    "deliverFromHorseAria": "Transferir 1 do cavalo para {vendor}",
+    "increaseInventoryAria": "Adicionar 1 ao inventário",
+    "decreaseInventoryAria": "Remover 1 do inventário",
+    "increaseDeliveredAria": "Adicionar 1 entregue para {vendor}",
+    "decreaseDeliveredAria": "Remover 1 entregue para {vendor}",
+    "usedInRecipes": "{count, plural, =1 {1 receita pendente} other {# receitas pendentes}}",
+    "allDoneTitle": "Nenhum material pendente",
+    "allDoneDescription": "Todas as receitas cadastradas já foram marcadas como fabricadas."
   },
   "footer": {
     "disclaimer": "Projeto independente de fã para Red Dead Redemption 2 (Modo História). Progresso salvo localmente no navegador."
