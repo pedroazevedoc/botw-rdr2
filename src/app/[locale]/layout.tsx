@@ -9,6 +9,13 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import "../globals.css";
 
+const THEME_CONFIG = {
+  attribute: "class" as const,
+  defaultTheme: "system",
+  enableSystem: true,
+  disableTransitionOnChange: true,
+};
+
 const playfairDisplay = Playfair_Display({
   variable: "--font-editorial",
   subsets: ["latin"],
@@ -68,12 +75,7 @@ export default async function LocaleLayout({
       className={`${playfairDisplay.variable} ${sourceSans3.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <ThemeProvider {...THEME_CONFIG}>
           <NextIntlClientProvider>
             <SiteHeader />
             <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6 sm:px-6 sm:py-8">
