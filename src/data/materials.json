@@ -1,0 +1,702 @@
+[
+  {
+    "id": "perfect-deer-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Cervo",
+      "en": "Perfect Deer Pelt"
+    },
+    "animal": {
+      "pt": "Cervo-de-Cauda-Branca",
+      "en": "Whitetail Deer"
+    },
+    "aliases": {
+      "pt": ["veado", "cervo", "corça"],
+      "en": ["whitetail", "doe", "deer"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "The Heartlands (New Hanover), Scarlett Meadows e Big Valley",
+      "en": "The Heartlands (New Hanover), Scarlett Meadows, and Big Valley"
+    }
+  },
+  {
+    "id": "perfect-buck-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Gamo",
+      "en": "Perfect Buck Pelt"
+    },
+    "animal": {
+      "pt": "Gamo-de-Cauda-Branca",
+      "en": "Whitetail Buck"
+    },
+    "aliases": {
+      "pt": ["gamo", "cervo macho", "veado macho"],
+      "en": ["whitetail buck", "stag", "male deer"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "Big Valley (West Elizabeth) e florestas de New Hanover",
+      "en": "Big Valley (West Elizabeth) and New Hanover forests"
+    }
+  },
+  {
+    "id": "perfect-elk-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Uapiti",
+      "en": "Perfect Elk Pelt"
+    },
+    "animal": {
+      "pt": "Uapiti",
+      "en": "Rocky Mountain Elk"
+    },
+    "aliases": {
+      "pt": ["alce americano", "uapiti", "cervo grande"],
+      "en": ["bull elk", "cow elk", "elk"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Melhorada",
+      "en": "Rifle or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "Cumberland Forest, Grizzlies East e Big Valley",
+      "en": "Cumberland Forest, Grizzlies East, and Big Valley"
+    }
+  },
+  {
+    "id": "perfect-badger-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Texugo",
+      "en": "Perfect Badger Pelt"
+    },
+    "animal": {
+      "pt": "Texugo-Americano",
+      "en": "American Badger"
+    },
+    "aliases": {
+      "pt": ["texugo"],
+      "en": ["badger"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Bolger Glade, Scarlett Meadows e Riggs Station (melhor à noite)",
+      "en": "Bolger Glade, Scarlett Meadows, and Riggs Station (best at night)"
+    }
+  },
+  {
+    "id": "perfect-squirrel-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Esquilo",
+      "en": "Perfect Squirrel Pelt"
+    },
+    "animal": {
+      "pt": "Esquilo",
+      "en": "Squirrel"
+    },
+    "aliases": {
+      "pt": ["esquilo cinzento", "esquilo vermelho", "esquilo preto"],
+      "en": ["gray squirrel", "red squirrel", "black squirrel"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Arco com Flecha para Caça Pequena",
+      "en": "Bow with Small Game Arrow"
+    },
+    "region": {
+      "pt": "Florestas de Lemoyne, New Hanover e West Elizabeth",
+      "en": "Forests across Lemoyne, New Hanover, and West Elizabeth"
+    }
+  },
+  {
+    "id": "perfect-panther-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Pantera",
+      "en": "Perfect Panther Pelt"
+    },
+    "animal": {
+      "pt": "Pantera",
+      "en": "Panther"
+    },
+    "aliases": {
+      "pt": ["pantera da florida", "felino"],
+      "en": ["florida panther", "panther"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Melhorada",
+      "en": "Rifle or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "Floresta ao sul de Braithwaite Manor (Old Harry Fen, Lemoyne)",
+      "en": "Forest south of Braithwaite Manor (Old Harry Fen, Lemoyne)"
+    }
+  },
+  {
+    "id": "perfect-bison-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Bisão",
+      "en": "Perfect Bison Pelt"
+    },
+    "animal": {
+      "pt": "Bisão-Americano",
+      "en": "American Bison"
+    },
+    "aliases": {
+      "pt": ["búfalo", "bisão"],
+      "en": ["buffalo", "bison"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Melhorada",
+      "en": "Rifle or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "The Heartlands (oeste de Emerald Ranch) e Great Plains",
+      "en": "The Heartlands (west of Emerald Ranch) and Great Plains"
+    }
+  },
+  {
+    "id": "perfect-raccoon-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Guaxinim",
+      "en": "Perfect Raccoon Pelt"
+    },
+    "animal": {
+      "pt": "Guaxinim",
+      "en": "North American Raccoon"
+    },
+    "aliases": {
+      "pt": ["guaxinim"],
+      "en": ["raccoon"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Margens de rios em Lemoyne e New Hanover (ativo à noite)",
+      "en": "Riverbanks in Lemoyne and New Hanover (active at night)"
+    }
+  },
+  {
+    "id": "perfect-boar-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Javali",
+      "en": "Perfect Boar Pelt"
+    },
+    "animal": {
+      "pt": "Javali",
+      "en": "Wild Boar"
+    },
+    "aliases": {
+      "pt": ["porco selvagem", "javali"],
+      "en": ["wild boar", "hog"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "Bluewater Marsh, Scarlett Meadows e Big Valley",
+      "en": "Bluewater Marsh, Scarlett Meadows, and Big Valley"
+    }
+  },
+  {
+    "id": "perfect-iguana-skin",
+    "name": {
+      "pt": "Couro Perfeito de Iguana",
+      "en": "Perfect Iguana Skin"
+    },
+    "animal": {
+      "pt": "Iguana-Verde",
+      "en": "Green Iguana"
+    },
+    "aliases": {
+      "pt": ["iguana", "lagarto"],
+      "en": ["iguana", "green iguana"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Ilhas de Flat Iron Lake (oeste de Clemens Point)",
+      "en": "Islands in Flat Iron Lake (west of Clemens Point)"
+    }
+  },
+  {
+    "id": "perfect-beaver-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Castor",
+      "en": "Perfect Beaver Pelt"
+    },
+    "animal": {
+      "pt": "Castor-Norte-Americano",
+      "en": "North American Beaver"
+    },
+    "aliases": {
+      "pt": ["castor"],
+      "en": ["beaver"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Lago Owanjila (oeste de Strawberry) e Rio Kamassa",
+      "en": "Lake Owanjila (west of Strawberry) and Kamassa River"
+    }
+  },
+  {
+    "id": "perfect-rabbit-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Coelho",
+      "en": "Perfect Rabbit Pelt"
+    },
+    "animal": {
+      "pt": "Coelho-de-Cauda-Preta",
+      "en": "Black-Tailed Jackrabbit"
+    },
+    "aliases": {
+      "pt": ["lebre", "coelho"],
+      "en": ["jackrabbit", "rabbit", "hare"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Comum em todo o mapa (especialmente The Heartlands e Scarlett Meadows)",
+      "en": "Common across the map (especially The Heartlands and Scarlett Meadows)"
+    }
+  },
+  {
+    "id": "perfect-cougar-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Suçuarana",
+      "en": "Perfect Cougar Pelt"
+    },
+    "animal": {
+      "pt": "Suçuarana",
+      "en": "Cougar"
+    },
+    "aliases": {
+      "pt": ["puma", "onça-parda", "suçuarana"],
+      "en": ["mountain lion", "puma", "cougar"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Melhorada",
+      "en": "Rifle or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "Oeste de Big Valley (perto do Armadilheiro) e norte de Annesburg",
+      "en": "West of Big Valley (near the Trapper) and north of Annesburg"
+    }
+  },
+  {
+    "id": "perfect-wolf-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Lobo",
+      "en": "Perfect Wolf Pelt"
+    },
+    "animal": {
+      "pt": "Lobo",
+      "en": "Gray Wolf / Timber Wolf"
+    },
+    "aliases": {
+      "pt": ["lobo cinzento", "lobo da madeira", "lobo"],
+      "en": ["gray wolf", "timber wolf", "wolf"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "Ambarino, Cumberland Forest e norte de Big Valley",
+      "en": "Ambarino, Cumberland Forest, and northern Big Valley"
+    }
+  },
+  {
+    "id": "perfect-alligator-skin",
+    "name": {
+      "pt": "Couro Perfeito de Jacaré",
+      "en": "Perfect Alligator Skin"
+    },
+    "animal": {
+      "pt": "Jacaré-Americano",
+      "en": "American Alligator"
+    },
+    "aliases": {
+      "pt": ["jacaré", "crocodilo"],
+      "en": ["gator", "alligator"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle (tiro na cabeça) ou Arco com Flecha Melhorada",
+      "en": "Rifle (headshot) or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "Bayou Nwa e Bluewater Marsh (Lemoyne)",
+      "en": "Bayou Nwa and Bluewater Marsh (Lemoyne)"
+    }
+  },
+  {
+    "id": "perfect-ram-carcass",
+    "name": {
+      "pt": "Carcaça Perfeita de Carneiro",
+      "en": "Perfect Ram Carcass"
+    },
+    "animal": {
+      "pt": "Carneiro-Selvagem",
+      "en": "Sierra Nevada / Rocky Mountain Bighorn Ram"
+    },
+    "aliases": {
+      "pt": ["carneiro", "carneiro selvagem", "carcaça de carneiro"],
+      "en": ["bighorn ram", "ram carcass", "ram"]
+    },
+    "quality": "perfect",
+    "deliveryType": "carcass",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "Grizzlies West, Cattail Pond e norte de Big Valley",
+      "en": "Grizzlies West, Cattail Pond, and northern Big Valley"
+    }
+  },
+  {
+    "id": "perfect-ox-hide",
+    "name": {
+      "pt": "Couro Perfeito de Boi",
+      "en": "Perfect Ox Hide"
+    },
+    "animal": {
+      "pt": "Boi",
+      "en": "Angus / Devon Ox"
+    },
+    "aliases": {
+      "pt": ["boi", "gado"],
+      "en": ["ox", "angus ox", "devon ox"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Melhorada",
+      "en": "Rifle or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "Emerald Ranch, Guthrie Farm e Carmody Dell",
+      "en": "Emerald Ranch, Guthrie Farm, and Carmody Dell"
+    }
+  },
+  {
+    "id": "perfect-pronghorn-hide",
+    "name": {
+      "pt": "Couro Perfeito de Antilocapra",
+      "en": "Perfect Pronghorn Hide"
+    },
+    "animal": {
+      "pt": "Antilocapra",
+      "en": "American Pronghorn"
+    },
+    "aliases": {
+      "pt": ["antílope", "antilocapra"],
+      "en": ["pronghorn", "antelope"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "The Heartlands (New Hanover) e Big Valley",
+      "en": "The Heartlands (New Hanover) and Big Valley"
+    }
+  },
+  {
+    "id": "perfect-pronghorn-carcass",
+    "name": {
+      "pt": "Carcaça Perfeita de Antilocapra",
+      "en": "Perfect Pronghorn Carcass"
+    },
+    "animal": {
+      "pt": "Antilocapra",
+      "en": "American Pronghorn"
+    },
+    "aliases": {
+      "pt": ["antílope", "antilocapra", "carcaça de antilocapra"],
+      "en": ["pronghorn carcass", "antelope carcass"]
+    },
+    "quality": "perfect",
+    "deliveryType": "carcass",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "The Heartlands (New Hanover) e Big Valley",
+      "en": "The Heartlands (New Hanover) and Big Valley"
+    }
+  },
+  {
+    "id": "perfect-wolf-carcass",
+    "name": {
+      "pt": "Carcaça Perfeita de Lobo",
+      "en": "Perfect Wolf Carcass"
+    },
+    "animal": {
+      "pt": "Lobo",
+      "en": "Gray Wolf / Timber Wolf"
+    },
+    "aliases": {
+      "pt": ["lobo", "carcaça de lobo"],
+      "en": ["wolf carcass", "gray wolf", "timber wolf"]
+    },
+    "quality": "perfect",
+    "deliveryType": "carcass",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "Ambarino, Cumberland Forest e norte de Big Valley",
+      "en": "Ambarino, Cumberland Forest, and northern Big Valley"
+    }
+  },
+  {
+    "id": "perfect-snake-skin",
+    "name": {
+      "pt": "Pele Perfeita de Cobra",
+      "en": "Perfect Snake Skin"
+    },
+    "animal": {
+      "pt": "Cobra",
+      "en": "Snake"
+    },
+    "aliases": {
+      "pt": ["serpente", "cascavel", "cobra d'água"],
+      "en": ["rattlesnake", "water snake", "copperhead", "snake"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Arco com Flecha para Caça Pequena",
+      "en": "Bow with Small Game Arrow"
+    },
+    "region": {
+      "pt": "Bayou Nwa, Bluewater Marsh e margens do Rio Dakota",
+      "en": "Bayou Nwa, Bluewater Marsh, and Dakota River banks"
+    }
+  },
+  {
+    "id": "perfect-muskrat-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Rato-Almiscarado",
+      "en": "Perfect Muskrat Pelt"
+    },
+    "animal": {
+      "pt": "Rato-Almiscarado",
+      "en": "American Muskrat"
+    },
+    "aliases": {
+      "pt": ["rato almiscarado", "rato d'água"],
+      "en": ["muskrat"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Margens de rios e pântanos (Rio Dakota, Lago Owanjila, Bayou Nwa)",
+      "en": "Riverbanks and swamps (Dakota River, Lake Owanjila, Bayou Nwa)"
+    }
+  },
+  {
+    "id": "perfect-fox-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Raposa",
+      "en": "Perfect Fox Pelt"
+    },
+    "animal": {
+      "pt": "Raposa",
+      "en": "Red / Gray Fox"
+    },
+    "aliases": {
+      "pt": ["raposa vermelha", "raposa cinzenta", "raposa"],
+      "en": ["red fox", "gray fox", "fox"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Carabina de Repetição ou Arco com Flecha Normal",
+      "en": "Repeater or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "Scarlett Meadows, The Heartlands e Big Valley",
+      "en": "Scarlett Meadows, The Heartlands, and Big Valley"
+    }
+  },
+  {
+    "id": "perfect-cow-hide",
+    "name": {
+      "pt": "Couro Perfeito de Vaca",
+      "en": "Perfect Cow Hide"
+    },
+    "animal": {
+      "pt": "Vaca",
+      "en": "Florida Cracker Cow"
+    },
+    "aliases": {
+      "pt": ["vaca", "gado"],
+      "en": ["cow", "cracker cow"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Melhorada",
+      "en": "Rifle or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "Emerald Ranch, Carmody Dell e fazenda ao norte de Rhodes",
+      "en": "Emerald Ranch, Carmody Dell, and farm north of Rhodes"
+    }
+  },
+  {
+    "id": "perfect-goat-hide",
+    "name": {
+      "pt": "Couro Perfeito de Cabra",
+      "en": "Perfect Goat Hide"
+    },
+    "animal": {
+      "pt": "Cabra-Alpina",
+      "en": "Alpine Goat"
+    },
+    "aliases": {
+      "pt": ["cabra", "bode"],
+      "en": ["goat", "alpine goat"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Carabina de Repetição ou Arco com Flecha Normal",
+      "en": "Repeater or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "Fazenda Larned Sod (The Heartlands) e Emerald Ranch",
+      "en": "Larned Sod (The Heartlands) and Emerald Ranch"
+    }
+  },
+  {
+    "id": "moose-antler",
+    "name": {
+      "pt": "Galhada de Alce",
+      "en": "Moose Antler"
+    },
+    "animal": {
+      "pt": "Alce-Macho",
+      "en": "Western Bull Moose"
+    },
+    "aliases": {
+      "pt": ["chifre de alce", "alce"],
+      "en": ["bull moose", "moose horn", "moose"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Melhorada",
+      "en": "Rifle or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "Cairn Lake, Lake Isabella, O'Creagh's Run e Brandywine Drop",
+      "en": "Cairn Lake, Lake Isabella, O'Creagh's Run, and Brandywine Drop"
+    }
+  },
+  {
+    "id": "elk-antler",
+    "name": {
+      "pt": "Galhada de Uapiti",
+      "en": "Elk Antler"
+    },
+    "animal": {
+      "pt": "Uapiti-Macho",
+      "en": "Rocky Mountain Bull Elk"
+    },
+    "aliases": {
+      "pt": ["chifre de uapiti", "uapiti macho"],
+      "en": ["bull elk", "elk horn", "elk"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Melhorada",
+      "en": "Rifle or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "Cumberland Forest, Grizzlies East e Big Valley",
+      "en": "Cumberland Forest, Grizzlies East, and Big Valley"
+    }
+  },
+  {
+    "id": "buck-antler",
+    "name": {
+      "pt": "Galhada de Gamo",
+      "en": "Buck Antler"
+    },
+    "animal": {
+      "pt": "Gamo-de-Cauda-Branca",
+      "en": "Whitetail Buck"
+    },
+    "aliases": {
+      "pt": ["chifre de gamo", "chifre de cervo"],
+      "en": ["buck horn", "whitetail buck", "antler"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "Big Valley (West Elizabeth) e florestas de New Hanover",
+      "en": "Big Valley (West Elizabeth) and New Hanover forests"
+    }
+  }
+]

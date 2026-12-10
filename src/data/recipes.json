@@ -1,0 +1,338 @@
+[
+  {
+    "id": "tonics-satchel",
+    "name": {
+      "pt": "Bolsa de Tônicos",
+      "en": "Tonics Satchel"
+    },
+    "vendor": "pearson",
+    "category": "satchel",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-deer-pelt", "quantity": 1 },
+      { "materialId": "perfect-buck-pelt", "quantity": 1 },
+      { "materialId": "perfect-elk-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "ingredients-satchel",
+    "name": {
+      "pt": "Bolsa de Ingredientes",
+      "en": "Ingredients Satchel"
+    },
+    "vendor": "pearson",
+    "category": "satchel",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-deer-pelt", "quantity": 1 },
+      { "materialId": "perfect-badger-pelt", "quantity": 1 },
+      { "materialId": "perfect-squirrel-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "kit-satchel",
+    "name": {
+      "pt": "Bolsa de Kit",
+      "en": "Kit Satchel"
+    },
+    "vendor": "pearson",
+    "category": "satchel",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-deer-pelt", "quantity": 1 },
+      { "materialId": "perfect-elk-pelt", "quantity": 1 },
+      { "materialId": "perfect-panther-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "provisions-satchel",
+    "name": {
+      "pt": "Bolsa de Provisões",
+      "en": "Provisions Satchel"
+    },
+    "vendor": "pearson",
+    "category": "satchel",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-deer-pelt", "quantity": 1 },
+      { "materialId": "perfect-bison-pelt", "quantity": 1 },
+      { "materialId": "perfect-raccoon-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "materials-satchel",
+    "name": {
+      "pt": "Bolsa de Materiais",
+      "en": "Materials Satchel"
+    },
+    "vendor": "pearson",
+    "category": "satchel",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-deer-pelt", "quantity": 1 },
+      { "materialId": "perfect-boar-pelt", "quantity": 1 },
+      { "materialId": "perfect-iguana-skin", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "valuables-satchel",
+    "name": {
+      "pt": "Bolsa de Valores",
+      "en": "Valuables Satchel"
+    },
+    "vendor": "pearson",
+    "category": "satchel",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-deer-pelt", "quantity": 1 },
+      { "materialId": "perfect-beaver-pelt", "quantity": 1 },
+      { "materialId": "perfect-rabbit-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legend-of-the-east-satchel",
+    "name": {
+      "pt": "Bolsa Lenda do Leste",
+      "en": "Legend of the East Satchel"
+    },
+    "vendor": "pearson",
+    "category": "satchel",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-deer-pelt", "quantity": 1 },
+      { "materialId": "perfect-cougar-pelt", "quantity": 1 },
+      { "materialId": "perfect-wolf-pelt", "quantity": 1 }
+    ],
+    "prerequisiteRecipeIds": [
+      "tonics-satchel",
+      "ingredients-satchel",
+      "kit-satchel",
+      "provisions-satchel",
+      "materials-satchel",
+      "valuables-satchel"
+    ]
+  },
+  {
+    "id": "arthur-alligator-skull",
+    "name": {
+      "pt": "Crânio de Jacaré (Tenda do Arthur)",
+      "en": "Alligator Skull (Arthur's Lodging)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-alligator-skin", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "arthur-bighorn-ram-skull",
+    "name": {
+      "pt": "Crânio de Carneiro (Tenda do Arthur)",
+      "en": "Big Horn Ram Skull (Arthur's Lodging)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-ram-carcass", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "arthur-cougar-pelt-chest",
+    "name": {
+      "pt": "Baú com Pele de Suçuarana (Tenda do Arthur)",
+      "en": "Cougar Pelt Covered Chest (Arthur's Lodging)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-cougar-pelt", "quantity": 2 }
+    ]
+  },
+  {
+    "id": "arthur-boar-skin-table-cover",
+    "name": {
+      "pt": "Toalha de Mesa de Javali (Tenda do Arthur)",
+      "en": "Boar Skin Table Cover (Arthur's Lodging)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-boar-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "arthur-ox-hide-rug",
+    "name": {
+      "pt": "Tapete de Couro de Boi (Tenda do Arthur)",
+      "en": "Ox Hide Rug (Arthur's Lodging)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-ox-hide", "quantity": 2 }
+    ]
+  },
+  {
+    "id": "john-boar-skin-rug",
+    "name": {
+      "pt": "Tapete de Pele de Javali (Tenda do John)",
+      "en": "Boar Skin Rug (John's Lodging)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-boar-pelt", "quantity": 4 }
+    ]
+  },
+  {
+    "id": "camp-pronghorn-table-tops",
+    "name": {
+      "pt": "Tampos de Mesa de Antilocapra",
+      "en": "Pronghorn Leather Table Tops"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-pronghorn-hide", "quantity": 2 }
+    ]
+  },
+  {
+    "id": "chuckwagon-pronghorn-skull",
+    "name": {
+      "pt": "Crânio de Antilocapra (Carroça de Provisões)",
+      "en": "Pronghorn Skull (Chuckwagon)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-pronghorn-carcass", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "campfire-moose-antlers",
+    "name": {
+      "pt": "Galhada de Alce (Fogueira Principal)",
+      "en": "Moose Antlers (Main Campfire)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "moose-antler", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "campfire-wolf-skull",
+    "name": {
+      "pt": "Crânio de Lobo (Fogueira Principal)",
+      "en": "Wolf Skull (Main Campfire)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-wolf-carcass", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "campfire-snake-skin-banjo",
+    "name": {
+      "pt": "Banjo de Pele de Cobra (Fogueira Principal)",
+      "en": "Snake Skin Banjo Head (Main Campfire)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-snake-skin", "quantity": 2 }
+    ]
+  },
+  {
+    "id": "campfire-seat-cover",
+    "name": {
+      "pt": "Assento da Fogueira Principal",
+      "en": "Campfire Seat Cover (Main Campfire)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-beaver-pelt", "quantity": 1 },
+      { "materialId": "perfect-muskrat-pelt", "quantity": 1 },
+      { "materialId": "perfect-fox-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "campfire-log-seat-cover",
+    "name": {
+      "pt": "Tronco da Fogueira Principal",
+      "en": "Campfire Log Seat Cover (Main Campfire)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-wolf-pelt", "quantity": 2 }
+    ]
+  },
+  {
+    "id": "campfire-cow-hide-ground-cover",
+    "name": {
+      "pt": "Tapete de Couro de Vaca (Fogueira Principal)",
+      "en": "Lean-to Cow Hide Ground Cover (Main Campfire)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-cow-hide", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "scout-fire-goat-ground-cover",
+    "name": {
+      "pt": "Tapete de Couro de Cabra (Fogueira de Vigia)",
+      "en": "Scout Fire Ground Cover (Scout Campfire)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-goat-hide", "quantity": 2 }
+    ]
+  },
+  {
+    "id": "scout-fire-elk-antlers",
+    "name": {
+      "pt": "Galhada de Uapiti (Fogueira de Vigia)",
+      "en": "Elk Antlers (Scout Campfire)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "elk-antler", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "scout-fire-buck-antlers",
+    "name": {
+      "pt": "Galhada de Gamo (Fogueira de Vigia)",
+      "en": "Buck Antlers (Scout Campfire)"
+    },
+    "vendor": "pearson",
+    "category": "camp-upgrade",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "buck-antler", "quantity": 1 }
+    ]
+  }
+]
