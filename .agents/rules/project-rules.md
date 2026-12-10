@@ -19,6 +19,7 @@ Siga estas regras rigorosamente em todas as alterações de código, componentes
 
 ## 3. Internacionalização (i18n) e Busca Bilíngue
 - **Zero texto hardcoded na UI:** Todo rótulo, botão, título, placeholder ou mensagem visível ao usuário deve vir dos arquivos de tradução do `next-intl` (`pt` e `en`).
+- **Padrão moderno do `next-intl` com Next.js 16:** Resolva o `locale` no servidor exclusivamente via `next/root-params` (ex.: `import { locale } from "next/root-params"` em `src/i18n/request.ts`). Nunca utilize as APIs depreciadas `requestLocale` ou `setRequestLocale`.
 - Todo conteúdo de dados do jogo (`materials.json`, `recipes.json`) deve obrigatoriamente usar objetos bilíngues no formato `{ "pt": "...", "en": "..." }`.
 - A busca via **Fuse.js** deve sempre indexar simultaneamente `name.pt` e `name.en` (e aliases/animal, se existirem), garantindo busca bilíngue cruzada independentemente do idioma ativo.
 
