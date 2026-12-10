@@ -31,3 +31,9 @@ Aplique estas diretrizes continuamente em todo código escrito ou refatorado nes
   - Mantenha seletores granulares para evitar re-renderizações desnecessárias.
   - Sempre proteja leituras persistidas na UI com `hasHydrated` + `Skeleton` consistente no SSR.
   - Garanta invariantes nas mutações (ex.: contadores nunca negativos, remoção de entradas zeradas quando apropriado).
+
+## 3. Uso de Skills e Documentação Oficial das Bibliotecas
+Antes de implementar, corrigir ou refatorar qualquer código que dependa de um framework ou biblioteca do projeto (ex.: Next.js, React, `shadcn/ui`, `next-intl`, Zustand, Fuse.js):
+1. **Verifique skills disponíveis:** se já houver uma skill instalada para a ferramenta (ex.: `.agents/skills/shadcn`), leia e siga suas instruções rigorosamente. Se não houver, verifique se existe uma skill relevante apenas quando fizer sentido — nunca instale skills automaticamente sem aprovação.
+2. **Consulte a versão exata instalada:** confira a versão em `package.json` e priorize a documentação empacotada (ex.: `node_modules/next/dist/docs/`) e as definições de tipo (`.d.ts`) da biblioteca instalada como fonte da verdade.
+3. **Siga os padrões oficiais:** na ausência de skill local, consulte a documentação oficial da versão em uso antes de escrever código. Prefira sempre as APIs, opções e padrões recomendados pela própria biblioteca em vez de APIs legadas ou workarounds manuais.
