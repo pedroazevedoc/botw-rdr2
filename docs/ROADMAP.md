@@ -52,39 +52,39 @@ Checklist detalhado e executável derivado de [docs/PRD.md](./PRD.md) e alinhado
 ## Fase 2 — Core (Dados do Pearson, Store Zustand e Visão Reversa)
 
 ### 2.1. Base de Dados Normalizada (Pearson)
-- [ ] Criar `src/data/vendors.json` (ou constante tipada) com metadados bilíngues para `pearson`, `trapper` e `fence`
-- [ ] Criar `src/data/materials.json` com todos os materiais exigidos pelo **Pearson**, usando:
-  - [ ] IDs estáveis em `kebab-case` em inglês (ex.: `perfect-buck-pelt`)
-  - [ ] Objetos bilíngues `{ "pt": "...", "en": "..." }` em `name`, `animal`, `recommendedWeapon`, `region` e `aliases`
-  - [ ] `quality` (`perfect`, `legendary`, `any`) e `deliveryType` (`pelt`, `carcass`, `part`, `unique`)
-- [ ] Criar `src/data/recipes.json` com todas as receitas do **Pearson**:
-  - [ ] Bolsas (`satchel`) incluindo pré-requisitos (ex.: `legend-of-the-east-satchel`)
-  - [ ] Melhorias do Acampamento (`camp-upgrade`)
-  - [ ] Referências exclusivamente via `materialId` existente em `src/data/materials.json`
-- [ ] Criar validação automatizada de integridade dos dados (garantindo IDs únicos, `materialId` válidos e traduções `pt`/`en` preenchidas)
+- [x] Criar `src/data/vendors.json` (ou constante tipada) com metadados bilíngues para `pearson`, `trapper` e `fence`
+- [x] Criar `src/data/materials.json` com todos os materiais exigidos pelo **Pearson**, usando:
+  - [x] IDs estáveis em `kebab-case` em inglês (ex.: `perfect-buck-pelt`)
+  - [x] Objetos bilíngues `{ "pt": "...", "en": "..." }` em `name`, `animal`, `recommendedWeapon`, `region` e `aliases`
+  - [x] `quality` (`perfect`, `legendary`, `any`) e `deliveryType` (`pelt`, `carcass`, `part`, `unique`)
+- [x] Criar `src/data/recipes.json` com todas as receitas do **Pearson**:
+  - [x] Bolsas (`satchel`) incluindo pré-requisitos (ex.: `legend-of-the-east-satchel`)
+  - [x] Melhorias do Acampamento (`camp-upgrade`)
+  - [x] Referências exclusivamente via `materialId` existente em `src/data/materials.json`
+- [x] Criar validação automatizada de integridade dos dados (garantindo IDs únicos, `materialId` válidos e traduções `pt`/`en` preenchidas)
 
 ### 2.2. Lógica Pura da Visão Reversa (`src/lib/`)
-- [ ] Implementar funções puras em `src/lib/hunting-list.ts` para calcular a **Lista de Caça Consolidada**:
-  - [ ] Somar quantidades necessárias de cada material considerando apenas receitas não concluídas
-  - [ ] Calcular demanda e entregas **por vendedor** (`deliveredByVendor`), já que o estoque doado ao Pearson e o vendido ao Armadilheiro são independentes
-  - [ ] Calcular `remainingToDeliver` por vendedor e abater `inInventory` para obter `remainingToHunt`
-  - [ ] Determinar o status em 3 níveis (`missing` / `in-inventory` / `delivered`)
-- [ ] Escrever testes unitários cobrindo cenários de múltiplas receitas, entregas independentes por vendedor, receitas concluídas e excesso de estoque
+- [x] Implementar funções puras em `src/lib/hunting-list.ts` para calcular a **Lista de Caça Consolidada**:
+  - [x] Somar quantidades necessárias de cada material considerando apenas receitas não concluídas
+  - [x] Calcular demanda e entregas **por vendedor** (`deliveredByVendor`), já que o estoque doado ao Pearson e o vendido ao Armadilheiro são independentes
+  - [x] Calcular `remainingToDeliver` por vendedor e abater `inInventory` para obter `remainingToHunt`
+  - [x] Determinar o status em 3 níveis (`missing` / `in-inventory` / `delivered`)
+- [x] Escrever testes unitários cobrindo cenários de múltiplas receitas, entregas independentes por vendedor, receitas concluídas e excesso de estoque
 
 ### 2.3. Store Zustand e Hidratação Segura (`src/store/`)
-- [ ] Implementar `src/store/useProgressStore.ts` com middleware `persist` (`localStorage`)
-- [ ] Persistir exclusivamente `version`, `completedRecipeIds` e `materials` (`inInventory` + `deliveredByVendor`), sem duplicar textos ou traduções
-- [ ] Implementar controle de hidratação (`hasHydrated`) via `onRehydrateStorage` e fallback/skeleton consistente nos componentes cliente para evitar hydration mismatch no SSR
-- [ ] Implementar todas as ações de progresso: alternar receita concluída, incrementar/decrementar `inInventory`, incrementar/decrementar entrega por vendedor, transferir do inventário para entregue por vendedor e resetar progresso
+- [x] Implementar `src/store/useProgressStore.ts` com middleware `persist` (`localStorage`)
+- [x] Persistir exclusivamente `version`, `completedRecipeIds` e `materials` (`inInventory` + `deliveredByVendor`), sem duplicar textos ou traduções
+- [x] Implementar controle de hidratação (`hasHydrated`) via `onRehydrateStorage` e fallback/skeleton consistente nos componentes cliente para evitar hydration mismatch no SSR
+- [x] Implementar todas as ações de progresso: alternar receita concluída, incrementar/decrementar `inInventory`, incrementar/decrementar entrega por vendedor, transferir do inventário para entregue por vendedor e resetar progresso
 
 ### 2.4. Telas do MVP Core
-- [ ] Construir visualização do **Catálogo do Pearson** agrupada por categoria (`satchel` e `camp-upgrade`), com ingredientes, status e toggle rápido de fabricação
-- [ ] Construir painel **"O que caçar agora" (Lista de Caça Consolidada)** exibindo totais pendentes, detalhamento por vendedor e botões rápidos (`+` / `-` / entregar) sem modais desnecessários
+- [x] Construir visualização do **Catálogo do Pearson** agrupada por categoria (`satchel` e `camp-upgrade`), com ingredientes, status e toggle rápido de fabricação
+- [x] Construir painel **"O que caçar agora" (Lista de Caça Consolidada)** exibindo totais pendentes, detalhamento por vendedor e botões rápidos (`+` / `-` / entregar) sem modais desnecessários
 
 ### 2.5. Critérios de Aceite da Fase 2
-- [ ] Marcar uma receita como fabricada abate imediatamente os totais na Lista de Caça Consolidada
-- [ ] Progresso persiste após recarregar a página sem erros de hidratação
-- [ ] Testes unitários da lógica pura e integridade dos dados passando + `npm run build` limpo
+- [x] Marcar uma receita como fabricada abate imediatamente os totais na Lista de Caça Consolidada
+- [x] Progresso persiste após recarregar a página sem erros de hidratação
+- [x] Testes unitários da lógica pura e integridade dos dados passando + `npm run build` limpo
 
 ---
 
