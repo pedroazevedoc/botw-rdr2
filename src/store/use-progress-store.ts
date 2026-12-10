@@ -1,11 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import {
-  createJSONStorage,
-  persist,
-  type StateStorage,
-} from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 import type {
   MaterialId,
   MaterialProgress,
@@ -18,18 +14,13 @@ import type {
 export const PROGRESS_SCHEMA_VERSION = 1;
 export const PROGRESS_STORAGE_KEY = "botw-rdr2-progress";
 
-const NOOP_STORAGE: StateStorage = {
-  getItem: () => null,
-  setItem: () => undefined,
-  removeItem: () => undefined,
-};
-
-function getSafeClientStorage(): StateStorage {
-  if (typeof window === "undefined") {
-    return NOOP_STORAGE;
-  }
-  return window.localStorage;
-}
+// No Node.js 25/26, acessar o global `localStorage` no SSR emite ExperimentalWarning
+// sem lançar exceção. Retornar `undefined` no servidor segue o contrato interno do
+// Zustand `createJSONStorage`, mantendo `hasHydrated = false` durante o SSR.
+const clientStorage =
+  typeof window === "undefined"
+    ? undefined
+    : createJSONStorage<PersistedProgressState>(() => window.localStorage);
 
 const EMPTY_MATERIAL_PROGRESS: MaterialProgress = {
   inInventory: 0,
@@ -273,7 +264,7 @@ export const useProgressStore = create<ProgressStore>()(
     }),
     {
       name: PROGRESS_STORAGE_KEY,
-      storage: createJSONStorage(getSafeClientStorage),
+      storage: clientStorage,
       partialize: (state): PersistedProgressState => ({
         version: state.version,
         completedRecipeIds: state.completedRecipeIds,
