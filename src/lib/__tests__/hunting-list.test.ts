@@ -1,0 +1,187 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import {
+  calculateHuntingList,
+  getHuntingListSummary,
+  getRecipeProgress,
+} from "../hunting-list.ts";
+import type { PersistedProgressState, Recipe } from "../../types/game.ts";
+
+const SAMPLE_RECIPES: Recipe[] = [
+  {
+    id: "tonics-satchel",
+    name: { pt: "Bolsa de Tônicos", en: "Tonics Satchel" },
+    vendor: "pearson",
+    category: "satchel",
+    price: 0,
+    ingredients: [
+      { materialId: "perfect-deer-pelt", quantity: 1 },
+      { materialId: "perfect-buck-pelt", quantity: 1 },
+    ],
+  },
+  {
+    id: "kit-satchel",
+    name: { pt: "Bolsa de Kit", en: "Kit Satchel" },
+    vendor: "pearson",
+    category: "satchel",
+    price: 0,
+    ingredients: [{ materialId: "perfect-deer-pelt", quantity: 2 }],
+  },
+  {
+    id: "trapper-buck-vest",
+    name: { pt: "Colete de Gamo", en: "Buck Vest" },
+    vendor: "trapper",
+    category: "vest",
+    price: 25,
+    ingredients: [{ materialId: "perfect-buck-pelt", quantity: 3 }],
+  },
+];
+
+const EMPTY_PROGRESS: PersistedProgressState = {
+  version: 1,
+  completedRecipeIds: [],
+  materials: {},
+};
+
+/**
+ * Testes unitários para a biblioteca de Lista de Caça.
+ */
+describe("calculateHuntingList", () => {
+  it("consolidates pending materials across multiple recipes and vendors", () => {
+    const needs = calculateHuntingList(SAMPLE_RECIPES, EMPTY_PROGRESS);
+
+    const buck = needs.find((item) => item.materialId === "perfect-buck-pelt");
+    assert.ok(buck);
+    assert.equal(buck.totalRequired, 4);
+    assert.equal(buck.remainingToDeliver, 4);
+    assert.equal(buck.remainingToHunt, 4);
+    assert.equal(buck.status, "missing");
+    assert.deepEqual(buck.byVendor, {
+      pearson: { required: 1, delivered: 0, remaining: 1 },
+      trapper: { required: 3, delivered: 0, remaining: 3 },
+    });
+
+    const deer = needs.find((item) => item.materialId === "perfect-deer-pelt");
+    assert.ok(deer);
+    assert.equal(deer.totalRequired, 3);
+    assert.equal(deer.remainingToHunt, 3);
+  });
+
+  it("keeps delivered stock independent per vendor (excess at Pearson does not reduce Trapper need)", () => {
+    const progress: PersistedProgressState = {
+      version: 1,
+      completedRecipeIds: [],
+      materials: {
+        "perfect-buck-pelt": {
+          inInventory: 1,
+          deliveredByVendor: { pearson: 5, trapper: 1 },
+        },
+      },
+    };
+
+    const needs = calculateHuntingList(SAMPLE_RECIPES, progress);
+    const buck = needs.find((item) => item.materialId === "perfect-buck-pelt");
+
+    assert.ok(buck);
+    assert.deepEqual(buck.byVendor.pearson, {
+      required: 1,
+      delivered: 5,
+      remaining: 0,
+    });
+    assert.deepEqual(buck.byVendor.trapper, {
+      required: 3,
+      delivered: 1,
+      remaining: 2,
+    });
+    assert.equal(buck.remainingToDeliver, 2);
+    assert.equal(buck.remainingToHunt, 1);
+    assert.equal(buck.status, "missing");
+  });
+
+  it("marks material as in-inventory when horse inventory covers remaining deliveries", () => {
+    const progress: PersistedProgressState = {
+      version: 1,
+      completedRecipeIds: ["trapper-buck-vest"],
+      materials: {
+        "perfect-buck-pelt": {
+          inInventory: 1,
+          deliveredByVendor: {},
+        },
+      },
+    };
+
+    const needs = calculateHuntingList(SAMPLE_RECIPES, progress);
+    const buck = needs.find((item) => item.materialId === "perfect-buck-pelt");
+
+    assert.ok(buck);
+    assert.equal(buck.remainingToDeliver, 1);
+    assert.equal(buck.remainingToHunt, 0);
+    assert.equal(buck.status, "in-inventory");
+  });
+
+  it("removes completed recipes from consolidated needs and marks fully delivered materials", () => {
+    const progress: PersistedProgressState = {
+      version: 1,
+      completedRecipeIds: ["tonics-satchel", "trapper-buck-vest"],
+      materials: {
+        "perfect-deer-pelt": {
+          inInventory: 0,
+          deliveredByVendor: { pearson: 2 },
+        },
+      },
+    };
+
+    const needs = calculateHuntingList(SAMPLE_RECIPES, progress);
+    assert.equal(needs.length, 1);
+    assert.equal(needs[0].materialId, "perfect-deer-pelt");
+    assert.equal(needs[0].remainingToDeliver, 0);
+    assert.equal(needs[0].remainingToHunt, 0);
+    assert.equal(needs[0].status, "delivered");
+
+    const summary = getHuntingListSummary(needs);
+    assert.deepEqual(summary, {
+      totalMaterials: 1,
+      missingCount: 0,
+      inInventoryCount: 0,
+      deliveredCount: 1,
+      totalUnitsToHunt: 0,
+      totalUnitsInInventory: 0,
+    });
+  });
+
+  it("evaluates recipe craftability based on vendor deliveries and prerequisites", () => {
+    const lesteRecipe: Recipe = {
+      id: "legend-of-the-east-satchel",
+      name: { pt: "Bolsa Lenda do Leste", en: "Legend of the East Satchel" },
+      vendor: "pearson",
+      category: "satchel",
+      price: 0,
+      ingredients: [{ materialId: "perfect-deer-pelt", quantity: 1 }],
+      prerequisiteRecipeIds: ["tonics-satchel"],
+    };
+
+    const blocked = getRecipeProgress(lesteRecipe, {
+      completedRecipeIds: [],
+      materials: {
+        "perfect-deer-pelt": {
+          inInventory: 0,
+          deliveredByVendor: { pearson: 1 },
+        },
+      },
+    });
+    assert.equal(blocked.prerequisitesMet, false);
+    assert.equal(blocked.readyToCraft, false);
+
+    const ready = getRecipeProgress(lesteRecipe, {
+      completedRecipeIds: ["tonics-satchel"],
+      materials: {
+        "perfect-deer-pelt": {
+          inInventory: 0,
+          deliveredByVendor: { pearson: 1 },
+        },
+      },
+    });
+    assert.equal(ready.prerequisitesMet, true);
+    assert.equal(ready.readyToCraft, true);
+  });
+});

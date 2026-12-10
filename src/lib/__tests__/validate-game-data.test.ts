@@ -1,0 +1,45 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, it } from "node:test";
+import { validateGameData } from "../validate-game-data.ts";
+import type { Material, Recipe } from "../../types/game.ts";
+
+const materialsPath = resolve(process.cwd(), "src/data/materials.json");
+const recipesPath = resolve(process.cwd(), "src/data/recipes.json");
+
+const materials = JSON.parse(readFileSync(materialsPath, "utf8")) as Material[];
+const recipes = JSON.parse(readFileSync(recipesPath, "utf8")) as Recipe[];
+
+/**
+ * Testes unitários para a validação de dados do jogo.
+ */
+describe("validateGameData (Pearson dataset integrity)", () => {
+  it("validates all materials.json and recipes.json entries without errors", () => {
+    const result = validateGameData(materials, recipes);
+    assert.equal(
+      result.valid,
+      true,
+      `Data validation failed:\n${result.errors.join("\n")}`
+    );
+    assert.ok(materials.length >= 28);
+    assert.ok(recipes.length >= 24);
+  });
+
+  it("detects dangling materialId references and invalid IDs", () => {
+    const brokenRecipe: Recipe = {
+      id: "Invalid_ID",
+      name: { pt: "Teste", en: "" },
+      vendor: "pearson",
+      category: "satchel",
+      price: 0,
+      ingredients: [{ materialId: "non-existent-pelt", quantity: 1 }],
+    };
+
+    const result = validateGameData(materials, [brokenRecipe]);
+    assert.equal(result.valid, false);
+    assert.ok(result.errors.some((e) => e.includes("kebab-case")));
+    assert.ok(result.errors.some((e) => e.includes("incomplete bilingual name")));
+    assert.ok(result.errors.some((e) => e.includes("unknown materialId")));
+  });
+});

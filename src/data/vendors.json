@@ -1,0 +1,35 @@
+[
+  {
+    "id": "pearson",
+    "name": {
+      "pt": "Pearson",
+      "en": "Pearson"
+    },
+    "description": {
+      "pt": "Doe peles e carcaças perfeitas no acampamento para fabricar bolsas e melhorias.",
+      "en": "Donate perfect pelts and carcasses at camp to craft satchels and camp upgrades."
+    }
+  },
+  {
+    "id": "trapper",
+    "name": {
+      "pt": "Armadilheiro",
+      "en": "Trapper"
+    },
+    "description": {
+      "pt": "Venda peles perfeitas e lendárias para liberar trajes exclusivos e equipamentos.",
+      "en": "Sell perfect and legendary pelts to unlock exclusive outfits and gear."
+    }
+  },
+  {
+    "id": "fence",
+    "name": {
+      "pt": "Receptador",
+      "en": "Fence"
+    },
+    "description": {
+      "pt": "Combine partes lendárias e itens únicos para forjar amuletos e talismãs.",
+      "en": "Combine legendary animal parts and unique items to craft trinkets and talismans."
+    }
+  }
+]
