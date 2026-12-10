@@ -16,36 +16,36 @@ Checklist detalhado e executável derivado de [docs/PRD.md](./PRD.md) e alinhado
 ## Fase 1 — Base (Setup, Design System, i18n e Layout Responsivo)
 
 ### 1.1. Padronização da Estrutura `src/`
-- [ ] Migrar o diretório `app/` da raiz para `src/app/`
-- [ ] Atualizar `tsconfig.json` para mapear `"@/*": ["./src/*"]`
-- [ ] Garantir que `next.config.ts`, `eslint.config.mjs` e imports internos funcionem com a estrutura padronizada em `src/`
+- [x] Migrar o diretório `app/` da raiz para `src/app/`
+- [x] Atualizar `tsconfig.json` para mapear `"@/*": ["./src/*"]`
+- [x] Garantir que `next.config.ts`, `eslint.config.mjs` e imports internos funcionem com a estrutura padronizada em `src/`
 
 ### 1.2. Instalação de Dependências
-- [ ] Instalar dependências de produção: `zustand`, `next-intl`, `fuse.js`, `lucide-react`, `next-themes`, `clsx`, `tailwind-merge`
-- [ ] Inicializar `shadcn/ui` configurado para TailwindCSS v4 e diretório `src/` (`src/components/ui/` e `src/lib/utils.ts`)
-- [ ] Instalar componentes base do `shadcn/ui` necessários para o shell (ex.: `button`, `badge`, `tabs`, `input`, `sheet`, `card`, `separator`, `skeleton`)
+- [x] Instalar dependências de produção: `zustand`, `next-intl`, `fuse.js`, `lucide-react`, `next-themes`, `clsx`, `tailwind-merge`
+- [x] Inicializar `shadcn/ui` configurado para TailwindCSS v4 e diretório `src/` (`src/components/ui/` e `src/lib/utils.ts`)
+- [x] Instalar componentes base do `shadcn/ui` necessários para o shell (ex.: `button`, `badge`, `tabs`, `input`, `sheet`, `card`, `separator`, `skeleton`)
 
 ### 1.3. Internacionalização (`next-intl`)
-- [ ] Configurar `next-intl` no App Router com suporte inicial a `pt` (PT-BR) e `en` (EN), preparado para novos idiomas
-- [ ] Criar dicionários base em `messages/pt.json` e `messages/en.json` cobrindo navegação, vendedores, categorias, status, filtros e mensagens de interface
-- [ ] Implementar seletor de idioma no header garantindo **zero texto hardcoded** na UI
+- [x] Configurar `next-intl` no App Router com suporte inicial a `pt` (PT-BR) e `en` (EN), preparado para novos idiomas
+- [x] Criar dicionários base em `messages/pt.json` e `messages/en.json` cobrindo navegação, vendedores, categorias, status, filtros e mensagens de interface
+- [x] Implementar seletor de idioma no header garantindo **zero texto hardcoded** na UI
 
 ### 1.4. Design System — Wheeler, Rawson & Co.
-- [ ] Configurar tipografia editorial/serifada + sans de apoio via `next/font/google` no layout raiz
-- [ ] Definir tokens semânticos em `src/app/globals.css` (Tailwind v4 `@theme` + variáveis CSS):
-  - [ ] **Tema Catálogo (Claro):** papel envelhecido `#F4ECD8`, pergaminho `#FAF5E8`, tinta sépia/carvão `#241914`, destaque vermelho rústico `#8B1E1E`
-  - [ ] **Tema Noturno (Escuro):** fundo marrom-carvão `#1A1512`, superfícies elevadas compatíveis, texto creme suave `#E8DCC8`
-- [ ] Integrar `ThemeProvider` (`next-themes`) com alternância Claro/Escuro sem flash nem erro de hidratação
+- [x] Configurar tipografia editorial/serifada + sans de apoio via `next/font/google` no layout raiz
+- [x] Definir tokens semânticos em `src/app/globals.css` (Tailwind v4 `@theme` + variáveis CSS):
+  - [x] **Tema Catálogo (Claro):** papel envelhecido `#F4ECD8`, pergaminho `#FAF5E8`, tinta sépia/carvão `#241914`, destaque vermelho rústico `#8B1E1E`
+  - [x] **Tema Noturno (Escuro):** fundo marrom-carvão `#1A1512`, superfícies elevadas compatíveis, texto creme suave `#E8DCC8`
+- [x] Integrar `ThemeProvider` (`next-themes`) com alternância Claro/Escuro sem flash nem erro de hidratação
 
 ### 1.5. Layout Responsivo (Mobile-First e Segundo Monitor)
-- [ ] Criar shell principal priorizando Server Components (`'use client'` apenas nos controles interativos)
-- [ ] Construir header com identidade visual, navegação entre **Catálogo por Vendedor** e **Lista de Caça Consolidada**, seletor de idioma e alternador de tema
-- [ ] Validar responsividade em viewport mobile e layout compacto para uso em segundo monitor
+- [x] Criar shell principal priorizando Server Components (`'use client'` apenas nos controles interativos)
+- [x] Construir header com identidade visual, navegação entre **Catálogo por Vendedor** e **Lista de Caça Consolidada**, seletor de idioma e alternador de tema
+- [x] Validar responsividade em viewport mobile e layout compacto para uso em segundo monitor
 
 ### 1.6. Critérios de Aceite da Fase 1
-- [ ] `npx tsc --noEmit`, `npm run lint` e `npm run build` passando sem erros
-- [ ] Contraste legível validado no Tema Catálogo (Claro) e no Tema Noturno (Escuro)
-- [ ] Alternância de idioma (`pt`/`en`) e tema funcionando sem avisos de hidratação no console
+- [x] `npx tsc --noEmit`, `npm run lint` e `npm run build` passando sem erros
+- [x] Contraste legível validado no Tema Catálogo (Claro) e no Tema Noturno (Escuro)
+- [x] Alternância de idioma (`pt`/`en`) e tema funcionando sem avisos de hidratação no console
 
 ---
 
