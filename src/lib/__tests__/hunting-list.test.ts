@@ -184,4 +184,22 @@ describe("calculateHuntingList", () => {
     assert.equal(ready.prerequisitesMet, true);
     assert.equal(ready.readyToCraft, true);
   });
+
+  it("keeps card order stable when incrementing horse inventory or vendor deliveries", () => {
+    const initialOrder = calculateHuntingList(SAMPLE_RECIPES, EMPTY_PROGRESS).map(
+      (item) => item.materialId
+    );
+
+    const updatedOrder = calculateHuntingList(SAMPLE_RECIPES, {
+      completedRecipeIds: [],
+      materials: {
+        "perfect-buck-pelt": {
+          inInventory: 4,
+          deliveredByVendor: { pearson: 1 },
+        },
+      },
+    }).map((item) => item.materialId);
+
+    assert.deepEqual(updatedOrder, initialOrder);
+  });
 });

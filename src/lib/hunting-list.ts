@@ -9,12 +9,6 @@ import type {
   VendorMaterialNeed,
 } from "../types/game.ts";
 
-const STATUS_PRIORITY: Record<MaterialHuntingStatus, number> = {
-  missing: 0,
-  "in-inventory": 1,
-  delivered: 2,
-};
-
 interface MaterialAccumulator {
   pendingRecipeIds: RecipeId[];
   requiredByVendor: Partial<Record<VendorId, number>>;
@@ -120,12 +114,11 @@ export function calculateHuntingList(
     });
   }
 
+  // Ordenação estável por demanda total (não muda ao clicar em +/-/entregar),
+  // evitando que cards saltem de posição sob o cursor durante cliques rápidos.
   return results.sort((a, b) => {
-    const statusDiff = STATUS_PRIORITY[a.status] - STATUS_PRIORITY[b.status];
-    if (statusDiff !== 0) return statusDiff;
-
-    const huntDiff = b.remainingToHunt - a.remainingToHunt;
-    if (huntDiff !== 0) return huntDiff;
+    const requiredDiff = b.totalRequired - a.totalRequired;
+    if (requiredDiff !== 0) return requiredDiff;
 
     return a.materialId.localeCompare(b.materialId);
   });
