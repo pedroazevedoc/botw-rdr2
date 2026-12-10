@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Best of the West
 
-## Getting Started
+Aplicação web voltada para jogadores de *Red Dead Redemption 2* (Modo História) organizarem e acompanharem materiais de caça necessários para fabricação e melhorias com **Pearson**, **Armadilheiro (Trapper)** e **Receptador (Fence)**.
 
-First, run the development server:
+## Stack Principal
+
+- **Framework:** Next.js 16 (App Router) + React 19
+- **Linguagem:** TypeScript (modo estrito)
+- **UI & Estilização:** Tailwind CSS 4 + `shadcn/ui` (`base-nova` / `@base-ui/react`) + `lucide-react` + `next-themes`
+- **Internacionalização:** `next-intl` (`pt` e `en`)
+- **Estado & Busca (instalados para as próximas fases):** Zustand 5 e Fuse.js 7
+
+## Pré-requisitos
+
+- Node.js 20+
+- npm
+
+## Como executar localmente
 
 ```bash
+# Instalar dependências
+npm install
+
+# Iniciar servidor de desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamente para `/pt` ou `/en` conforme o locale).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts disponíveis
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando | Descrição |
+| --- | --- |
+| `npm run dev` | Inicia o ambiente de desenvolvimento (`next dev`) |
+| `npm run build` | Gera o build de produção (`next build`) |
+| `npm run start` | Executa o servidor de produção (`next start`) |
+| `npm run lint` | Executa a verificação de lint (`eslint`) |
 
-## Learn More
+## Estrutura principal
 
-To learn more about Next.js, take a look at the following resources:
+```text
+├── docs/                  # Documentação técnica e de produto
+├── messages/              # Traduções da interface (pt.json, en.json)
+└── src/
+    ├── app/[locale]/      # Rotas App Router (/, /catalog, /hunting-list)
+    ├── components/        # Layout, providers e componentes shadcn/ui
+    ├── config/            # Configuração central de navegação
+    ├── i18n/              # Roteamento, navegação e request config do next-intl
+    ├── lib/               # Utilitários (ex.: cn)
+    ├── types/             # Tipagem central de domínio e estado (game.ts)
+    └── proxy.ts           # Proxy de detecção e redirecionamento de locale
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentação
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Visão Geral do Projeto](docs/project-overview.md) — resumo do produto e estado atual da implementação.
+- [Arquitetura](docs/architecture.md) — stack, camadas, decisões técnicas e contratos de domínio.
+- [PRD](docs/PRD.md) — requisitos e escopo completo do MVP.
+- [Roadmap](docs/ROADMAP.md) — fases de entrega e progresso.
