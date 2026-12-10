@@ -14,11 +14,11 @@ Extraído de `package.json`:
 | Estilização | Tailwind CSS + `@tailwindcss/turbopack` | `4.3.3` |
 | Componentes UI | `shadcn/ui` (`base-nova`) + `@base-ui/react` | `^4.24.1` / `^1.9.0` |
 | Ícones | `lucide-react` | `^1.89.0` |
-| Tema | `next-themes` | `^0.4.6` |
+| Tema | `@teispace/next-themes` | `^3.1.1` |
 | i18n | `next-intl` | `^4.17.2` |
-| Estado (Fase 2) | `zustand` | `^5.1.0` |
+| Estado & Persistência | `zustand` | `^5.1.0` |
 | Busca (Fase 3) | `fuse.js` | `^7.5.0` |
-| Lint | ESLint + `eslint-config-next` | `^10` / `16.5.1` |
+| Lint & Testes | ESLint (`eslint-config-next`) + `node --test` | `^10` / `16.5.1` |
 
 ## Estrutura de Diretórios
 
@@ -33,20 +33,32 @@ Extraído de `package.json`:
     │   └── [locale]/
     │       ├── layout.tsx             # Root layout por locale, fontes, ThemeProvider e NextIntlClientProvider
     │       ├── page.tsx               # Página inicial (overview dos vendedores e atalhos)
-    │       ├── catalog/page.tsx       # Rota do catálogo por vendedor (placeholder Fase 1)
-    │       └── hunting-list/page.tsx  # Rota da lista de caça consolidada (placeholder Fase 1)
+    │       ├── catalog/page.tsx       # Catálogo por vendedor (VendorCatalog)
+    │       └── hunting-list/page.tsx  # Lista de caça consolidada (HuntingListBoard)
     ├── components/
+    │   ├── catalog/                   # VendorCatalog, RecipeCard
+    │   ├── hunting-list/              # HuntingListBoard, HuntingMaterialCard
     │   ├── layout/                    # SiteHeader, SiteFooter, PageHeader, LocaleSwitcher, ThemeToggle
-    │   ├── providers/                 # ThemeProvider (wrapper de next-themes)
+    │   ├── providers/                 # ThemeProvider (wrapper de @teispace/next-themes)
     │   └── ui/                        # Componentes shadcn/ui (badge, button, card, input, separator, sheet, skeleton, tabs)
     ├── config/
     │   └── navigation.ts              # Rotas primárias (/catalog, /hunting-list) e helper isRouteActive
+    ├── data/
+    │   ├── vendors.json               # Cadastro dos 3 vendedores (pearson, trapper, fence)
+    │   ├── materials.json             # 28 materiais bilíngues (Fase 2: Pearson)
+    │   └── recipes.json               # 24 receitas bilíngues do Pearson (bolsas e acampamento)
     ├── i18n/
     │   ├── routing.ts                 # Locales suportados (pt, en), defaultLocale e localePrefix
     │   ├── request.ts                 # Resolução de locale via next/root-params e carga de messages/
     │   └── navigation.ts              # Wrappers de navegação tipados do next-intl
     ├── lib/
-    │   └── utils.ts                   # Utilitário cn (clsx + tailwind-merge)
+    │   ├── utils.ts                   # Utilitário cn (clsx + tailwind-merge)
+    │   ├── game-data.ts               # Carga tipada dos JSONs e mapas ReadonlyMap por ID
+    │   ├── validate-game-data.ts      # Validação pura de IDs, referências e traduções bilíngues
+    │   ├── hunting-list.ts            # Lógica pura da Visão Reversa, resumo e progresso de receitas
+    │   └── __tests__/                 # Testes unitários (hunting-list.test.ts, validate-game-data.test.ts)
+    ├── store/
+    │   └── use-progress-store.ts      # Store Zustand com persistência em localStorage e hasHydrated
     └── types/
         └── game.ts                    # Contratos centrais de domínio, progresso, Visão Reversa e backup
 ```
@@ -71,24 +83,29 @@ Extraído de `package.json`:
 
 - **Design System:** `components.json` usa o estilo `base-nova` (`rsc: true`, `cssVariables: true`) sobre `@base-ui/react` com ícones `lucide-react`.
 - **Tipografia:** `Playfair Display` (`--font-editorial`) para títulos e `Source Sans 3` (`--font-body`) para corpo, carregadas via `next/font/google`.
-- **Tema:** `ThemeProvider` (`attribute="class"`, `defaultTheme="system"`, `enableSystem`) integrado ao `ThemeToggle` no cabeçalho.
+- **Tema:** `ThemeProvider` (`@teispace/next-themes`, compatível com React 19, `attribute="class"`, `defaultTheme="system"`, `enableSystem`) integrado ao `ThemeToggle` no cabeçalho.
 - **Navegação:** centralizada em `src/config/navigation.ts` (`PRIMARY_NAV_ITEMS`) e consumida pelo `SiteHeader` (desktop e menu mobile com `Sheet`).
+- **Módulos de domínio:** `VendorCatalog` + `RecipeCard` em `src/components/catalog/` e `HuntingListBoard` + `HuntingMaterialCard` em `src/components/hunting-list/`, protegidos com `Skeleton` enquanto `hasHydrated === false`.
 
-### 3. Contratos de Domínio e Estado (`src/types/game.ts`)
+### 3. Dados Estáticos, Domínio Puro e Testes (`src/data/`, `src/lib/`, `src/types/game.ts`)
 
-Tipos estritos já definidos para guiar a Fase 2 em diante:
+- **Contratos (`src/types/game.ts`):** define `Material`, `Recipe`, `PersistedProgressState`, `ProgressStore`, `ConsolidatedMaterialNeed` e `ProgressBackupFile` com textos bilíngues (`LocalizedText = Record<"pt" | "en", string>`).
+- **Dados e índices (`src/data/`, `src/lib/game-data.ts`):** expõe `VENDORS`, `MATERIALS`, `RECIPES`, mapas `ReadonlyMap` (`MATERIALS_BY_ID`, `RECIPES_BY_ID`, `VENDORS_BY_ID`) e `getRecipesByVendor`.
+- **Validação (`src/lib/validate-game-data.ts`):** verifica unicidade e formato `kebab-case` dos IDs, integridade referencial de `materialId` e `prerequisiteRecipeIds` e completude bilíngue (`pt` e `en`).
+- **Visão Reversa (`src/lib/hunting-list.ts`):** funções puras `calculateHuntingList`, `getHuntingListSummary` e `getRecipeProgress` (entregas independentes por vendedor, status `missing` / `in-inventory` / `delivered` e ordenação estável por `totalRequired` + `materialId`).
+- **Testes (`src/lib/__tests__/`):** executados com `npm test` via runner nativo `node --test`.
 
-- **Dados estáticos bilíngues:** `Material` (`id`, `name`, `animal?`, `aliases?`, `quality`, `deliveryType`, `recommendedWeapon?`, `region`, `notes?`) e `Recipe` (`id`, `name`, `vendor`, `category`, `outfitSet?`, `price`, `ingredients`, `prerequisiteRecipeIds?`, `notes?`), usando `LocalizedText = Record<"pt" | "en", string>`.
-- **Progresso persistido (`PersistedProgressState`):** armazena apenas `version`, `completedRecipeIds` e `materials` (`inInventory` e `deliveredByVendor`), mantendo estoques de entregas independentes por vendedor (`pearson`, `trapper`, `fence`).
-- **Contrato do Store (`ProgressStore`):** combina estado persistido, ações de mutação/importação e a flag não persistida `hasHydrated` para evitar erros de hidratação SSR.
-- **Visão Reversa (`ConsolidatedMaterialNeed`):** define o formato calculado por funções puras (`totalRequired`, `inInventory`, `totalDelivered`, `remainingToDeliver`, `remainingToHunt`, `status`, `pendingRecipeIds`, `byVendor`).
-- **Backup (`ProgressBackupFile`):** envelope versionado (`schemaVersion`, `exportedAt`, `data`) para exportar/importar progresso em `.json`.
+### 4. Estado Persistido (`src/store/use-progress-store.ts`)
+
+- Store Zustand `useProgressStore` com middleware `persist` na chave `botw-rdr2-progress` (`version: 1`).
+- `clientStorage` retorna `undefined` no SSR (`typeof window === "undefined"`), evitando warnings de `localStorage` no Node e mantendo `hasHydrated = false` até `onRehydrateStorage`.
+- `partialize` persiste apenas `version`, `completedRecipeIds` e `materials` (IDs e contadores sanitizados, removendo entradas zeradas).
 
 ## Camadas Previstas (Ainda Não Implementadas)
 
-- `src/data/materials.json` e `src/data/recipes.json` (catálogo estático normalizado por ID).
-- Store Zustand em `src/store/` com middleware `persist` sobre `localStorage`.
-- Funções puras de cálculo da Lista de Caça Consolidada e busca bilíngue (Fuse.js) em `src/lib/`.
+- Busca bilíngue cruzada com `Fuse.js`, filtros e ficha rápida de caça do animal (Fase 3).
+- Expansão de `src/data/` com receitas e materiais do Armadilheiro e Receptador (Fase 4).
+- Interface de exportação/importação de backup `.json` usando `ProgressBackupFile` (Fase 4).
 
 ## Referências
 

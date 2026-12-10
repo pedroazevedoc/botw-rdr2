@@ -6,9 +6,10 @@ Aplicação web voltada para jogadores de *Red Dead Redemption 2* (Modo Históri
 
 - **Framework:** Next.js 16 (App Router) + React 19
 - **Linguagem:** TypeScript (modo estrito)
-- **UI & Estilização:** Tailwind CSS 4 + `shadcn/ui` (`base-nova` / `@base-ui/react`) + `lucide-react` + `next-themes`
+- **UI & Estilização:** Tailwind CSS 4 + `shadcn/ui` (`base-nova` / `@base-ui/react`) + `lucide-react` + `@teispace/next-themes`
 - **Internacionalização:** `next-intl` (`pt` e `en`)
-- **Estado & Busca (instalados para as próximas fases):** Zustand 5 e Fuse.js 7
+- **Estado & Persistência:** Zustand 5 (`persist` via `localStorage`)
+- **Busca (Fase 3):** Fuse.js 7
 
 ## Pré-requisitos
 
@@ -35,6 +36,7 @@ Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamen
 | `npm run build` | Gera o build de produção (`next build`) |
 | `npm run start` | Executa o servidor de produção (`next start`) |
 | `npm run lint` | Executa a verificação de lint (`eslint`) |
+| `npm test` | Executa os testes unitários nativos (`node --test src/lib/__tests__/*.test.ts`) |
 
 ## Estrutura principal
 
@@ -43,10 +45,12 @@ Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamen
 ├── messages/              # Traduções da interface (pt.json, en.json)
 └── src/
     ├── app/[locale]/      # Rotas App Router (/, /catalog, /hunting-list)
-    ├── components/        # Layout, providers e componentes shadcn/ui
+    ├── components/        # Layout, providers, shadcn/ui e módulos de domínio (catalog, hunting-list)
     ├── config/            # Configuração central de navegação
+    ├── data/              # Dados estáticos bilíngues (vendors.json, materials.json, recipes.json)
     ├── i18n/              # Roteamento, navegação e request config do next-intl
-    ├── lib/               # Utilitários (ex.: cn)
+    ├── lib/               # Utilitários, validação de dados, lógica da Visão Reversa e testes unitários
+    ├── store/             # Store Zustand persistido em localStorage (use-progress-store.ts)
     ├── types/             # Tipagem central de domínio e estado (game.ts)
     └── proxy.ts           # Proxy de detecção e redirecionamento de locale
 ```
