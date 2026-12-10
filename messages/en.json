@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "title": "The Best of the West — RDR2 Hunting Tracker",
+    "description": "Organize and track pelts, carcasses, feathers, and unique items for Pearson, the Trapper, and the Fence in Red Dead Redemption 2."
+  },
+  "brand": {
+    "name": "The Best of the West",
+    "subtitle": "Hunting & Crafting Catalogue",
+    "edition": "Wheeler, Rawson & Co. — 1899 Edition"
+  },
+  "nav": {
+    "catalog": "Catalogue",
+    "huntingList": "Hunting List",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "primaryLabel": "Primary navigation"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Catalogue (Light)",
+    "dark": "Night (Dark)",
+    "switchToLight": "Switch to Catalogue (Light) theme",
+    "switchToDark": "Switch to Night (Dark) theme"
+  },
+  "locale": {
+    "label": "Language",
+    "pt": "Português",
+    "en": "English",
+    "shortPt": "PT",
+    "shortEn": "EN",
+    "switchLabel": "Select interface language"
+  },
+  "vendors": {
+    "pearson": {
+      "name": "Pearson",
+      "role": "Satchels & Camp Upgrades",
+      "description": "Donate perfect pelts and carcasses at camp to craft satchels and camp upgrades."
+    },
+    "trapper": {
+      "name": "Trapper",
+      "role": "Garments, Saddles & Clothing",
+      "description": "Sell perfect and legendary pelts to unlock exclusive outfits and gear."
+    },
+    "fence": {
+      "name": "Fence",
+      "role": "Trinkets & Talismans",
+      "description": "Combine legendary animal parts and unique items for permanent stat perks."
+    }
+  },
+  "categories": {
+    "satchel": "Satchels",
+    "camp-upgrade": "Camp Upgrades",
+    "hat": "Hats",
+    "coat": "Coats",
+    "vest": "Vests",
+    "chaps": "Chaps",
+    "boots": "Boots",
+    "gloves": "Gloves",
+    "saddle": "Saddles",
+    "accessory": "Accessories",
+    "trinket": "Trinkets",
+    "talisman": "Talismans"
+  },
+  "status": {
+    "missing": "Still to hunt",
+    "inInventory": "In inventory / horse",
+    "delivered": "Delivered / Donated",
+    "completed": "Crafted",
+    "pending": "Pending"
+  },
+  "quality": {
+    "perfect": "Perfect (3-star)",
+    "legendary": "Legendary",
+    "any": "Any quality"
+  },
+  "delivery": {
+    "pelt": "Pelt only",
+    "carcass": "Full carcass",
+    "part": "Part / Feather / Horn",
+    "unique": "Unique item"
+  },
+  "home": {
+    "eyebrow": "Field Ledger — Story Mode",
+    "headline": "Track every pelt, carcass, and recipe in one place",
+    "lead": "Replace messy spreadsheets with a fast, bilingual ledger built for mobile or a second monitor while you hunt across the frontier.",
+    "ctaCatalog": "Browse Catalogue",
+    "ctaHuntingList": "Open Hunting List",
+    "quickOverviewTitle": "Catalogue Vendors",
+    "quickOverviewSubtitle": "Recipes grouped by vendor, automatically deducted from your Consolidated Hunting List.",
+    "phaseBadge": "Phase 1 — Foundation Ready",
+    "phaseNote": "Pearson's full recipe data, persistent Zustand store, and Reverse View calculation arrive in Phase 2."
+  },
+  "catalogPage": {
+    "title": "Vendor Catalogue",
+    "description": "Filter recipes and track required materials across Pearson, the Trapper, and the Fence.",
+    "comingSoonTitle": "Data and persistence arrive in Phase 2",
+    "comingSoonDescription": "Here you will mark crafted recipes and track every required ingredient by vendor."
+  },
+  "huntingListPage": {
+    "title": "Consolidated Hunting List",
+    "description": "Reverse view showing everything still to hunt, currently stowed on your horse, and already delivered.",
+    "comingSoonTitle": "Reverse View calculation arrives in Phase 2",
+    "comingSoonDescription": "This panel will automatically consolidate all remaining materials across Pearson, the Trapper, and the Fence."
+  },
+  "footer": {
+    "disclaimer": "Independent fan-made companion for Red Dead Redemption 2 (Story Mode). Progress is saved locally in your browser."
+  }
+}
