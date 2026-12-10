@@ -93,14 +93,33 @@
   "catalogPage": {
     "title": "Vendor Catalogue",
     "description": "Filter recipes and track required materials across Pearson, the Trapper, and the Fence.",
-    "comingSoonTitle": "Data and persistence arrive in Phase 2",
-    "comingSoonDescription": "Here you will mark crafted recipes and track every required ingredient by vendor."
+    "progressSummary": "{completed} of {total} crafted",
+    "markCrafted": "Mark crafted",
+    "unmarkCrafted": "Unmark crafted",
+    "readyToCraft": "Ready to craft",
+    "prerequisitesPending": "Requires prior recipes",
+    "inHorseShort": "{count} on horse",
+    "vendorComingSoonTitle": "Catalogue expanding in Phase 4",
+    "vendorComingSoonDescription": "Full Trapper and Fence recipes will be added in Phase 4 of the roadmap."
   },
   "huntingListPage": {
     "title": "Consolidated Hunting List",
     "description": "Reverse view showing everything still to hunt, currently stowed on your horse, and already delivered.",
-    "comingSoonTitle": "Reverse View calculation arrives in Phase 2",
-    "comingSoonDescription": "This panel will automatically consolidate all remaining materials across Pearson, the Trapper, and the Fence."
+    "summaryToHunt": "Units left to hunt",
+    "summaryInInventory": "In inventory / horse",
+    "summaryReadyDelivered": "Materials delivered",
+    "remainingToHuntLabel": "Left to hunt",
+    "inInventoryLabel": "On horse",
+    "deliveredLabel": "Delivered",
+    "deliverOne": "Deliver",
+    "deliverFromHorseAria": "Deliver 1 from horse to {vendor}",
+    "increaseInventoryAria": "Add 1 to inventory",
+    "decreaseInventoryAria": "Remove 1 from inventory",
+    "increaseDeliveredAria": "Add 1 delivered to {vendor}",
+    "decreaseDeliveredAria": "Remove 1 delivered to {vendor}",
+    "usedInRecipes": "{count, plural, =1 {1 pending recipe} other {# pending recipes}}",
+    "allDoneTitle": "No pending materials",
+    "allDoneDescription": "All currently listed recipes have been marked as crafted."
   },
   "footer": {
     "disclaimer": "Independent fan-made companion for Red Dead Redemption 2 (Story Mode). Progress is saved locally in your browser."
