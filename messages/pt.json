@@ -195,5 +195,9 @@
       "invalid-recipes": "Lista de receitas concluídas inválida no arquivo.",
       "invalid-materials": "Contadores de materiais inválidos no arquivo."
     }
+  },
+  "toast": {
+    "undo": "Desfazer",
+    "recipeCrafted": "{name} marcada como fabricada"
   }
 }

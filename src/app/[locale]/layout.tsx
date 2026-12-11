@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { Toaster } from "@/components/ui/toast";
 import "../globals.css";
 
 const THEME_CONFIG = {
@@ -82,6 +83,7 @@ export default async function LocaleLayout({
               {children}
             </main>
             <SiteFooter />
+            <Toaster />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>
