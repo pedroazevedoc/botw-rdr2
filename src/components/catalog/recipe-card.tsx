@@ -1,11 +1,17 @@
 "use client";
 
-import { Check, CheckCircle2, Lock, RotateCcw } from "lucide-react";
+import { Check, CheckCircle2, Info, Lock, RotateCcw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { MATERIALS_BY_ID } from "@/lib/game-data";
 import { getRecipeProgress } from "@/lib/hunting-list";
 import { cn } from "@/lib/utils";
-import type { Locale, MaterialProgress, Recipe, RecipeId } from "@/types/game";
+import type {
+  Locale,
+  MaterialId,
+  MaterialProgress,
+  Recipe,
+  RecipeId,
+} from "@/types/game";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,6 +27,7 @@ interface RecipeCardProps {
   completedRecipeIds: readonly RecipeId[];
   materialsProgress: Record<string, MaterialProgress>;
   onToggleCompleted: (recipeId: RecipeId) => void;
+  onInspectMaterial: (materialId: MaterialId) => void;
 }
 
 export function RecipeCard({
@@ -28,10 +35,12 @@ export function RecipeCard({
   completedRecipeIds,
   materialsProgress,
   onToggleCompleted,
+  onInspectMaterial,
 }: RecipeCardProps) {
   const locale = useLocale() as Locale;
   const tCatalog = useTranslations("catalogPage");
   const tStatus = useTranslations("status");
+  const tSheet = useTranslations("materialSheet");
 
   const progressInfo = getRecipeProgress(recipe, {
     completedRecipeIds: completedRecipeIds as RecipeId[],
@@ -96,45 +105,56 @@ export function RecipeCard({
             const inInventory = matProgress?.inInventory ?? 0;
             const isSatisfied =
               progressInfo.isCompleted || delivered >= ingredient.quantity;
+            const materialName = material
+              ? material.name[locale]
+              : ingredient.materialId;
 
             return (
-              <li
-                key={ingredient.materialId}
-                className="flex items-center justify-between gap-2 rounded-sm bg-muted/60 px-2.5 py-1.5 text-xs"
-              >
-                <div className="flex min-w-0 items-center gap-1.5">
-                  <CheckCircle2
-                    className={cn(
-                      "size-3.5 shrink-0",
-                      isSatisfied
-                        ? "text-status-delivered"
-                        : "text-muted-foreground/50"
-                    )}
-                    aria-hidden="true"
-                  />
-                  <span className="truncate text-foreground">
-                    {material ? material.name[locale] : ingredient.materialId}
-                  </span>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-1.5 tabular-nums">
-                  {!progressInfo.isCompleted && inInventory > 0 && (
-                    <span className="text-[11px] text-status-inventory">
-                      {tCatalog("inHorseShort", { count: inInventory })}
+              <li key={ingredient.materialId}>
+                <button
+                  type="button"
+                  onClick={() => onInspectMaterial(ingredient.materialId)}
+                  aria-label={tSheet("openDetailsAria", { name: materialName })}
+                  className="group flex w-full items-center justify-between gap-2 rounded-sm bg-muted/60 px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <CheckCircle2
+                      className={cn(
+                        "size-3.5 shrink-0",
+                        isSatisfied
+                          ? "text-status-delivered"
+                          : "text-muted-foreground/50"
+                      )}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate text-foreground group-hover:text-primary">
+                      {materialName}
                     </span>
-                  )}
-                  <span
-                    className={cn(
-                      "font-medium",
-                      isSatisfied
-                        ? "text-status-delivered"
-                        : "text-muted-foreground"
+                    <Info
+                      className="size-3 shrink-0 text-muted-foreground/60 opacity-0 transition-opacity group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-1.5 tabular-nums">
+                    {!progressInfo.isCompleted && inInventory > 0 && (
+                      <span className="text-[11px] text-status-inventory">
+                        {tCatalog("inHorseShort", { count: inInventory })}
+                      </span>
                     )}
-                  >
-                    {Math.min(delivered, ingredient.quantity)}/
-                    {ingredient.quantity}
-                  </span>
-                </div>
+                    <span
+                      className={cn(
+                        "font-medium",
+                        isSatisfied
+                          ? "text-status-delivered"
+                          : "text-muted-foreground"
+                      )}
+                    >
+                      {Math.min(delivered, ingredient.quantity)}/
+                      {ingredient.quantity}
+                    </span>
+                  </div>
+                </button>
               </li>
             );
           })}
