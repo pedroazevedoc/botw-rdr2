@@ -115,20 +115,20 @@ Checklist detalhado e executável derivado de [docs/PRD.md](./PRD.md) e alinhado
 ## Fase 4 — Expansão & Backup (Receptador, Armadilheiro e Exportar/Importar JSON)
 
 ### 4.1. Expansão de Dados — Receptador (Fence)
-- [ ] Adicionar em `src/data/materials.json` todos os materiais lendários e itens únicos necessários para o **Receptador** (com `animal` e `recommendedWeapon` omitidos quando não aplicáveis)
-- [ ] Adicionar em `src/data/recipes.json` todos os **Amuletos (`trinket`)** e **Talismãs (`talisman`)** com preços e ingredientes normalizados
+- [x] Adicionar em `src/data/materials.json` todos os materiais lendários e itens únicos necessários para o **Receptador** (com `animal` e `recommendedWeapon` omitidos quando não aplicáveis)
+- [x] Adicionar em `src/data/recipes.json` todos os **Amuletos (`trinket`)** e **Talismãs (`talisman`)** com preços e ingredientes normalizados
 
 ### 4.2. Expansão de Dados — Armadilheiro (Trapper)
-- [ ] Adicionar em `src/data/materials.json` todos os materiais (peles, penas, carcaças e partes lendárias) exigidos pelo **Armadilheiro**
-- [ ] Adicionar em `src/data/recipes.json` todas as peças avulsas e conjuntos do **Armadilheiro**, cada peça com sua própria categoria (`hat`, `coat`, `vest`, `chaps`, `boots`, `gloves`, `saddle`, `accessory`) agrupada via `outfitSet`
-- [ ] Executar validação automatizada de integridade em 100% da base (`materials.json` + `recipes.json`)
+- [x] Adicionar em `src/data/materials.json` todos os materiais (peles, penas, carcaças e partes lendárias) exigidos pelo **Armadilheiro**
+- [x] Adicionar em `src/data/recipes.json` todas as peças avulsas e conjuntos do **Armadilheiro**, cada peça com sua própria categoria (`hat`, `coat`, `vest`, `chaps`, `boots`, `gloves`, `saddle`, `accessory`) agrupada via `outfitSet`
+- [x] Executar validação automatizada de integridade em 100% da base (`materials.json` + `recipes.json`)
 
 ### 4.3. Backup Local — Exportar e Importar `.json`
-- [ ] Implementar lógica pura em `src/lib/backup.ts` para serializar (`ProgressBackupFile`) e validar rigorosamente arquivos `.json` importados (`schemaVersion`, IDs, contadores numéricos não negativos)
-- [ ] Criar controles na interface para **Exportar progresso** (download de arquivo `.json` com data) e **Importar progresso** (upload com validação, feedback de erro traduzido e confirmação antes de sobrescrever)
-- [ ] Garantir que arquivos corrompidos ou incompatíveis sejam rejeitados sem corromper o `localStorage` atual
+- [x] Implementar lógica pura em `src/lib/backup.ts` para serializar (`ProgressBackupFile`) e validar rigorosamente arquivos `.json` importados (`schemaVersion`, IDs, contadores numéricos não negativos)
+- [x] Criar controles na interface para **Exportar progresso** (download de arquivo `.json` com data) e **Importar progresso** (upload com validação, feedback de erro traduzido e confirmação antes de sobrescrever)
+- [x] Garantir que arquivos corrompidos ou incompatíveis sejam rejeitados sem corromper o `localStorage` atual
 
 ### 4.4. Revisão Final e Entrega do MVP
-- [ ] Revisar geração estática (SSG) das rotas, performance com a base completa e tamanho do bundle
-- [ ] Verificar consistência visual em ambos os temas (Catálogo Claro e Noturno), em `pt` e `en`, no desktop e mobile
-- [ ] Rodar suíte completa de verificação (`npx tsc --noEmit`, `npm run lint`, testes unitários e `npm run build`)
+- [x] Revisar geração estática (SSG) das rotas, performance com a base completa e tamanho do bundle
+- [x] Verificar consistência visual em ambos os temas (Catálogo Claro e Noturno), em `pt` e `en`, no desktop e mobile
+- [x] Rodar suíte completa de verificação (`npx tsc --noEmit`, `npm run lint`, testes unitários e `npm run build`)
