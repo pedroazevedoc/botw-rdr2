@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { PackageOpen, RotateCcw, SearchX } from "lucide-react";
+import { RotateCcw, SearchX } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { getRecipesByVendor, MATERIALS_BY_ID, VENDORS } from "@/lib/game-data";
 import {
@@ -43,16 +43,32 @@ import {
   type ActiveFilterBadge,
 } from "@/components/shared/search-filter-bar";
 
-const PEARSON_CATEGORY_ORDER: readonly RecipeCategory[] = [
-  "satchel",
-  "camp-upgrade",
-];
+const VENDOR_CATEGORY_ORDER: Record<VendorId, readonly RecipeCategory[]> = {
+  pearson: ["satchel", "camp-upgrade"],
+  trapper: [
+    "saddle",
+    "hat",
+    "coat",
+    "vest",
+    "chaps",
+    "boots",
+    "gloves",
+    "accessory",
+  ],
+  fence: ["talisman", "trinket"],
+};
 
-const PEARSON_RECIPES = getRecipesByVendor("pearson");
-const PEARSON_RECIPE_INDEX = createRecipeSearchIndex(
-  PEARSON_RECIPES,
-  MATERIALS_BY_ID
-);
+const RECIPES_BY_VENDOR: Record<VendorId, readonly Recipe[]> = {
+  pearson: getRecipesByVendor("pearson"),
+  trapper: getRecipesByVendor("trapper"),
+  fence: getRecipesByVendor("fence"),
+};
+
+const RECIPE_INDEX_BY_VENDOR = {
+  pearson: createRecipeSearchIndex(RECIPES_BY_VENDOR.pearson, MATERIALS_BY_ID),
+  trapper: createRecipeSearchIndex(RECIPES_BY_VENDOR.trapper, MATERIALS_BY_ID),
+  fence: createRecipeSearchIndex(RECIPES_BY_VENDOR.fence, MATERIALS_BY_ID),
+};
 
 function groupRecipesByCategory(
   recipes: readonly Recipe[],
@@ -95,6 +111,7 @@ export function VendorCatalog() {
   const tSearch = useTranslations("search");
   const tFilters = useTranslations("filters");
 
+  const [activeVendor, setActiveVendor] = useState<VendorId>("pearson");
   const [filters, setFilters] = useState<CatalogFilterState>(
     DEFAULT_CATALOG_FILTERS
   );
@@ -110,37 +127,57 @@ export function VendorCatalog() {
     (state) => state.toggleRecipeCompleted
   );
 
+  const activeVendorRecipes = RECIPES_BY_VENDOR[activeVendor];
+  const activeVendorCategories = VENDOR_CATEGORY_ORDER[activeVendor];
+
+  const handleVendorChange = (nextVendor: string) => {
+    const vendor = nextVendor as VendorId;
+    setActiveVendor(vendor);
+    setFilters((prev) => ({
+      ...prev,
+      category: "all",
+    }));
+  };
+
   const matchingRecipeIds = useMemo(
-    () => searchRecipeIds(PEARSON_RECIPE_INDEX, filters.query),
-    [filters.query]
+    () => searchRecipeIds(RECIPE_INDEX_BY_VENDOR[activeVendor], filters.query),
+    [activeVendor, filters.query]
   );
 
-  const filteredPearsonRecipes = useMemo(
+  const filteredRecipes = useMemo(
     () =>
       filterVendorRecipes(
-        PEARSON_RECIPES,
+        activeVendorRecipes,
         { completedRecipeIds, materials: materialsProgress },
         filters,
         matchingRecipeIds
       ),
-    [completedRecipeIds, materialsProgress, filters, matchingRecipeIds]
+    [
+      activeVendorRecipes,
+      completedRecipeIds,
+      materialsProgress,
+      filters,
+      matchingRecipeIds,
+    ]
   );
 
-  const pearsonGroups = useMemo(
-    () => groupRecipesByCategory(filteredPearsonRecipes, PEARSON_CATEGORY_ORDER),
-    [filteredPearsonRecipes]
+  const recipeGroups = useMemo(
+    () => groupRecipesByCategory(filteredRecipes, activeVendorCategories),
+    [filteredRecipes, activeVendorCategories]
   );
 
-  const pearsonCompletedCount = useMemo(() => {
+  const completedCount = useMemo(() => {
     const completedSet = new Set(completedRecipeIds);
-    return PEARSON_RECIPES.filter((recipe) => completedSet.has(recipe.id))
+    return activeVendorRecipes.filter((recipe) => completedSet.has(recipe.id))
       .length;
-  }, [completedRecipeIds]);
+  }, [activeVendorRecipes, completedRecipeIds]);
 
   const categoryOptions: FilterChipOption<RecipeCategory | "all">[] = [
     { value: "all", label: tFilters("allFeminine") },
-    { value: "satchel", label: tCategories("satchel") },
-    { value: "camp-upgrade", label: tCategories("camp-upgrade") },
+    ...activeVendorCategories.map((category) => ({
+      value: category,
+      label: tCategories(category),
+    })),
   ];
 
   const statusOptions: FilterChipOption<CatalogRecipeStatusFilter>[] = [
@@ -175,7 +212,11 @@ export function VendorCatalog() {
 
   return (
     <>
-      <Tabs defaultValue="pearson" className="flex flex-col gap-6">
+      <Tabs
+        value={activeVendor}
+        onValueChange={handleVendorChange}
+        className="flex flex-col gap-6"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <TabsList>
             {VENDORS.map((vendor) => (
@@ -185,134 +226,102 @@ export function VendorCatalog() {
             ))}
           </TabsList>
 
-          <Badge variant="outline">
+          <Badge variant="outline" className="tabular-nums">
             {tCatalog("progressSummary", {
-              completed: pearsonCompletedCount,
-              total: PEARSON_RECIPES.length,
+              completed: completedCount,
+              total: activeVendorRecipes.length,
             })}
           </Badge>
         </div>
 
-        {VENDORS.map((vendor) => {
-          const vendorId: VendorId = vendor.id;
+        <TabsContent value={activeVendor} className="flex flex-col gap-6">
+          <SearchFilterBar
+            query={filters.query}
+            onQueryChange={(query) =>
+              setFilters((prev) => ({ ...prev, query }))
+            }
+            searchPlaceholder={tSearch("catalogPlaceholder")}
+            resultsLabel={tSearch("resultsCount", {
+              shown: filteredRecipes.length,
+              total: activeVendorRecipes.length,
+            })}
+            sheetTitle={tFilters("catalogSheetTitle")}
+            sheetDescription={tFilters("catalogSheetDescription")}
+            activeFilters={activeFilterBadges}
+            hasAnyFilter={hasActiveCatalogFilters(filters)}
+            onClearAll={() => setFilters(DEFAULT_CATALOG_FILTERS)}
+          >
+            <FilterChipGroup
+              label={tFilters("categoryLabel")}
+              value={filters.category}
+              options={categoryOptions}
+              onChange={(category) =>
+                setFilters((prev) => ({ ...prev, category }))
+              }
+            />
+            <Separator />
+            <FilterChipGroup
+              label={tFilters("statusLabel")}
+              value={filters.status}
+              options={statusOptions}
+              onChange={(status) => setFilters((prev) => ({ ...prev, status }))}
+            />
+          </SearchFilterBar>
 
-          if (vendorId !== "pearson") {
-            return (
-              <TabsContent key={vendorId} value={vendorId}>
-                <Empty className="border border-dashed border-border bg-card/50">
-                  <EmptyHeader>
-                    <EmptyMedia variant="icon">
-                      <PackageOpen aria-hidden="true" />
-                    </EmptyMedia>
-                    <EmptyTitle className="font-serif text-lg">
-                      {tCatalog("vendorComingSoonTitle")}
-                    </EmptyTitle>
-                    <EmptyDescription>
-                      {tCatalog("vendorComingSoonDescription")}
-                    </EmptyDescription>
-                  </EmptyHeader>
-                </Empty>
-              </TabsContent>
-            );
-          }
+          {recipeGroups.length === 0 ? (
+            <Empty className="border border-dashed border-border bg-card/50">
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <SearchX aria-hidden="true" />
+                </EmptyMedia>
+                <EmptyTitle className="font-serif text-lg">
+                  {tFilters("emptyTitle")}
+                </EmptyTitle>
+                <EmptyDescription>
+                  {tFilters("emptyDescription")}
+                </EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setFilters(DEFAULT_CATALOG_FILTERS)}
+                >
+                  <RotateCcw data-icon="inline-start" aria-hidden="true" />
+                  <span>{tFilters("clear")}</span>
+                </Button>
+              </EmptyContent>
+            </Empty>
+          ) : (
+            <div className="flex flex-col gap-8">
+              {recipeGroups.map(({ category, items }, index) => (
+                <section key={category} className="flex flex-col gap-4">
+                  {index > 0 && <Separator />}
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-xl font-bold text-foreground">
+                      {tCategories(category)}
+                    </h2>
+                    <Badge variant="secondary">{items.length}</Badge>
+                  </div>
 
-          return (
-            <TabsContent
-              key={vendorId}
-              value={vendorId}
-              className="flex flex-col gap-6"
-            >
-              <SearchFilterBar
-                query={filters.query}
-                onQueryChange={(query) =>
-                  setFilters((prev) => ({ ...prev, query }))
-                }
-                searchPlaceholder={tSearch("catalogPlaceholder")}
-                resultsLabel={tSearch("resultsCount", {
-                  shown: filteredPearsonRecipes.length,
-                  total: PEARSON_RECIPES.length,
-                })}
-                sheetTitle={tFilters("catalogSheetTitle")}
-                sheetDescription={tFilters("catalogSheetDescription")}
-                activeFilters={activeFilterBadges}
-                hasAnyFilter={hasActiveCatalogFilters(filters)}
-                onClearAll={() => setFilters(DEFAULT_CATALOG_FILTERS)}
-              >
-                <FilterChipGroup
-                  label={tFilters("categoryLabel")}
-                  value={filters.category}
-                  options={categoryOptions}
-                  onChange={(category) =>
-                    setFilters((prev) => ({ ...prev, category }))
-                  }
-                />
-                <Separator />
-                <FilterChipGroup
-                  label={tFilters("statusLabel")}
-                  value={filters.status}
-                  options={statusOptions}
-                  onChange={(status) =>
-                    setFilters((prev) => ({ ...prev, status }))
-                  }
-                />
-              </SearchFilterBar>
-
-              {pearsonGroups.length === 0 ? (
-                <Empty className="border border-dashed border-border bg-card/50">
-                  <EmptyHeader>
-                    <EmptyMedia variant="icon">
-                      <SearchX aria-hidden="true" />
-                    </EmptyMedia>
-                    <EmptyTitle className="font-serif text-lg">
-                      {tFilters("emptyTitle")}
-                    </EmptyTitle>
-                    <EmptyDescription>
-                      {tFilters("emptyDescription")}
-                    </EmptyDescription>
-                  </EmptyHeader>
-                  <EmptyContent>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setFilters(DEFAULT_CATALOG_FILTERS)}
-                    >
-                      <RotateCcw data-icon="inline-start" aria-hidden="true" />
-                      <span>{tFilters("clear")}</span>
-                    </Button>
-                  </EmptyContent>
-                </Empty>
-              ) : (
-                <div className="flex flex-col gap-8">
-                  {pearsonGroups.map(({ category, items }, index) => (
-                    <section key={category} className="flex flex-col gap-4">
-                      {index > 0 && <Separator />}
-                      <div className="flex items-center justify-between gap-2">
-                        <h2 className="text-xl font-bold text-foreground">
-                          {tCategories(category)}
-                        </h2>
-                        <Badge variant="secondary">{items.length}</Badge>
-                      </div>
-
-                      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                        {items.map((recipe) => (
-                          <RecipeCard
-                            key={recipe.id}
-                            recipe={recipe}
-                            completedRecipeIds={completedRecipeIds}
-                            materialsProgress={materialsProgress}
-                            onToggleCompleted={toggleRecipeCompleted}
-                            onInspectMaterial={setSelectedMaterialId}
-                          />
-                        ))}
-                      </div>
-                    </section>
-                  ))}
-                </div>
-              )}
-            </TabsContent>
-          );
-        })}
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {items.map((recipe) => (
+                      <RecipeCard
+                        key={recipe.id}
+                        recipe={recipe}
+                        completedRecipeIds={completedRecipeIds}
+                        materialsProgress={materialsProgress}
+                        onToggleCompleted={toggleRecipeCompleted}
+                        onInspectMaterial={setSelectedMaterialId}
+                      />
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          )}
+        </TabsContent>
       </Tabs>
 
       <MaterialDetailSheet

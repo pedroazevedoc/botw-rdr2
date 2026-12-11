@@ -17,6 +17,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { BackupSheet } from "@/components/layout/backup-sheet";
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
@@ -86,6 +87,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <LocaleSwitcher />
+          <BackupSheet />
           <ThemeToggle />
 
           <div className="md:hidden">

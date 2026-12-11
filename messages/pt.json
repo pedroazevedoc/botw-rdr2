@@ -87,8 +87,8 @@
     "ctaHuntingList": "Abrir Lista de Caça",
     "quickOverviewTitle": "Vendedores do Catálogo",
     "quickOverviewSubtitle": "Receitas organizadas por personagem, com abate automático na Lista de Caça Consolidada.",
-    "phaseBadge": "Fase 1 — Base Pronta",
-    "phaseNote": "O catálogo completo do Pearson, o store persistente (Zustand) e o cálculo da Visão Reversa entram na Fase 2."
+    "phaseBadge": "MVP Completo",
+    "phaseNote": "Inclui Pearson, Armadilheiro e Receptador, Visão Reversa por vendedor, busca bilíngue cruzada e backup local em JSON."
   },
   "catalogPage": {
     "title": "Catálogo por Vendedor",
@@ -99,8 +99,8 @@
     "readyToCraft": "Pronto para fabricar",
     "prerequisitesPending": "Requer receitas anteriores",
     "inHorseShort": "{count} no cavalo",
-    "vendorComingSoonTitle": "Catálogo em expansão (Fase 4)",
-    "vendorComingSoonDescription": "As receitas completas do Armadilheiro e do Receptador serão adicionadas na Fase 4 do roadmap."
+    "outfitSetLabel": "Conjunto: {set}",
+    "priceLabel": "${price}"
   },
   "huntingListPage": {
     "title": "Lista de Caça Consolidada",
@@ -163,5 +163,37 @@
     "pendingRecipesTitle": "Receitas pendentes que usam este material",
     "noPendingRecipes": "Nenhuma receita pendente precisa deste material no momento.",
     "quantityNeeded": "{quantity}x"
+  },
+  "backup": {
+    "openButtonAria": "Abrir backup e dados locais",
+    "sheetTitle": "Backup e Dados Locais",
+    "sheetDescription": "Exporte seu progresso em JSON para salvar ou transferir entre dispositivos, ou importe um backup anterior.",
+    "currentSummaryTitle": "Progresso atual salvo",
+    "currentStats": "{recipes} receitas fabricadas · {materials} materiais registrados",
+    "exportTitle": "Exportar progresso",
+    "exportDescription": "Baixe um arquivo .json com todas as receitas concluídas e contadores de peles.",
+    "exportButton": "Exportar .json",
+    "exportSuccess": "Backup exportado com sucesso.",
+    "importTitle": "Importar progresso",
+    "importDescription": "Selecione um arquivo .json exportado anteriormente. O arquivo será validado antes de substituir seus dados.",
+    "selectFileButton": "Selecionar arquivo .json",
+    "previewTitle": "Prévia do backup",
+    "previewStats": "{recipes} receitas fabricadas · {materials} materiais registrados",
+    "previewIgnored": "{count} identificador(es) desconhecido(s) serão ignorados com segurança.",
+    "confirmImport": "Confirmar importação",
+    "cancel": "Cancelar",
+    "importSuccess": "Progresso importado com sucesso.",
+    "resetTitle": "Zerar progresso local",
+    "resetDescription": "Remove todas as receitas marcadas e contadores salvos neste navegador.",
+    "resetButton": "Zerar progresso",
+    "resetConfirm": "Confirmar limpeza",
+    "resetSuccess": "Progresso local zerado.",
+    "errors": {
+      "invalid-json": "O arquivo selecionado não é um JSON válido.",
+      "invalid-structure": "A estrutura do arquivo de backup é inválida.",
+      "unsupported-version": "Versão de schema do backup não suportada.",
+      "invalid-recipes": "Lista de receitas concluídas inválida no arquivo.",
+      "invalid-materials": "Contadores de materiais inválidos no arquivo."
+    }
   }
 }

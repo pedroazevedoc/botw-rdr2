@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { CheckCircle2, RotateCcw, SearchX } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { MATERIALS, MATERIALS_BY_ID, RECIPES } from "@/lib/game-data";
+import { MATERIALS, MATERIALS_BY_ID, RECIPES, VENDORS } from "@/lib/game-data";
 import {
   DEFAULT_HUNTING_FILTERS,
   filterHuntingList,
@@ -21,6 +21,7 @@ import type {
   MaterialHuntingStatus,
   MaterialId,
   MaterialQuality,
+  VendorId,
 } from "@/types/game";
 import { Button } from "@/components/ui/button";
 import {
@@ -77,6 +78,7 @@ export function HuntingListBoard() {
   const tStatus = useTranslations("status");
   const tQuality = useTranslations("quality");
   const tDelivery = useTranslations("delivery");
+  const tVendors = useTranslations("vendors");
 
   const [filters, setFilters] = useState<HuntingListFilterState>(
     DEFAULT_HUNTING_FILTERS
@@ -148,7 +150,22 @@ export function HuntingListBoard() {
     { value: "unique", label: tDelivery("unique") },
   ];
 
+  const vendorOptions: FilterChipOption<VendorId | "all">[] = [
+    { value: "all", label: tFilters("all") },
+    ...VENDORS.map((vendor) => ({
+      value: vendor.id,
+      label: tVendors(`${vendor.id}.name`),
+    })),
+  ];
+
   const activeFilterBadges: ActiveFilterBadge[] = [];
+  if (filters.vendor !== "all") {
+    activeFilterBadges.push({
+      id: "vendor",
+      label: `${tFilters("vendorLabel")}: ${tVendors(`${filters.vendor}.name`)}`,
+      onRemove: () => setFilters((prev) => ({ ...prev, vendor: "all" })),
+    });
+  }
   if (filters.status !== "all") {
     const label =
       statusOptions.find((opt) => opt.value === filters.status)?.label ??
@@ -224,6 +241,13 @@ export function HuntingListBoard() {
           hasAnyFilter={hasActiveHuntingFilters(filters)}
           onClearAll={() => setFilters(DEFAULT_HUNTING_FILTERS)}
         >
+          <FilterChipGroup
+            label={tFilters("vendorLabel")}
+            value={filters.vendor}
+            options={vendorOptions}
+            onChange={(vendor) => setFilters((prev) => ({ ...prev, vendor }))}
+          />
+          <Separator />
           <FilterChipGroup
             label={tFilters("statusLabel")}
             value={filters.status}
