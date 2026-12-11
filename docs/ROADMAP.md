@@ -91,24 +91,24 @@ Checklist detalhado e executável derivado de [docs/PRD.md](./PRD.md) e alinhado
 ## Fase 3 — Busca & UX (Busca Bilíngue Cruzada, Ficha Rápida e Filtros)
 
 ### 3.1. Busca Bilíngue Cruzada (`Fuse.js`)
-- [ ] Implementar motor de busca puro em `src/lib/search.ts` usando `Fuse.js`
-- [ ] Indexar simultaneamente `name.pt`, `name.en`, `animal.pt`, `animal.en` e `aliases` (`pt`/`en`), com normalização de acentos e tolerância a erros de digitação
-- [ ] Validar busca cruzada (ex.: buscar `"Cougar"` com interface em PT-BR retorna **Suçuarana**; buscar `"Suçuarana"` em EN retorna **Cougar**)
-- [ ] Integrar barra de busca global acessível no Catálogo e na Lista de Caça
+- [x] Implementar motor de busca puro em `src/lib/search.ts` usando `Fuse.js`
+- [x] Indexar simultaneamente `name.pt`, `name.en`, `animal.pt`, `animal.en` e `aliases` (`pt`/`en`), com normalização de acentos e tolerância a erros de digitação
+- [x] Validar busca cruzada (ex.: buscar `"Cougar"` com interface em PT-BR retorna **Suçuarana**; buscar `"Suçuarana"` em EN retorna **Cougar**)
+- [x] Integrar barra de busca global acessível no Catálogo e na Lista de Caça
 
 ### 3.2. Ficha Rápida do Material / Animal
-- [ ] Criar componente responsivo de Ficha Rápida (`Sheet` / `Drawer` do `shadcn/ui`) ao clicar em um material
-- [ ] Exibir qualidade exigida, tipo de entrega, arma e munição ideais (quando aplicável) e região principal no mapa
-- [ ] Listar todas as receitas pendentes que utilizam aquele material, agrupadas por vendedor, com atalhos para atualizar o progresso
+- [x] Criar componente responsivo de Ficha Rápida (`Sheet` / `Drawer` do `shadcn/ui`) ao clicar em um material
+- [x] Exibir qualidade exigida, tipo de entrega, arma e munição ideais (quando aplicável) e região principal no mapa
+- [x] Listar todas as receitas pendentes que utilizam aquele material, agrupadas por vendedor, com atalhos para atualizar o progresso
 
 ### 3.3. Filtros e Polimento de UX
-- [ ] Adicionar filtros combináveis: vendedor, categoria, status de caça (`Falta caçar`, `No inventário`, `Entregue`), qualidade e tipo de entrega
-- [ ] Otimizar interações de clique rápido para segundo monitor e mobile (alvos de toque adequados, feedback visual imediato, empty states traduzidos)
+- [x] Adicionar filtros combináveis: vendedor, categoria, status de caça (`Falta caçar`, `No inventário`, `Entregue`), qualidade e tipo de entrega
+- [x] Otimizar interações de clique rápido para segundo monitor e mobile (alvos de toque adequados, feedback visual imediato, empty states traduzidos)
 
 ### 3.4. Critérios de Aceite da Fase 3
-- [ ] Busca bilíngue cruzada testada em `pt` e `en` com typos e sem acentos
-- [ ] Ficha rápida exibe corretamente tanto materiais de caça quanto itens únicos sem campos vazios quebrados
-- [ ] Todos os textos de filtros, badges e estados vazios vêm dos arquivos do `next-intl`
+- [x] Busca bilíngue cruzada testada em `pt` e `en` com typos e sem acentos
+- [x] Ficha rápida exibe corretamente tanto materiais de caça quanto itens únicos sem campos vazios quebrados
+- [x] Todos os textos de filtros, badges e estados vazios vêm dos arquivos do `next-intl`
 
 ---
 
