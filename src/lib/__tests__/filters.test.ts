@@ -61,7 +61,25 @@ describe("filterHuntingList and filterVendorRecipes", () => {
       { ...DEFAULT_HUNTING_FILTERS, quality: "any", deliveryType: "part" },
       null
     );
-    assert.equal(anyQualityParts.length, 3);
+    assert.ok(anyQualityParts.length >= 5);
+    assert.ok(
+      anyQualityParts.every((item) => {
+        const mat = materialsById.get(item.materialId);
+        return mat?.quality === "any" && mat?.deliveryType === "part";
+      })
+    );
+
+    const fenceUniqueItems = filterHuntingList(
+      needs,
+      materialsById,
+      {
+        ...DEFAULT_HUNTING_FILTERS,
+        vendor: "fence",
+        deliveryType: "unique",
+      },
+      null
+    );
+    assert.ok(fenceUniqueItems.length >= 9);
   });
 
   it("filters catalog recipes by category and completion status", () => {

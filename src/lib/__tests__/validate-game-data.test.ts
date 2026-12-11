@@ -14,7 +14,7 @@ const recipes = JSON.parse(readFileSync(recipesPath, "utf8")) as Recipe[];
 /**
  * Testes unitários para a validação de dados do jogo.
  */
-describe("validateGameData (Pearson dataset integrity)", () => {
+describe("validateGameData (Full dataset integrity: Pearson, Fence, Trapper)", () => {
   it("validates all materials.json and recipes.json entries without errors", () => {
     const result = validateGameData(materials, recipes);
     assert.equal(
@@ -22,8 +22,11 @@ describe("validateGameData (Pearson dataset integrity)", () => {
       true,
       `Data validation failed:\n${result.errors.join("\n")}`
     );
-    assert.ok(materials.length >= 28);
-    assert.ok(recipes.length >= 24);
+    assert.ok(materials.length >= 65);
+    assert.ok(recipes.length >= 70);
+    assert.ok(recipes.some((r) => r.vendor === "pearson"));
+    assert.ok(recipes.some((r) => r.vendor === "fence"));
+    assert.ok(recipes.some((r) => r.vendor === "trapper"));
   });
 
   it("detects dangling materialId references and invalid IDs", () => {
