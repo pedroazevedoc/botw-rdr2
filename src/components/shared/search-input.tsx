@@ -2,8 +2,12 @@
 
 import { Search, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 
 interface SearchInputProps {
   value: string;
@@ -19,30 +23,27 @@ export function SearchInput({
   const tSearch = useTranslations("search");
 
   return (
-    <div className="relative flex items-center">
-      <Search
-        className="pointer-events-none absolute left-3 size-4 text-muted-foreground"
-        aria-hidden="true"
-      />
-      <Input
+    <InputGroup>
+      <InputGroupAddon align="inline-start">
+        <Search aria-hidden="true" />
+      </InputGroupAddon>
+      <InputGroupInput
         type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="pl-9 pr-9"
       />
       {value.length > 0 && (
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-xs"
-          onClick={() => onChange("")}
-          aria-label={tSearch("clearAria")}
-          className="absolute right-1.5"
-        >
-          <X aria-hidden="true" />
-        </Button>
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton
+            size="icon-xs"
+            onClick={() => onChange("")}
+            aria-label={tSearch("clearAria")}
+          >
+            <X aria-hidden="true" />
+          </InputGroupButton>
+        </InputGroupAddon>
       )}
-    </div>
+    </InputGroup>
   );
 }

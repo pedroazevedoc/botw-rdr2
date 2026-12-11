@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { PackageOpen, RotateCcw, SearchX } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { getRecipesByVendor, MATERIALS_BY_ID, VENDORS } from "@/lib/game-data";
 import {
@@ -22,12 +22,13 @@ import type {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -37,7 +38,10 @@ import {
   type FilterChipOption,
 } from "@/components/shared/filter-chip-group";
 import { MaterialDetailSheet } from "@/components/shared/material-detail-sheet";
-import { SearchInput } from "@/components/shared/search-input";
+import {
+  SearchFilterBar,
+  type ActiveFilterBadge,
+} from "@/components/shared/search-filter-bar";
 
 const PEARSON_CATEGORY_ORDER: readonly RecipeCategory[] = [
   "satchel",
@@ -74,7 +78,7 @@ function CatalogSkeleton() {
   return (
     <div className="flex flex-col gap-6">
       <Skeleton className="h-9 w-72" />
-      <Skeleton className="h-24 w-full rounded-lg" />
+      <Skeleton className="h-9 w-full rounded-lg" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 6 }).map((_, index) => (
           <Skeleton key={index} className="h-52 w-full rounded-lg" />
@@ -133,8 +137,6 @@ export function VendorCatalog() {
       .length;
   }, [completedRecipeIds]);
 
-  const filtersActive = hasActiveCatalogFilters(filters);
-
   const categoryOptions: FilterChipOption<RecipeCategory | "all">[] = [
     { value: "all", label: tFilters("allFeminine") },
     { value: "satchel", label: tCategories("satchel") },
@@ -147,6 +149,25 @@ export function VendorCatalog() {
     { value: "ready", label: tFilters("recipeReady") },
     { value: "completed", label: tFilters("recipeCompleted") },
   ];
+
+  const activeFilterBadges: ActiveFilterBadge[] = [];
+  if (filters.category !== "all") {
+    activeFilterBadges.push({
+      id: "category",
+      label: `${tFilters("categoryLabel")}: ${tCategories(filters.category)}`,
+      onRemove: () => setFilters((prev) => ({ ...prev, category: "all" })),
+    });
+  }
+  if (filters.status !== "all") {
+    const statusLabel =
+      statusOptions.find((opt) => opt.value === filters.status)?.label ??
+      filters.status;
+    activeFilterBadges.push({
+      id: "status",
+      label: `${tFilters("statusLabel")}: ${statusLabel}`,
+      onRemove: () => setFilters((prev) => ({ ...prev, status: "all" })),
+    });
+  }
 
   if (!hasHydrated) {
     return <CatalogSkeleton />;
@@ -178,16 +199,19 @@ export function VendorCatalog() {
           if (vendorId !== "pearson") {
             return (
               <TabsContent key={vendorId} value={vendorId}>
-                <Card className="border-dashed">
-                  <CardHeader>
-                    <CardTitle className="font-serif text-lg">
+                <Empty className="border border-dashed border-border bg-card/50">
+                  <EmptyHeader>
+                    <EmptyMedia variant="icon">
+                      <PackageOpen aria-hidden="true" />
+                    </EmptyMedia>
+                    <EmptyTitle className="font-serif text-lg">
                       {tCatalog("vendorComingSoonTitle")}
-                    </CardTitle>
-                    <CardDescription>
+                    </EmptyTitle>
+                    <EmptyDescription>
                       {tCatalog("vendorComingSoonDescription")}
-                    </CardDescription>
-                  </CardHeader>
-                </Card>
+                    </EmptyDescription>
+                  </EmptyHeader>
+                </Empty>
               </TabsContent>
             );
           }
@@ -198,74 +222,55 @@ export function VendorCatalog() {
               value={vendorId}
               className="flex flex-col gap-6"
             >
-              <Card>
-                <CardContent className="flex flex-col gap-3 pt-4">
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex-1">
-                      <SearchInput
-                        value={filters.query}
-                        onChange={(query) =>
-                          setFilters((prev) => ({ ...prev, query }))
-                        }
-                        placeholder={tSearch("catalogPlaceholder")}
-                      />
-                    </div>
-                    <div className="flex items-center justify-between gap-2 sm:justify-end">
-                      <Badge variant="outline">
-                        {tSearch("resultsCount", {
-                          shown: filteredPearsonRecipes.length,
-                          total: PEARSON_RECIPES.length,
-                        })}
-                      </Badge>
-                      {filtersActive && (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="xs"
-                          onClick={() => setFilters(DEFAULT_CATALOG_FILTERS)}
-                        >
-                          <RotateCcw
-                            data-icon="inline-start"
-                            aria-hidden="true"
-                          />
-                          <span>{tFilters("clear")}</span>
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-2">
-                    <FilterChipGroup
-                      label={tFilters("categoryLabel")}
-                      value={filters.category}
-                      options={categoryOptions}
-                      onChange={(category) =>
-                        setFilters((prev) => ({ ...prev, category }))
-                      }
-                    />
-                    <FilterChipGroup
-                      label={tFilters("statusLabel")}
-                      value={filters.status}
-                      options={statusOptions}
-                      onChange={(status) =>
-                        setFilters((prev) => ({ ...prev, status }))
-                      }
-                    />
-                  </div>
-                </CardContent>
-              </Card>
+              <SearchFilterBar
+                query={filters.query}
+                onQueryChange={(query) =>
+                  setFilters((prev) => ({ ...prev, query }))
+                }
+                searchPlaceholder={tSearch("catalogPlaceholder")}
+                resultsLabel={tSearch("resultsCount", {
+                  shown: filteredPearsonRecipes.length,
+                  total: PEARSON_RECIPES.length,
+                })}
+                sheetTitle={tFilters("catalogSheetTitle")}
+                sheetDescription={tFilters("catalogSheetDescription")}
+                activeFilters={activeFilterBadges}
+                hasAnyFilter={hasActiveCatalogFilters(filters)}
+                onClearAll={() => setFilters(DEFAULT_CATALOG_FILTERS)}
+              >
+                <FilterChipGroup
+                  label={tFilters("categoryLabel")}
+                  value={filters.category}
+                  options={categoryOptions}
+                  onChange={(category) =>
+                    setFilters((prev) => ({ ...prev, category }))
+                  }
+                />
+                <Separator />
+                <FilterChipGroup
+                  label={tFilters("statusLabel")}
+                  value={filters.status}
+                  options={statusOptions}
+                  onChange={(status) =>
+                    setFilters((prev) => ({ ...prev, status }))
+                  }
+                />
+              </SearchFilterBar>
 
               {pearsonGroups.length === 0 ? (
-                <Card className="border-dashed">
-                  <CardHeader>
-                    <CardTitle className="font-serif text-lg">
+                <Empty className="border border-dashed border-border bg-card/50">
+                  <EmptyHeader>
+                    <EmptyMedia variant="icon">
+                      <SearchX aria-hidden="true" />
+                    </EmptyMedia>
+                    <EmptyTitle className="font-serif text-lg">
                       {tFilters("emptyTitle")}
-                    </CardTitle>
-                    <CardDescription>
+                    </EmptyTitle>
+                    <EmptyDescription>
                       {tFilters("emptyDescription")}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
+                    </EmptyDescription>
+                  </EmptyHeader>
+                  <EmptyContent>
                     <Button
                       type="button"
                       variant="outline"
@@ -275,8 +280,8 @@ export function VendorCatalog() {
                       <RotateCcw data-icon="inline-start" aria-hidden="true" />
                       <span>{tFilters("clear")}</span>
                     </Button>
-                  </CardContent>
-                </Card>
+                  </EmptyContent>
+                </Empty>
               ) : (
                 <div className="flex flex-col gap-8">
                   {pearsonGroups.map(({ category, items }, index) => (

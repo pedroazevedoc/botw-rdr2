@@ -1,21 +1,14 @@
 "use client";
 
 import { useMemo } from "react";
-import {
-  ArrowRight,
-  Compass,
-  Crosshair,
-  MapPin,
-  Minus,
-  PawPrint,
-  Plus,
-} from "lucide-react";
+import { Compass, Crosshair, MapPin, Minus, PawPrint, Plus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { MATERIALS_BY_ID, RECIPES } from "@/lib/game-data";
 import { useProgressStore } from "@/store/use-progress-store";
 import type { Locale, MaterialId, Recipe, VendorId } from "@/types/game";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group";
 import { Separator } from "@/components/ui/separator";
 import {
   Sheet,
@@ -24,6 +17,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { VendorDeliveryControls } from "@/components/shared/vendor-delivery-controls";
 
 interface MaterialDetailSheetProps {
   materialId: MaterialId | null;
@@ -183,7 +177,7 @@ export function MaterialDetailSheet({
                   <span className="font-medium text-status-inventory">
                     {tHunting("inInventoryLabel")}
                   </span>
-                  <div className="flex items-center gap-1.5">
+                  <ButtonGroup>
                     <Button
                       type="button"
                       variant="outline"
@@ -194,9 +188,9 @@ export function MaterialDetailSheet({
                     >
                       <Minus aria-hidden="true" />
                     </Button>
-                    <span className="min-w-6 text-center font-semibold tabular-nums">
+                    <ButtonGroupText className="min-w-8 justify-center px-2 text-xs tabular-nums">
                       {inInventory}
-                    </span>
+                    </ButtonGroupText>
                     <Button
                       type="button"
                       variant="outline"
@@ -206,12 +200,11 @@ export function MaterialDetailSheet({
                     >
                       <Plus aria-hidden="true" />
                     </Button>
-                  </div>
+                  </ButtonGroup>
                 </div>
 
                 {Array.from(pendingByVendor.entries()).map(
                   ([vendorId, entries]) => {
-                    const vendorName = tVendors(`${vendorId}.name`);
                     const requiredTotal = entries.reduce(
                       (sum, item) => sum + item.quantity,
                       0
@@ -220,65 +213,17 @@ export function MaterialDetailSheet({
                       materialProgress?.deliveredByVendor?.[vendorId] ?? 0;
 
                     return (
-                      <div
+                      <VendorDeliveryControls
                         key={vendorId}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border px-3 py-2 text-sm"
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className="font-medium">{vendorName}</span>
-                          <span className="text-xs text-muted-foreground tabular-nums">
-                            {tHunting("deliveredLabel")}: {delivered}/
-                            {requiredTotal}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <Button
-                            type="button"
-                            variant="secondary"
-                            size="xs"
-                            disabled={inInventory === 0}
-                            onClick={() =>
-                              deliverFromInventory(material.id, vendorId)
-                            }
-                            aria-label={tHunting("deliverFromHorseAria", {
-                              vendor: vendorName,
-                            })}
-                          >
-                            <span>{tHunting("deliverOne")}</span>
-                            <ArrowRight
-                              data-icon="inline-end"
-                              aria-hidden="true"
-                            />
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="icon-xs"
-                            disabled={delivered === 0}
-                            onClick={() =>
-                              decrementDelivered(material.id, vendorId)
-                            }
-                            aria-label={tHunting("decreaseDeliveredAria", {
-                              vendor: vendorName,
-                            })}
-                          >
-                            <Minus aria-hidden="true" />
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="icon-xs"
-                            onClick={() =>
-                              incrementDelivered(material.id, vendorId)
-                            }
-                            aria-label={tHunting("increaseDeliveredAria", {
-                              vendor: vendorName,
-                            })}
-                          >
-                            <Plus aria-hidden="true" />
-                          </Button>
-                        </div>
-                      </div>
+                        materialId={material.id}
+                        vendorId={vendorId}
+                        delivered={delivered}
+                        required={requiredTotal}
+                        inInventory={inInventory}
+                        onDeliverFromInventory={deliverFromInventory}
+                        onDecrementDelivered={decrementDelivered}
+                        onIncrementDelivered={incrementDelivered}
+                      />
                     );
                   }
                 )}

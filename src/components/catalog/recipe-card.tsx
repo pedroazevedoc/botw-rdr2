@@ -21,6 +21,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/components/ui/item";
 
 interface RecipeCardProps {
   recipe: Recipe;
@@ -96,7 +104,7 @@ export function RecipeCard({
       </CardHeader>
 
       <CardContent>
-        <ul className="flex flex-col gap-1.5">
+        <ItemGroup className="gap-1.5">
           {recipe.ingredients.map((ingredient) => {
             const material = MATERIALS_BY_ID.get(ingredient.materialId);
             const matProgress = materialsProgress[ingredient.materialId];
@@ -110,55 +118,65 @@ export function RecipeCard({
               : ingredient.materialId;
 
             return (
-              <li key={ingredient.materialId}>
-                <button
-                  type="button"
-                  onClick={() => onInspectMaterial(ingredient.materialId)}
-                  aria-label={tSheet("openDetailsAria", { name: materialName })}
-                  className="group flex w-full items-center justify-between gap-2 rounded-sm bg-muted/60 px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <div className="flex min-w-0 items-center gap-1.5">
-                    <CheckCircle2
-                      className={cn(
-                        "size-3.5 shrink-0",
-                        isSatisfied
-                          ? "text-status-delivered"
-                          : "text-muted-foreground/50"
-                      )}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate text-foreground group-hover:text-primary">
-                      {materialName}
-                    </span>
-                    <Info
-                      className="size-3 shrink-0 text-muted-foreground/60 opacity-0 transition-opacity group-hover:opacity-100"
-                      aria-hidden="true"
-                    />
-                  </div>
-
-                  <div className="flex shrink-0 items-center gap-1.5 tabular-nums">
-                    {!progressInfo.isCompleted && inInventory > 0 && (
-                      <span className="text-[11px] text-status-inventory">
-                        {tCatalog("inHorseShort", { count: inInventory })}
-                      </span>
+              <Item
+                key={ingredient.materialId}
+                variant="muted"
+                size="xs"
+                className="flex-nowrap cursor-pointer text-left hover:bg-accent"
+                render={
+                  <button
+                    type="button"
+                    onClick={() => onInspectMaterial(ingredient.materialId)}
+                    aria-label={tSheet("openDetailsAria", {
+                      name: materialName,
+                    })}
+                  />
+                }
+              >
+                <ItemMedia variant="icon">
+                  <CheckCircle2
+                    className={cn(
+                      "size-3.5",
+                      isSatisfied
+                        ? "text-status-delivered"
+                        : "text-muted-foreground/50"
                     )}
-                    <span
-                      className={cn(
-                        "font-medium",
-                        isSatisfied
-                          ? "text-status-delivered"
-                          : "text-muted-foreground"
-                      )}
-                    >
-                      {Math.min(delivered, ingredient.quantity)}/
-                      {ingredient.quantity}
+                    aria-hidden="true"
+                  />
+                </ItemMedia>
+
+                <ItemContent className="min-w-0">
+                  <ItemTitle className="w-full truncate text-xs font-normal text-foreground group-hover/item:text-primary">
+                    {materialName}
+                  </ItemTitle>
+                </ItemContent>
+
+                <ItemActions className="shrink-0 gap-1.5 tabular-nums">
+                  {!progressInfo.isCompleted && inInventory > 0 && (
+                    <span className="text-[11px] text-status-inventory">
+                      {tCatalog("inHorseShort", { count: inInventory })}
                     </span>
-                  </div>
-                </button>
-              </li>
+                  )}
+                  <span
+                    className={cn(
+                      "text-xs font-medium",
+                      isSatisfied
+                        ? "text-status-delivered"
+                        : "text-muted-foreground"
+                    )}
+                  >
+                    {Math.min(delivered, ingredient.quantity)}/
+                    {ingredient.quantity}
+                  </span>
+                  <Info
+                    className="size-3 text-muted-foreground/60 opacity-0 transition-opacity group-hover/item:opacity-100"
+                    aria-hidden="true"
+                  />
+                </ItemActions>
+              </Item>
             );
           })}
-        </ul>
+        </ItemGroup>
       </CardContent>
 
       <CardFooter>

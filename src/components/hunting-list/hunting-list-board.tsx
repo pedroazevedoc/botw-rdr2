@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { CheckCircle2, RotateCcw, SearchX } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { MATERIALS, MATERIALS_BY_ID, RECIPES } from "@/lib/game-data";
 import {
@@ -22,15 +22,22 @@ import type {
   MaterialId,
   MaterialQuality,
 } from "@/types/game";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { HuntingMaterialCard } from "@/components/hunting-list/hunting-material-card";
 import {
@@ -38,7 +45,10 @@ import {
   type FilterChipOption,
 } from "@/components/shared/filter-chip-group";
 import { MaterialDetailSheet } from "@/components/shared/material-detail-sheet";
-import { SearchInput } from "@/components/shared/search-input";
+import {
+  SearchFilterBar,
+  type ActiveFilterBadge,
+} from "@/components/shared/search-filter-bar";
 
 const MATERIAL_SEARCH_INDEX = createMaterialSearchIndex(MATERIALS);
 
@@ -50,7 +60,7 @@ function HuntingListSkeleton() {
         <Skeleton className="h-24 w-full rounded-lg" />
         <Skeleton className="h-24 w-full rounded-lg" />
       </div>
-      <Skeleton className="h-28 w-full rounded-lg" />
+      <Skeleton className="h-9 w-full rounded-lg" />
       <div className="grid gap-4 md:grid-cols-2">
         {Array.from({ length: 6 }).map((_, index) => (
           <Skeleton key={index} className="h-48 w-full rounded-lg" />
@@ -116,8 +126,6 @@ export function HuntingListBoard() {
     [needs, filters, matchingIds]
   );
 
-  const filtersActive = hasActiveHuntingFilters(filters);
-
   const statusOptions: FilterChipOption<MaterialHuntingStatus | "all">[] = [
     { value: "all", label: tFilters("all") },
     { value: "missing", label: tStatus("missing") },
@@ -139,6 +147,32 @@ export function HuntingListBoard() {
     { value: "part", label: tDelivery("part") },
     { value: "unique", label: tDelivery("unique") },
   ];
+
+  const activeFilterBadges: ActiveFilterBadge[] = [];
+  if (filters.status !== "all") {
+    const label =
+      statusOptions.find((opt) => opt.value === filters.status)?.label ??
+      filters.status;
+    activeFilterBadges.push({
+      id: "status",
+      label: `${tFilters("statusLabel")}: ${label}`,
+      onRemove: () => setFilters((prev) => ({ ...prev, status: "all" })),
+    });
+  }
+  if (filters.quality !== "all") {
+    activeFilterBadges.push({
+      id: "quality",
+      label: `${tFilters("qualityLabel")}: ${tQuality(filters.quality)}`,
+      onRemove: () => setFilters((prev) => ({ ...prev, quality: "all" })),
+    });
+  }
+  if (filters.deliveryType !== "all") {
+    activeFilterBadges.push({
+      id: "delivery",
+      label: `${tFilters("deliveryLabel")}: ${tDelivery(filters.deliveryType)}`,
+      onRemove: () => setFilters((prev) => ({ ...prev, deliveryType: "all" })),
+    });
+  }
 
   if (!hasHydrated) {
     return <HuntingListSkeleton />;
@@ -176,87 +210,72 @@ export function HuntingListBoard() {
       </div>
 
       {needs.length > 0 && (
-        <Card>
-          <CardContent className="flex flex-col gap-3 pt-4">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex-1">
-                <SearchInput
-                  value={filters.query}
-                  onChange={(query) =>
-                    setFilters((prev) => ({ ...prev, query }))
-                  }
-                  placeholder={tSearch("huntingPlaceholder")}
-                />
-              </div>
-              <div className="flex items-center justify-between gap-2 sm:justify-end">
-                <Badge variant="outline">
-                  {tSearch("resultsCount", {
-                    shown: filteredNeeds.length,
-                    total: needs.length,
-                  })}
-                </Badge>
-                {filtersActive && (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="xs"
-                    onClick={() => setFilters(DEFAULT_HUNTING_FILTERS)}
-                  >
-                    <RotateCcw data-icon="inline-start" aria-hidden="true" />
-                    <span>{tFilters("clear")}</span>
-                  </Button>
-                )}
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <FilterChipGroup
-                label={tFilters("statusLabel")}
-                value={filters.status}
-                options={statusOptions}
-                onChange={(status) =>
-                  setFilters((prev) => ({ ...prev, status }))
-                }
-              />
-              <FilterChipGroup
-                label={tFilters("qualityLabel")}
-                value={filters.quality}
-                options={qualityOptions}
-                onChange={(quality) =>
-                  setFilters((prev) => ({ ...prev, quality }))
-                }
-              />
-              <FilterChipGroup
-                label={tFilters("deliveryLabel")}
-                value={filters.deliveryType}
-                options={deliveryOptions}
-                onChange={(deliveryType) =>
-                  setFilters((prev) => ({ ...prev, deliveryType }))
-                }
-              />
-            </div>
-          </CardContent>
-        </Card>
+        <SearchFilterBar
+          query={filters.query}
+          onQueryChange={(query) => setFilters((prev) => ({ ...prev, query }))}
+          searchPlaceholder={tSearch("huntingPlaceholder")}
+          resultsLabel={tSearch("resultsCount", {
+            shown: filteredNeeds.length,
+            total: needs.length,
+          })}
+          sheetTitle={tFilters("huntingSheetTitle")}
+          sheetDescription={tFilters("huntingSheetDescription")}
+          activeFilters={activeFilterBadges}
+          hasAnyFilter={hasActiveHuntingFilters(filters)}
+          onClearAll={() => setFilters(DEFAULT_HUNTING_FILTERS)}
+        >
+          <FilterChipGroup
+            label={tFilters("statusLabel")}
+            value={filters.status}
+            options={statusOptions}
+            onChange={(status) => setFilters((prev) => ({ ...prev, status }))}
+          />
+          <Separator />
+          <FilterChipGroup
+            label={tFilters("qualityLabel")}
+            value={filters.quality}
+            options={qualityOptions}
+            onChange={(quality) => setFilters((prev) => ({ ...prev, quality }))}
+          />
+          <Separator />
+          <FilterChipGroup
+            label={tFilters("deliveryLabel")}
+            value={filters.deliveryType}
+            options={deliveryOptions}
+            onChange={(deliveryType) =>
+              setFilters((prev) => ({ ...prev, deliveryType }))
+            }
+          />
+        </SearchFilterBar>
       )}
 
       {needs.length === 0 ? (
-        <Card className="border-dashed">
-          <CardHeader>
-            <CardTitle className="font-serif text-lg">
+        <Empty className="border border-dashed border-border bg-card/50">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <CheckCircle2
+                className="text-status-delivered"
+                aria-hidden="true"
+              />
+            </EmptyMedia>
+            <EmptyTitle className="font-serif text-lg">
               {tPage("allDoneTitle")}
-            </CardTitle>
-            <CardDescription>{tPage("allDoneDescription")}</CardDescription>
-          </CardHeader>
-        </Card>
+            </EmptyTitle>
+            <EmptyDescription>{tPage("allDoneDescription")}</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       ) : filteredNeeds.length === 0 ? (
-        <Card className="border-dashed">
-          <CardHeader>
-            <CardTitle className="font-serif text-lg">
+        <Empty className="border border-dashed border-border bg-card/50">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <SearchX aria-hidden="true" />
+            </EmptyMedia>
+            <EmptyTitle className="font-serif text-lg">
               {tFilters("emptyTitle")}
-            </CardTitle>
-            <CardDescription>{tFilters("emptyDescription")}</CardDescription>
-          </CardHeader>
-          <CardContent>
+            </EmptyTitle>
+            <EmptyDescription>{tFilters("emptyDescription")}</EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
             <Button
               type="button"
               variant="outline"
@@ -266,8 +285,8 @@ export function HuntingListBoard() {
               <RotateCcw data-icon="inline-start" aria-hidden="true" />
               <span>{tFilters("clear")}</span>
             </Button>
-          </CardContent>
-        </Card>
+          </EmptyContent>
+        </Empty>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {filteredNeeds.map((need) => {
