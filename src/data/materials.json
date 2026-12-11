@@ -698,5 +698,837 @@
       "pt": "Big Valley (West Elizabeth) e florestas de New Hanover",
       "en": "Big Valley (West Elizabeth) and New Hanover forests"
     }
+  },
+  {
+    "id": "legendary-alligator-tooth",
+    "name": {
+      "pt": "Dente de Jacaré Lendário",
+      "en": "Legendary Alligator Tooth"
+    },
+    "animal": {
+      "pt": "Jacaré Lendário",
+      "en": "Legendary Bullgator"
+    },
+    "aliases": {
+      "pt": ["jacaré lendário", "dente lendário"],
+      "en": ["bullgator", "legendary gator"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Bayou Nwa (norte de Lagras, disponível a partir do Capítulo 6)",
+      "en": "Bayou Nwa (north of Lagras, available from Chapter 6)"
+    }
+  },
+  {
+    "id": "legendary-bear-claw",
+    "name": {
+      "pt": "Garra de Urso Lendário",
+      "en": "Legendary Bear Claw"
+    },
+    "animal": {
+      "pt": "Urso Pardo Lendário Bharati",
+      "en": "Legendary Bharati Grizzly Bear"
+    },
+    "aliases": {
+      "pt": ["urso lendário", "bharati"],
+      "en": ["legendary grizzly", "bharati bear"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Grizzlies East (norte de O'Creagh's Run)",
+      "en": "Grizzlies East (north of O'Creagh's Run)"
+    }
+  },
+  {
+    "id": "legendary-white-bison-horn",
+    "name": {
+      "pt": "Chifre de Bisão Branco Lendário",
+      "en": "Legendary White Bison Horn"
+    },
+    "animal": {
+      "pt": "Bisão Branco Lendário",
+      "en": "Legendary White Bison"
+    },
+    "aliases": {
+      "pt": ["bisão branco", "búfalo lendário"],
+      "en": ["white bison", "legendary buffalo"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Norte de Lake Isabella (Grizzlies West, Ambarino)",
+      "en": "North of Lake Isabella (Grizzlies West, Ambarino)"
+    }
+  },
+  {
+    "id": "legendary-boar-tusk",
+    "name": {
+      "pt": "Presa de Javali Lendário",
+      "en": "Legendary Boar Tusk"
+    },
+    "animal": {
+      "pt": "Javali Lendário",
+      "en": "Legendary Boar"
+    },
+    "aliases": {
+      "pt": ["javali lendário", "presa de javali"],
+      "en": ["legendary wild boar"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Bluewater Marsh (norte de Lagras, Lemoyne)",
+      "en": "Bluewater Marsh (north of Lagras, Lemoyne)"
+    }
+  },
+  {
+    "id": "legendary-beaver-tooth",
+    "name": {
+      "pt": "Dente de Castor Lendário",
+      "en": "Legendary Beaver Tooth"
+    },
+    "animal": {
+      "pt": "Castor Lendário",
+      "en": "Legendary Beaver"
+    },
+    "aliases": {
+      "pt": ["castor lendário"],
+      "en": ["legendary beaver"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Sudoeste de Butcher Creek (Rio Kamassa, New Hanover)",
+      "en": "Southwest of Butcher Creek (Kamassa River, New Hanover)"
+    }
+  },
+  {
+    "id": "legendary-buck-antler",
+    "name": {
+      "pt": "Galhada de Gamo Lendário",
+      "en": "Legendary Buck Antler"
+    },
+    "animal": {
+      "pt": "Gamo Lendário",
+      "en": "Legendary Buck"
+    },
+    "aliases": {
+      "pt": ["gamo lendário", "cervo lendário"],
+      "en": ["legendary buck", "legendary stag"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Noroeste de Strawberry (Big Valley, West Elizabeth)",
+      "en": "Northwest of Strawberry (Big Valley, West Elizabeth)"
+    }
+  },
+  {
+    "id": "legendary-cougar-fang",
+    "name": {
+      "pt": "Presa de Suçuarana Lendária",
+      "en": "Legendary Cougar Fang"
+    },
+    "animal": {
+      "pt": "Suçuarana Lendária",
+      "en": "Legendary Cougar"
+    },
+    "aliases": {
+      "pt": ["suçuarana lendária", "puma lendário"],
+      "en": ["legendary cougar", "legendary puma"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Gaptooth Ridge (oeste de Tumbleweed, New Austin)",
+      "en": "Gaptooth Ridge (west of Tumbleweed, New Austin)"
+    }
+  },
+  {
+    "id": "legendary-coyote-fang",
+    "name": {
+      "pt": "Presa de Coiote Lendário",
+      "en": "Legendary Coyote Fang"
+    },
+    "animal": {
+      "pt": "Coiote Lendário",
+      "en": "Legendary Coyote"
+    },
+    "aliases": {
+      "pt": ["coiote lendário"],
+      "en": ["legendary coyote"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Noroeste de Rhodes (Scarlett Meadows, Lemoyne)",
+      "en": "Northwest of Rhodes (Scarlett Meadows, Lemoyne)"
+    }
+  },
+  {
+    "id": "legendary-elk-antler",
+    "name": {
+      "pt": "Galhada de Uapiti Lendário",
+      "en": "Legendary Elk Antler"
+    },
+    "animal": {
+      "pt": "Uapiti Lendário",
+      "en": "Legendary Elk"
+    },
+    "aliases": {
+      "pt": ["uapiti lendário"],
+      "en": ["legendary elk"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Leste de Bacchus Station (Ambarino / New Hanover)",
+      "en": "East of Bacchus Station (Ambarino / New Hanover)"
+    }
+  },
+  {
+    "id": "legendary-fox-claw",
+    "name": {
+      "pt": "Garra de Raposa Lendária",
+      "en": "Legendary Fox Claw"
+    },
+    "animal": {
+      "pt": "Raposa Lendária",
+      "en": "Legendary Fox"
+    },
+    "aliases": {
+      "pt": ["raposa lendária"],
+      "en": ["legendary fox"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Mattock Pond (norte de Rhodes, Lemoyne)",
+      "en": "Mattock Pond (north of Rhodes, Lemoyne)"
+    }
+  },
+  {
+    "id": "lions-paw",
+    "name": {
+      "pt": "Pata de Leão",
+      "en": "Lion's Paw"
+    },
+    "animal": {
+      "pt": "Leão",
+      "en": "Lion"
+    },
+    "aliases": {
+      "pt": ["leão", "pata de leão"],
+      "en": ["lion paw", "he's british of course"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Missão secundária 'Ele é Britânico, É Claro' (Emerald Ranch)",
+      "en": "Stranger mission 'He's British, Of Course' (Emerald Ranch)"
+    }
+  },
+  {
+    "id": "legendary-moose-antler",
+    "name": {
+      "pt": "Galhada de Alce Lendário",
+      "en": "Legendary Moose Antler"
+    },
+    "animal": {
+      "pt": "Alce Lendário",
+      "en": "Legendary Moose"
+    },
+    "aliases": {
+      "pt": ["alce lendário"],
+      "en": ["legendary moose"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Roanoke Ridge (extremo nordeste do mapa, acima de Brandywine Drop)",
+      "en": "Roanoke Ridge (far northeast corner, north of Brandywine Drop)"
+    }
+  },
+  {
+    "id": "legendary-panther-eye",
+    "name": {
+      "pt": "Olho de Pantera Lendária",
+      "en": "Legendary Panther Eye"
+    },
+    "animal": {
+      "pt": "Pantera Lendária Giaguaro",
+      "en": "Legendary Giaguaro Panther"
+    },
+    "aliases": {
+      "pt": ["pantera lendária", "giaguaro"],
+      "en": ["giaguaro panther", "master hunter 10"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Oeste de Shady Belle (libera no Desafio Mestre Caçador 10)",
+      "en": "West of Shady Belle (unlocks at Master Hunter Challenge 10)"
+    }
+  },
+  {
+    "id": "legendary-pronghorn-horn",
+    "name": {
+      "pt": "Chifre de Antilocapra Lendária",
+      "en": "Legendary Pronghorn Horn"
+    },
+    "animal": {
+      "pt": "Antilocapra Lendária",
+      "en": "Legendary Pronghorn"
+    },
+    "aliases": {
+      "pt": ["antilocapra lendária", "antílope lendário"],
+      "en": ["legendary pronghorn", "legendary antelope"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Rio Del Lobo Rock (leste de Armadillo, New Austin)",
+      "en": "Rio Del Lobo Rock (east of Armadillo, New Austin)"
+    }
+  },
+  {
+    "id": "legendary-ram-horn",
+    "name": {
+      "pt": "Chifre de Carneiro Lendário",
+      "en": "Legendary Ram Horn"
+    },
+    "animal": {
+      "pt": "Carneiro Lendário",
+      "en": "Legendary Bighorn Ram"
+    },
+    "aliases": {
+      "pt": ["carneiro lendário"],
+      "en": ["legendary bighorn ram"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Cattail Pond (oeste de Valentine, Grizzlies West)",
+      "en": "Cattail Pond (west of Valentine, Grizzlies West)"
+    }
+  },
+  {
+    "id": "legendary-tatanka-bison-horn",
+    "name": {
+      "pt": "Chifre de Bisão Tatanka Lendário",
+      "en": "Legendary Tatanka Bison Horn"
+    },
+    "animal": {
+      "pt": "Bisão Tatanka Lendário",
+      "en": "Legendary Tatanka Bison"
+    },
+    "aliases": {
+      "pt": ["bisão tatanka", "tatanka"],
+      "en": ["tatanka bison", "legendary tatanka"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Hennigan's Stead (sudeste de MacFarlane's Ranch, New Austin)",
+      "en": "Hennigan's Stead (southeast of MacFarlane's Ranch, New Austin)"
+    }
+  },
+  {
+    "id": "legendary-wolf-heart",
+    "name": {
+      "pt": "Coração de Lobo Lendário",
+      "en": "Legendary Wolf Heart"
+    },
+    "animal": {
+      "pt": "Lobo Lendário",
+      "en": "Legendary Wolf"
+    },
+    "aliases": {
+      "pt": ["lobo lendário"],
+      "en": ["legendary wolf"]
+    },
+    "quality": "legendary",
+    "deliveryType": "part",
+    "region": {
+      "pt": "Cotorra Springs (oeste de Bacchus Bridge, Ambarino)",
+      "en": "Cotorra Springs (west of Bacchus Bridge, Ambarino)"
+    }
+  },
+  {
+    "id": "vintage-civil-war-handcuffs",
+    "name": {
+      "pt": "Algemas Antigas da Guerra Civil",
+      "en": "Vintage Civil War Handcuffs"
+    },
+    "aliases": {
+      "pt": ["algemas", "guerra civil", "cartas de cigarro"],
+      "en": ["handcuffs", "cigarette cards"]
+    },
+    "quality": "any",
+    "deliveryType": "unique",
+    "region": {
+      "pt": "Recompensa por enviar 1 conjunto completo de Cartas de Cigarro pelo correio",
+      "en": "Reward for mailing any complete Cigarette Card set"
+    }
+  },
+  {
+    "id": "gold-jointed-bracelet",
+    "name": {
+      "pt": "Pulseira Articulada de Ouro",
+      "en": "Gold Jointed Bracelet"
+    },
+    "aliases": {
+      "pt": ["pulseira de ouro", "joia"],
+      "en": ["gold bracelet", "jewelry"]
+    },
+    "quality": "any",
+    "deliveryType": "unique",
+    "region": {
+      "pt": "Saque em cofres, casas abandonadas (ex.: Watson's Cabin) ou trens",
+      "en": "Looted from lockboxes, cabins (e.g., Watson's Cabin), or trains"
+    }
+  },
+  {
+    "id": "quartz-chunk",
+    "name": {
+      "pt": "Pedaço de Quartzo",
+      "en": "Quartz Chunk"
+    },
+    "aliases": {
+      "pt": ["quartzo", "ossos de dinossauro"],
+      "en": ["quartz", "dinosaur bones"]
+    },
+    "quality": "any",
+    "deliveryType": "unique",
+    "region": {
+      "pt": "Recompensa por enviar 1 localização de Osso de Dinossauro para Deborah MacGuiness",
+      "en": "Reward for mailing 1 Dinosaur Bone location to Deborah MacGuiness"
+    }
+  },
+  {
+    "id": "silver-chain-bracelet",
+    "name": {
+      "pt": "Pulseira de Corrente de Prata",
+      "en": "Silver Chain Bracelet"
+    },
+    "aliases": {
+      "pt": ["pulseira de prata", "joia"],
+      "en": ["silver bracelet", "jewelry"]
+    },
+    "quality": "any",
+    "deliveryType": "unique",
+    "region": {
+      "pt": "Saque em cabanas (ex.: Aberdeen Pig Farm), cofres ou diligências",
+      "en": "Looted from cabins (e.g., Aberdeen Pig Farm), lockboxes, or stagecoaches"
+    }
+  },
+  {
+    "id": "abalone-shell-fragment",
+    "name": {
+      "pt": "Fragmento de Concha de Abalone",
+      "en": "Abalone Shell Fragment"
+    },
+    "aliases": {
+      "pt": ["concha de abalone", "abalone"],
+      "en": ["abalone shell", "rhodes house"]
+    },
+    "quality": "any",
+    "deliveryType": "unique",
+    "region": {
+      "pt": "Sobre uma mesa dentro da casa abandonada ao sul de Rhodes",
+      "en": "On a table inside the abandoned house south of Rhodes"
+    }
+  },
+  {
+    "id": "silver-earring",
+    "name": {
+      "pt": "Brinco de Prata",
+      "en": "Silver Earring"
+    },
+    "aliases": {
+      "pt": ["brinco prata", "joia"],
+      "en": ["silver earrings", "jewelry"]
+    },
+    "quality": "any",
+    "deliveryType": "unique",
+    "region": {
+      "pt": "Saque em gavetas de casas (ex.: Watson's Cabin) ou passageiros de trem",
+      "en": "Looted from house drawers (e.g., Watson's Cabin) or train passengers"
+    }
+  },
+  {
+    "id": "cobalt-petrified-wood",
+    "name": {
+      "pt": "Madeira Petrificada de Cobalto",
+      "en": "Cobalt Petrified Wood"
+    },
+    "aliases": {
+      "pt": ["madeira petrificada", "cobalto"],
+      "en": ["petrified wood", "cobalt"]
+    },
+    "quality": "any",
+    "deliveryType": "unique",
+    "region": {
+      "pt": "Baú atrás de uma carroça quebrada a noroeste de Lake Isabella (Ambarino)",
+      "en": "Lockbox behind a broken wagon northwest of Lake Isabella (Ambarino)"
+    }
+  },
+  {
+    "id": "gold-earring",
+    "name": {
+      "pt": "Brinco de Ouro",
+      "en": "Gold Earring"
+    },
+    "aliases": {
+      "pt": ["brinco ouro", "joia"],
+      "en": ["gold earrings", "jewelry"]
+    },
+    "quality": "any",
+    "deliveryType": "unique",
+    "region": {
+      "pt": "Saque em cofres, mansões ou passageiros de trem",
+      "en": "Looted from lockboxes, homesteads, or train passengers"
+    }
+  },
+  {
+    "id": "old-brass-compass",
+    "name": {
+      "pt": "Bússola Antiga de Latão",
+      "en": "Old Brass Compass"
+    },
+    "aliases": {
+      "pt": ["bússola antiga", "francis sinclair", "entalhes em pedra"],
+      "en": ["brass compass", "rock carvings", "francis sinclair"]
+    },
+    "quality": "any",
+    "deliveryType": "unique",
+    "region": {
+      "pt": "Sobre a mesa na cabana de Francis Sinclair após completar os Entalhes em Pedra",
+      "en": "On the table in Francis Sinclair's cabin after completing Rock Carvings"
+    }
+  },
+  {
+    "id": "perfect-bear-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Urso",
+      "en": "Perfect Bear Pelt"
+    },
+    "animal": {
+      "pt": "Urso-Pardo / Urso-Negro",
+      "en": "Grizzly Bear / American Black Bear"
+    },
+    "aliases": {
+      "pt": ["urso pardo", "urso negro", "urso"],
+      "en": ["grizzly bear", "black bear", "bear"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle (tiro na cabeça) ou Arco com Flecha Melhorada",
+      "en": "Rifle (headshot) or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "Big Valley (oeste de Wallace Station) e Grizzlies East",
+      "en": "Big Valley (west of Wallace Station) and Grizzlies East"
+    }
+  },
+  {
+    "id": "perfect-bull-hide",
+    "name": {
+      "pt": "Couro Perfeito de Touro",
+      "en": "Perfect Bull Hide"
+    },
+    "animal": {
+      "pt": "Touro",
+      "en": "Angus / Devon / Hereford Bull"
+    },
+    "aliases": {
+      "pt": ["touro", "gado"],
+      "en": ["bull", "angus bull", "hereford bull"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Melhorada",
+      "en": "Rifle or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "Carmody Dell, Hill Haven Ranch (nordeste de Rhodes) e fazenda ao norte de Saint Denis",
+      "en": "Carmody Dell, Hill Haven Ranch (northeast of Rhodes), and farm north of Saint Denis"
+    }
+  },
+  {
+    "id": "perfect-ram-hide",
+    "name": {
+      "pt": "Couro Perfeito de Carneiro",
+      "en": "Perfect Ram Hide"
+    },
+    "animal": {
+      "pt": "Carneiro-Selvagem",
+      "en": "Sierra Nevada / Rocky Mountain Bighorn Ram"
+    },
+    "aliases": {
+      "pt": ["pele de carneiro", "carneiro selvagem"],
+      "en": ["bighorn ram hide", "ram pelt"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "Grizzlies West, Cattail Pond e norte de Big Valley",
+      "en": "Grizzlies West, Cattail Pond, and northern Big Valley"
+    }
+  },
+  {
+    "id": "perfect-moose-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Alce",
+      "en": "Perfect Moose Pelt"
+    },
+    "animal": {
+      "pt": "Alce",
+      "en": "Western Moose"
+    },
+    "aliases": {
+      "pt": ["alce", "pele de alce"],
+      "en": ["moose", "bull moose", "cow moose"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Melhorada",
+      "en": "Rifle or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "Cairn Lake, Lake Isabella, O'Creagh's Run e Brandywine Drop",
+      "en": "Cairn Lake, Lake Isabella, O'Creagh's Run, and Brandywine Drop"
+    }
+  },
+  {
+    "id": "perfect-gila-monster-skin",
+    "name": {
+      "pt": "Couro Perfeito de Monstro-de-Gila",
+      "en": "Perfect Gila Monster Skin"
+    },
+    "animal": {
+      "pt": "Monstro-de-Gila",
+      "en": "Banded Gila Monster"
+    },
+    "aliases": {
+      "pt": ["monstro de gila", "lagarto do deserto"],
+      "en": ["gila monster", "banded gila monster"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Cholla Springs, Gaptooth Ridge e Rio Bravo (New Austin)",
+      "en": "Cholla Springs, Gaptooth Ridge, and Rio Bravo (New Austin)"
+    }
+  },
+  {
+    "id": "pheasant-feather",
+    "name": {
+      "pt": "Pena de Faisão",
+      "en": "Pheasant Feather"
+    },
+    "animal": {
+      "pt": "Faisão",
+      "en": "Ring-Necked / Chinese Ring-Necked Pheasant"
+    },
+    "aliases": {
+      "pt": ["faisão", "pena"],
+      "en": ["pheasant", "feather"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "The Heartlands (norte de Emerald Ranch) e Great Plains",
+      "en": "The Heartlands (north of Emerald Ranch) and Great Plains"
+    }
+  },
+  {
+    "id": "eagle-feather",
+    "name": {
+      "pt": "Pena de Águia",
+      "en": "Eagle Feather"
+    },
+    "animal": {
+      "pt": "Águia-Careca / Águia-Dourada",
+      "en": "Bald Eagle / Golden Eagle"
+    },
+    "aliases": {
+      "pt": ["águia", "pena de águia"],
+      "en": ["bald eagle", "golden eagle", "eagle"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Penhascos de Grizzlies, Rio Dakota e margens de lagoas em Ambarino",
+      "en": "Cliffs of Grizzlies, Dakota River, and lakeshores in Ambarino"
+    }
+  },
+  {
+    "id": "legendary-bear-pelt",
+    "name": {
+      "pt": "Pele de Urso Lendário",
+      "en": "Legendary Bear Pelt"
+    },
+    "animal": {
+      "pt": "Urso Pardo Lendário Bharati",
+      "en": "Legendary Bharati Grizzly Bear"
+    },
+    "aliases": {
+      "pt": ["urso lendário", "bharati"],
+      "en": ["legendary grizzly", "bharati bear"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Grizzlies East (norte de O'Creagh's Run)",
+      "en": "Grizzlies East (north of O'Creagh's Run)"
+    }
+  },
+  {
+    "id": "legendary-ram-pelt",
+    "name": {
+      "pt": "Pele de Carneiro Lendário",
+      "en": "Legendary Ram Pelt"
+    },
+    "animal": {
+      "pt": "Carneiro Lendário",
+      "en": "Legendary Bighorn Ram"
+    },
+    "aliases": {
+      "pt": ["carneiro lendário"],
+      "en": ["legendary bighorn ram"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Cattail Pond (oeste de Valentine, Grizzlies West)",
+      "en": "Cattail Pond (west of Valentine, Grizzlies West)"
+    }
+  },
+  {
+    "id": "legendary-white-bison-pelt",
+    "name": {
+      "pt": "Pele de Bisão Branco Lendário",
+      "en": "Legendary White Bison Pelt"
+    },
+    "animal": {
+      "pt": "Bisão Branco Lendário",
+      "en": "Legendary White Bison"
+    },
+    "aliases": {
+      "pt": ["bisão branco", "bisão fantasma"],
+      "en": ["white bison", "ghost bison"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Norte de Lake Isabella (Grizzlies West, Ambarino)",
+      "en": "North of Lake Isabella (Grizzlies West, Ambarino)"
+    }
+  },
+  {
+    "id": "legendary-beaver-pelt",
+    "name": {
+      "pt": "Pele de Castor Lendário",
+      "en": "Legendary Beaver Pelt"
+    },
+    "animal": {
+      "pt": "Castor Lendário",
+      "en": "Legendary Beaver"
+    },
+    "aliases": {
+      "pt": ["castor lendário"],
+      "en": ["legendary beaver"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Sudoeste de Butcher Creek (Rio Kamassa, New Hanover)",
+      "en": "Southwest of Butcher Creek (Kamassa River, New Hanover)"
+    }
+  },
+  {
+    "id": "legendary-boar-pelt",
+    "name": {
+      "pt": "Pele de Javali Lendário",
+      "en": "Legendary Boar Pelt"
+    },
+    "animal": {
+      "pt": "Javali Lendário",
+      "en": "Legendary Boar"
+    },
+    "aliases": {
+      "pt": ["javali lendário"],
+      "en": ["legendary boar"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Bluewater Marsh (norte de Lagras, Lemoyne)",
+      "en": "Bluewater Marsh (north of Lagras, Lemoyne)"
+    }
+  },
+  {
+    "id": "legendary-alligator-skin",
+    "name": {
+      "pt": "Couro de Jacaré Lendário",
+      "en": "Legendary Alligator Skin"
+    },
+    "animal": {
+      "pt": "Jacaré Lendário",
+      "en": "Legendary Bullgator"
+    },
+    "aliases": {
+      "pt": ["jacaré lendário"],
+      "en": ["bullgator", "legendary alligator"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Bayou Nwa (norte de Lagras, disponível a partir do Capítulo 6)",
+      "en": "Bayou Nwa (north of Lagras, available from Chapter 6)"
+    }
+  },
+  {
+    "id": "legendary-panther-pelt",
+    "name": {
+      "pt": "Pele de Pantera Lendária",
+      "en": "Legendary Panther Pelt"
+    },
+    "animal": {
+      "pt": "Pantera Lendária Giaguaro",
+      "en": "Legendary Giaguaro Panther"
+    },
+    "aliases": {
+      "pt": ["pantera lendária", "giaguaro"],
+      "en": ["giaguaro panther", "legendary panther"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Oeste de Shady Belle (libera no Desafio Mestre Caçador 10)",
+      "en": "West of Shady Belle (unlocks at Master Hunter Challenge 10)"
+    }
   }
 ]

@@ -334,5 +334,721 @@
     "ingredients": [
       { "materialId": "buck-antler", "quantity": 1 }
     ]
+  },
+  {
+    "id": "alligator-tooth-talisman",
+    "name": {
+      "pt": "Talismã de Dente de Jacaré",
+      "en": "Alligator Tooth Talisman"
+    },
+    "vendor": "fence",
+    "category": "talisman",
+    "price": 40,
+    "ingredients": [
+      { "materialId": "legendary-alligator-tooth", "quantity": 1 },
+      { "materialId": "vintage-civil-war-handcuffs", "quantity": 1 },
+      { "materialId": "gold-jointed-bracelet", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "bear-claw-talisman",
+    "name": {
+      "pt": "Talismã de Garra de Urso",
+      "en": "Bear Claw Talisman"
+    },
+    "vendor": "fence",
+    "category": "talisman",
+    "price": 34.75,
+    "ingredients": [
+      { "materialId": "legendary-bear-claw", "quantity": 1 },
+      { "materialId": "quartz-chunk", "quantity": 1 },
+      { "materialId": "silver-chain-bracelet", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "bison-horn-talisman",
+    "name": {
+      "pt": "Talismã de Chifre de Bisão",
+      "en": "Bison Horn Talisman"
+    },
+    "vendor": "fence",
+    "category": "talisman",
+    "price": 38.5,
+    "ingredients": [
+      { "materialId": "legendary-white-bison-horn", "quantity": 1 },
+      { "materialId": "abalone-shell-fragment", "quantity": 1 },
+      { "materialId": "silver-earring", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "boar-tusk-talisman",
+    "name": {
+      "pt": "Talismã de Presa de Javali",
+      "en": "Boar Tusk Talisman"
+    },
+    "vendor": "fence",
+    "category": "talisman",
+    "price": 31,
+    "ingredients": [
+      { "materialId": "legendary-boar-tusk", "quantity": 1 },
+      { "materialId": "cobalt-petrified-wood", "quantity": 1 },
+      { "materialId": "gold-earring", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "raven-claw-talisman",
+    "name": {
+      "pt": "Talismã de Garra de Corvo",
+      "en": "Raven Claw Talisman"
+    },
+    "vendor": "fence",
+    "category": "talisman",
+    "price": 29,
+    "ingredients": [
+      { "materialId": "old-brass-compass", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "beaver-tooth-trinket",
+    "name": {
+      "pt": "Amuleto de Dente de Castor",
+      "en": "Beaver Tooth Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 18.25,
+    "ingredients": [
+      { "materialId": "legendary-beaver-tooth", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "buck-antler-trinket",
+    "name": {
+      "pt": "Amuleto de Galhada de Gamo",
+      "en": "Buck Antler Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 22,
+    "ingredients": [
+      { "materialId": "legendary-buck-antler", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "cougar-fang-trinket",
+    "name": {
+      "pt": "Amuleto de Presa de Suçuarana",
+      "en": "Cougar Fang Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 20.5,
+    "ingredients": [
+      { "materialId": "legendary-cougar-fang", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "coyote-fang-trinket",
+    "name": {
+      "pt": "Amuleto de Presa de Coiote",
+      "en": "Coyote Fang Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 21.25,
+    "ingredients": [
+      { "materialId": "legendary-coyote-fang", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "elk-antler-trinket",
+    "name": {
+      "pt": "Amuleto de Galhada de Uapiti",
+      "en": "Elk Antler Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 22.75,
+    "ingredients": [
+      { "materialId": "legendary-elk-antler", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "fox-claw-trinket",
+    "name": {
+      "pt": "Amuleto de Garra de Raposa",
+      "en": "Fox Claw Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 23.5,
+    "ingredients": [
+      { "materialId": "legendary-fox-claw", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "lions-paw-trinket",
+    "name": {
+      "pt": "Amuleto de Pata de Leão",
+      "en": "Lion's Paw Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 19.75,
+    "ingredients": [
+      { "materialId": "lions-paw", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "moose-antler-trinket",
+    "name": {
+      "pt": "Amuleto de Galhada de Alce",
+      "en": "Moose Antler Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 19,
+    "ingredients": [
+      { "materialId": "legendary-moose-antler", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "panthers-eye-trinket",
+    "name": {
+      "pt": "Amuleto de Olho de Pantera",
+      "en": "Panther's Eye Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 24.5,
+    "ingredients": [
+      { "materialId": "legendary-panther-eye", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "pronghorn-horn-trinket",
+    "name": {
+      "pt": "Amuleto de Chifre de Antilocapra",
+      "en": "Pronghorn Horn Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 24.5,
+    "ingredients": [
+      { "materialId": "legendary-pronghorn-horn", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "ram-horn-trinket",
+    "name": {
+      "pt": "Amuleto de Chifre de Carneiro",
+      "en": "Ram Horn Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 17.5,
+    "ingredients": [
+      { "materialId": "legendary-ram-horn", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "tatanka-bison-horn-trinket",
+    "name": {
+      "pt": "Amuleto de Chifre de Bisão Tatanka",
+      "en": "Tatanka Bison Horn Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 16.75,
+    "ingredients": [
+      { "materialId": "legendary-tatanka-bison-horn", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "wolf-heart-trinket",
+    "name": {
+      "pt": "Amuleto de Coração de Lobo",
+      "en": "Wolf Heart Trinket"
+    },
+    "vendor": "fence",
+    "category": "trinket",
+    "price": 16,
+    "ingredients": [
+      { "materialId": "legendary-wolf-heart", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "panther-trail-saddle",
+    "name": {
+      "pt": "Sela de Trilha de Pantera",
+      "en": "Panther Trail Saddle"
+    },
+    "vendor": "trapper",
+    "category": "saddle",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-panther-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "cougar-mcclelland-saddle",
+    "name": {
+      "pt": "Sela McClelland de Suçuarana",
+      "en": "Cougar McClelland Saddle"
+    },
+    "vendor": "trapper",
+    "category": "saddle",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-cougar-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "beaver-roping-saddle",
+    "name": {
+      "pt": "Sela de Laço de Castor",
+      "en": "Beaver Roping Saddle"
+    },
+    "vendor": "trapper",
+    "category": "saddle",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-beaver-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "boar-mother-hubbard-saddle",
+    "name": {
+      "pt": "Sela Mother Hubbard de Javali",
+      "en": "Boar Mother Hubbard Saddle"
+    },
+    "vendor": "trapper",
+    "category": "saddle",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-boar-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "bear-dakota-saddle",
+    "name": {
+      "pt": "Sela Dakota de Urso",
+      "en": "Bear Dakota Saddle"
+    },
+    "vendor": "trapper",
+    "category": "saddle",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-bear-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "alligator-ranch-cutter-saddle",
+    "name": {
+      "pt": "Sela de Fazenda de Jacaré",
+      "en": "Alligator Ranch Cutter Saddle"
+    },
+    "vendor": "trapper",
+    "category": "saddle",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-alligator-skin", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "rattlesnake-vaquero-saddle",
+    "name": {
+      "pt": "Sela Vaquero de Cascavel",
+      "en": "Rattlesnake Vaquero Saddle"
+    },
+    "vendor": "trapper",
+    "category": "saddle",
+    "price": 0,
+    "ingredients": [
+      { "materialId": "perfect-snake-skin", "quantity": 10 }
+    ]
+  },
+  {
+    "id": "legendary-bear-head-hat",
+    "name": {
+      "pt": "Chapéu de Cabeça de Urso Lendário",
+      "en": "Legendary Bear Head Hat"
+    },
+    "vendor": "trapper",
+    "category": "hat",
+    "outfitSet": {
+      "pt": "O Caçador de Ursos",
+      "en": "The Bear Hunter"
+    },
+    "price": 40,
+    "ingredients": [
+      { "materialId": "legendary-bear-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-bear-coat",
+    "name": {
+      "pt": "Casaco de Urso Lendário",
+      "en": "Legendary Bear Coat"
+    },
+    "vendor": "trapper",
+    "category": "coat",
+    "outfitSet": {
+      "pt": "O Caçador de Ursos",
+      "en": "The Bear Hunter"
+    },
+    "price": 28,
+    "ingredients": [
+      { "materialId": "legendary-bear-pelt", "quantity": 1 },
+      { "materialId": "perfect-bison-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-bear-ropers",
+    "name": {
+      "pt": "Botas Ropers de Urso Lendário",
+      "en": "Legendary Bear Ropers"
+    },
+    "vendor": "trapper",
+    "category": "boots",
+    "outfitSet": {
+      "pt": "O Caçador de Ursos",
+      "en": "The Bear Hunter"
+    },
+    "price": 22,
+    "ingredients": [
+      { "materialId": "legendary-bear-pelt", "quantity": 1 },
+      { "materialId": "perfect-bull-hide", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "boar-riding-gloves",
+    "name": {
+      "pt": "Luvas de Montaria de Javali",
+      "en": "Boar Riding Gloves"
+    },
+    "vendor": "trapper",
+    "category": "gloves",
+    "outfitSet": {
+      "pt": "O Caçador de Ursos",
+      "en": "The Bear Hunter"
+    },
+    "price": 12,
+    "ingredients": [
+      { "materialId": "perfect-boar-pelt", "quantity": 1 },
+      { "materialId": "perfect-rabbit-pelt", "quantity": 2 }
+    ]
+  },
+  {
+    "id": "legendary-ram-stalker-hat",
+    "name": {
+      "pt": "Chapéu de Espreitador de Carneiro Lendário",
+      "en": "Legendary Ram Stalker Hat"
+    },
+    "vendor": "trapper",
+    "category": "hat",
+    "outfitSet": {
+      "pt": "O Espreitador",
+      "en": "The Stalker"
+    },
+    "price": 25,
+    "ingredients": [
+      { "materialId": "legendary-ram-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-ram-batwing-chaps",
+    "name": {
+      "pt": "Perneiras Batwing de Carneiro Lendário",
+      "en": "Legendary Ram Batwing Chaps"
+    },
+    "vendor": "trapper",
+    "category": "chaps",
+    "outfitSet": {
+      "pt": "O Espreitador",
+      "en": "The Stalker"
+    },
+    "price": 27,
+    "ingredients": [
+      { "materialId": "legendary-ram-pelt", "quantity": 1 },
+      { "materialId": "perfect-bull-hide", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-ram-rifleman-gloves",
+    "name": {
+      "pt": "Luvas de Atirador de Carneiro Lendário",
+      "en": "Legendary Ram Rifleman Gloves"
+    },
+    "vendor": "trapper",
+    "category": "gloves",
+    "outfitSet": {
+      "pt": "O Espreitador",
+      "en": "The Stalker"
+    },
+    "price": 12,
+    "ingredients": [
+      { "materialId": "legendary-ram-pelt", "quantity": 1 },
+      { "materialId": "perfect-boar-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-white-bison-hat",
+    "name": {
+      "pt": "Chapéu de Bisão Branco Lendário",
+      "en": "Legendary White Bison Hat"
+    },
+    "vendor": "trapper",
+    "category": "hat",
+    "outfitSet": {
+      "pt": "O Bisão Fantasma",
+      "en": "The Ghost Bison"
+    },
+    "price": 43,
+    "ingredients": [
+      { "materialId": "legendary-white-bison-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-white-bison-coat",
+    "name": {
+      "pt": "Casaco de Bisão Branco Lendário",
+      "en": "Legendary White Bison Coat"
+    },
+    "vendor": "trapper",
+    "category": "coat",
+    "outfitSet": {
+      "pt": "O Bisão Fantasma",
+      "en": "The Ghost Bison"
+    },
+    "price": 36,
+    "ingredients": [
+      { "materialId": "legendary-white-bison-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-bison-moccasins",
+    "name": {
+      "pt": "Mocassins de Bisão Lendário",
+      "en": "Legendary Bison Moccasins"
+    },
+    "vendor": "trapper",
+    "category": "boots",
+    "outfitSet": {
+      "pt": "O Bisão Fantasma",
+      "en": "The Ghost Bison"
+    },
+    "price": 32,
+    "ingredients": [
+      { "materialId": "legendary-white-bison-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-beaver-flop-hat",
+    "name": {
+      "pt": "Chapéu Flexível de Castor Lendário",
+      "en": "Legendary Beaver Flop Hat"
+    },
+    "vendor": "trapper",
+    "category": "hat",
+    "outfitSet": {
+      "pt": "O Desperado",
+      "en": "The Desperado"
+    },
+    "price": 38,
+    "ingredients": [
+      { "materialId": "legendary-beaver-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-boar-bison-fowlers",
+    "name": {
+      "pt": "Botas Fowlers de Javali e Bisão Lendários",
+      "en": "Legendary Boar & Bison Fowlers"
+    },
+    "vendor": "trapper",
+    "category": "boots",
+    "outfitSet": {
+      "pt": "O Desperado",
+      "en": "The Desperado"
+    },
+    "price": 35,
+    "ingredients": [
+      { "materialId": "legendary-boar-pelt", "quantity": 1 },
+      { "materialId": "perfect-bison-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-beaver-cavalry-gloves",
+    "name": {
+      "pt": "Luvas de Cavalaria de Castor Lendário",
+      "en": "Legendary Beaver Cavalry Gloves"
+    },
+    "vendor": "trapper",
+    "category": "gloves",
+    "outfitSet": {
+      "pt": "O Desperado",
+      "en": "The Desperado"
+    },
+    "price": 21,
+    "ingredients": [
+      { "materialId": "legendary-beaver-pelt", "quantity": 1 },
+      { "materialId": "perfect-rabbit-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-alligator-gamblers-hat",
+    "name": {
+      "pt": "Chapéu de Apostador de Jacaré Lendário",
+      "en": "Legendary Alligator Gambler's Hat"
+    },
+    "vendor": "trapper",
+    "category": "hat",
+    "outfitSet": {
+      "pt": "O Giro da Morte",
+      "en": "The Death Roll"
+    },
+    "price": 45,
+    "ingredients": [
+      { "materialId": "legendary-alligator-skin", "quantity": 1 },
+      { "materialId": "perfect-snake-skin", "quantity": 2 }
+    ]
+  },
+  {
+    "id": "legendary-panther-cloak",
+    "name": {
+      "pt": "Manto de Pantera Lendária",
+      "en": "Legendary Panther Cloak"
+    },
+    "vendor": "trapper",
+    "category": "coat",
+    "outfitSet": {
+      "pt": "O Giro da Morte",
+      "en": "The Death Roll"
+    },
+    "price": 45,
+    "ingredients": [
+      { "materialId": "legendary-panther-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-alligator-vest",
+    "name": {
+      "pt": "Colete de Jacaré Lendário",
+      "en": "Legendary Alligator Vest"
+    },
+    "vendor": "trapper",
+    "category": "vest",
+    "outfitSet": {
+      "pt": "O Giro da Morte",
+      "en": "The Death Roll"
+    },
+    "price": 38,
+    "ingredients": [
+      { "materialId": "legendary-alligator-skin", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-alligator-fowlers",
+    "name": {
+      "pt": "Botas Fowlers de Jacaré Lendário",
+      "en": "Legendary Alligator Fowlers"
+    },
+    "vendor": "trapper",
+    "category": "boots",
+    "outfitSet": {
+      "pt": "O Giro da Morte",
+      "en": "The Death Roll"
+    },
+    "price": 35,
+    "ingredients": [
+      { "materialId": "legendary-alligator-skin", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "legendary-panther-range-gloves",
+    "name": {
+      "pt": "Luvas de Campo de Pantera Lendária",
+      "en": "Legendary Panther Range Gloves"
+    },
+    "vendor": "trapper",
+    "category": "gloves",
+    "outfitSet": {
+      "pt": "O Giro da Morte",
+      "en": "The Death Roll"
+    },
+    "price": 22,
+    "ingredients": [
+      { "materialId": "legendary-panther-pelt", "quantity": 1 },
+      { "materialId": "perfect-gila-monster-skin", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "wilderness-vest",
+    "name": {
+      "pt": "Colete Selvagem",
+      "en": "Wilderness Vest"
+    },
+    "vendor": "trapper",
+    "category": "vest",
+    "price": 26,
+    "ingredients": [
+      { "materialId": "perfect-wolf-pelt", "quantity": 1 },
+      { "materialId": "perfect-panther-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "buckskin-king-vest",
+    "name": {
+      "pt": "Colete Rei da Camurça",
+      "en": "Buckskin King Vest"
+    },
+    "vendor": "trapper",
+    "category": "vest",
+    "price": 26,
+    "ingredients": [
+      { "materialId": "perfect-buck-pelt", "quantity": 1 },
+      { "materialId": "perfect-ram-hide", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "moose-batwing-chaps",
+    "name": {
+      "pt": "Perneiras Batwing de Alce",
+      "en": "Moose Batwing Chaps"
+    },
+    "vendor": "trapper",
+    "category": "chaps",
+    "price": 24,
+    "ingredients": [
+      { "materialId": "perfect-moose-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "bear-fringed-shotgun-chaps",
+    "name": {
+      "pt": "Perneiras Franjadas de Urso",
+      "en": "Bear Fringed Shotgun Chaps"
+    },
+    "vendor": "trapper",
+    "category": "chaps",
+    "price": 24,
+    "ingredients": [
+      { "materialId": "perfect-bear-pelt", "quantity": 1 }
+    ]
+  },
+  {
+    "id": "native-accessory",
+    "name": {
+      "pt": "Acessório Nativo para Chapéu",
+      "en": "Native Hat Accessory"
+    },
+    "vendor": "trapper",
+    "category": "accessory",
+    "price": 20,
+    "ingredients": [
+      { "materialId": "pheasant-feather", "quantity": 1 },
+      { "materialId": "eagle-feather", "quantity": 1 }
+    ]
   }
 ]
