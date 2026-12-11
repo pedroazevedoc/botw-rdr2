@@ -9,7 +9,7 @@ Aplicação web voltada para jogadores de *Red Dead Redemption 2* (Modo Históri
 - **UI & Estilização:** Tailwind CSS 4 + `shadcn/ui` (`base-nova` / `@base-ui/react`) + `lucide-react` + `@teispace/next-themes`
 - **Internacionalização:** `next-intl` (`pt` e `en`)
 - **Estado & Persistência:** Zustand 5 (`persist` via `localStorage`)
-- **Busca (Fase 3):** Fuse.js 7
+- **Busca Bilíngue:** Fuse.js 7
 
 ## Pré-requisitos
 
@@ -45,11 +45,11 @@ Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamen
 ├── messages/              # Traduções da interface (pt.json, en.json)
 └── src/
     ├── app/[locale]/      # Rotas App Router (/, /catalog, /hunting-list)
-    ├── components/        # Layout, providers, shadcn/ui e módulos de domínio (catalog, hunting-list)
+    ├── components/        # Layout, providers, shadcn/ui, shared e módulos de domínio (catalog, hunting-list)
     ├── config/            # Configuração central de navegação
     ├── data/              # Dados estáticos bilíngues (vendors.json, materials.json, recipes.json)
     ├── i18n/              # Roteamento, navegação e request config do next-intl
-    ├── lib/               # Utilitários, validação de dados, lógica da Visão Reversa e testes unitários
+    ├── lib/               # Utilitários, validação, Visão Reversa, busca bilíngue, filtros e testes unitários
     ├── store/             # Store Zustand persistido em localStorage (use-progress-store.ts)
     ├── types/             # Tipagem central de domínio e estado (game.ts)
     └── proxy.ts           # Proxy de detecção e redirecionamento de locale
