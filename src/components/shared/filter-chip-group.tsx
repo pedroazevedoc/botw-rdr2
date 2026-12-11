@@ -1,6 +1,7 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { useId } from "react";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 export interface FilterChipOption<T extends string> {
   value: T;
@@ -20,30 +21,36 @@ export function FilterChipGroup<T extends string>({
   options,
   onChange,
 }: FilterChipGroupProps<T>) {
+  const labelId = useId();
+
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className="flex flex-wrap items-center gap-1.5"
-    >
-      <span className="mr-1 text-xs font-medium text-muted-foreground">
-        {label}:
+    <div className="flex flex-col gap-2">
+      <span
+        id={labelId}
+        className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+      >
+        {label}
       </span>
-      {options.map((option) => {
-        const isActive = option.value === value;
-        return (
-          <Button
-            key={option.value}
-            type="button"
-            variant={isActive ? "default" : "outline"}
-            size="xs"
-            aria-pressed={isActive}
-            onClick={() => onChange(option.value)}
-          >
+      <ToggleGroup
+        aria-labelledby={labelId}
+        variant="outline"
+        size="sm"
+        spacing={1.5}
+        className="w-full flex-wrap"
+        value={[value]}
+        onValueChange={(nextValues) => {
+          const selected = nextValues[0];
+          if (selected) {
+            onChange(selected as T);
+          }
+        }}
+      >
+        {options.map((option) => (
+          <ToggleGroupItem key={option.value} value={option.value}>
             {option.label}
-          </Button>
-        );
-      })}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
     </div>
   );
 }

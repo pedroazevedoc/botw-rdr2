@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Info, Minus, Plus } from "lucide-react";
+import { Info, Minus, Plus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type {
@@ -14,7 +14,9 @@ import type {
 } from "@/types/game";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { VendorDeliveryControls } from "@/components/shared/vendor-delivery-controls";
 
 interface HuntingMaterialCardProps {
   need: ConsolidatedMaterialNeed;
@@ -59,7 +61,6 @@ export function HuntingMaterialCard({
   const tStatus = useTranslations("status");
   const tQuality = useTranslations("quality");
   const tDelivery = useTranslations("delivery");
-  const tVendors = useTranslations("vendors");
   const tSheet = useTranslations("materialSheet");
 
   const vendorEntries = Object.entries(need.byVendor) as Array<
@@ -82,9 +83,9 @@ export function HuntingMaterialCard({
               <button
                 type="button"
                 onClick={() => onInspectMaterial(need.materialId)}
-                className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                className="rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <CardTitle className="font-serif text-lg leading-snug underline-offset-4 hover:text-primary hover:underline hover:cursor-pointer">
+                <CardTitle className="font-serif text-lg leading-snug underline-offset-4 hover:text-primary hover:underline">
                   {materialName}
                 </CardTitle>
               </button>
@@ -138,7 +139,7 @@ export function HuntingMaterialCard({
             <span className="text-xs font-medium text-status-inventory">
               {tPage("inInventoryLabel")}
             </span>
-            <div className="flex items-center gap-1.5">
+            <ButtonGroup>
               <Button
                 type="button"
                 variant="outline"
@@ -149,9 +150,9 @@ export function HuntingMaterialCard({
               >
                 <Minus aria-hidden="true" />
               </Button>
-              <span className="min-w-7 text-center text-sm font-semibold tabular-nums">
+              <ButtonGroupText className="min-w-9 justify-center px-2 tabular-nums">
                 {need.inInventory}
-              </span>
+              </ButtonGroupText>
               <Button
                 type="button"
                 variant="outline"
@@ -161,78 +162,24 @@ export function HuntingMaterialCard({
               >
                 <Plus aria-hidden="true" />
               </Button>
-            </div>
+            </ButtonGroup>
           </div>
         </div>
 
         <div className="flex flex-col gap-2">
-          {vendorEntries.map(([vendorId, vendorNeed]) => {
-            const vendorName = tVendors(`${vendorId}.name`);
-
-            return (
-              <div
-                key={vendorId}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border/80 px-3 py-2 text-sm"
-              >
-                <div className="flex items-center gap-2">
-                  <span className="font-medium text-foreground">
-                    {vendorName}
-                  </span>
-                  <span className="text-xs text-muted-foreground tabular-nums">
-                    {tPage("deliveredLabel")}: {vendorNeed.delivered}/
-                    {vendorNeed.required}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    size="xs"
-                    disabled={need.inInventory === 0}
-                    onClick={() =>
-                      onDeliverFromInventory(need.materialId, vendorId)
-                    }
-                    aria-label={tPage("deliverFromHorseAria", {
-                      vendor: vendorName,
-                    })}
-                  >
-                    <span>{tPage("deliverOne")}</span>
-                    <ArrowRight data-icon="inline-end" aria-hidden="true" />
-                  </Button>
-
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon-xs"
-                    disabled={vendorNeed.delivered === 0}
-                    onClick={() =>
-                      onDecrementDelivered(need.materialId, vendorId)
-                    }
-                    aria-label={tPage("decreaseDeliveredAria", {
-                      vendor: vendorName,
-                    })}
-                  >
-                    <Minus aria-hidden="true" />
-                  </Button>
-
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon-xs"
-                    onClick={() =>
-                      onIncrementDelivered(need.materialId, vendorId)
-                    }
-                    aria-label={tPage("increaseDeliveredAria", {
-                      vendor: vendorName,
-                    })}
-                  >
-                    <Plus aria-hidden="true" />
-                  </Button>
-                </div>
-              </div>
-            );
-          })}
+          {vendorEntries.map(([vendorId, vendorNeed]) => (
+            <VendorDeliveryControls
+              key={vendorId}
+              materialId={need.materialId}
+              vendorId={vendorId}
+              delivered={vendorNeed.delivered}
+              required={vendorNeed.required}
+              inInventory={need.inInventory}
+              onDeliverFromInventory={onDeliverFromInventory}
+              onDecrementDelivered={onDecrementDelivered}
+              onIncrementDelivered={onIncrementDelivered}
+            />
+          ))}
         </div>
       </CardContent>
     </Card>
