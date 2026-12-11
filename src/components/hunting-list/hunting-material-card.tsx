@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Minus, Plus } from "lucide-react";
+import { ArrowRight, Info, Minus, Plus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type {
@@ -19,6 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 interface HuntingMaterialCardProps {
   need: ConsolidatedMaterialNeed;
   material: Material;
+  onInspectMaterial: (materialId: MaterialId) => void;
   onIncrementInventory: (materialId: MaterialId) => void;
   onDecrementInventory: (materialId: MaterialId) => void;
   onIncrementDelivered: (materialId: MaterialId, vendor: VendorId) => void;
@@ -46,6 +47,7 @@ const STATUS_LABEL_KEY: Record<
 export function HuntingMaterialCard({
   need,
   material,
+  onInspectMaterial,
   onIncrementInventory,
   onDecrementInventory,
   onIncrementDelivered,
@@ -58,10 +60,13 @@ export function HuntingMaterialCard({
   const tQuality = useTranslations("quality");
   const tDelivery = useTranslations("delivery");
   const tVendors = useTranslations("vendors");
+  const tSheet = useTranslations("materialSheet");
 
   const vendorEntries = Object.entries(need.byVendor) as Array<
     [VendorId, VendorMaterialNeed]
   >;
+
+  const materialName = material.name[locale];
 
   return (
     <Card
@@ -72,10 +77,28 @@ export function HuntingMaterialCard({
     >
       <CardHeader className="gap-2">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="flex flex-col gap-1">
-            <CardTitle className="font-serif text-lg leading-snug">
-              {material.name[locale]}
-            </CardTitle>
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => onInspectMaterial(need.materialId)}
+                className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+              >
+                <CardTitle className="font-serif text-lg leading-snug underline-offset-4 hover:text-primary hover:underline hover:cursor-pointer">
+                  {materialName}
+                </CardTitle>
+              </button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-xs"
+                onClick={() => onInspectMaterial(need.materialId)}
+                aria-label={tSheet("openDetailsAria", { name: materialName })}
+              >
+                <Info aria-hidden="true" />
+              </Button>
+            </div>
+
             <div className="flex flex-wrap items-center gap-1.5">
               <Badge variant="outline">{tQuality(material.quality)}</Badge>
               <Badge variant="secondary">
@@ -94,7 +117,7 @@ export function HuntingMaterialCard({
       </CardHeader>
 
       <CardContent className="flex flex-col gap-3">
-        <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-between rounded-md bg-muted/60 p-3">
+        <div className="grid grid-cols-2 gap-2 rounded-md bg-muted/60 p-3 sm:flex sm:items-center sm:justify-between">
           <div className="flex flex-col">
             <span className="text-xs text-muted-foreground">
               {tPage("remainingToHuntLabel")}

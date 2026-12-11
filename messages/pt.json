@@ -123,5 +123,38 @@
   },
   "footer": {
     "disclaimer": "Projeto independente de fã para Red Dead Redemption 2 (Modo História). Progresso salvo localmente no navegador."
+  },
+  "search": {
+    "huntingPlaceholder": "Buscar material ou animal em PT ou EN (ex.: Suçuarana, Cougar, Bison)...",
+    "catalogPlaceholder": "Buscar receita ou ingrediente em PT ou EN (ex.: Lenda do Leste, Panther)...",
+    "clearAria": "Limpar busca",
+    "resultsCount": "{shown} de {total} exibidos"
+  },
+  "filters": {
+    "all": "Todos",
+    "allFeminine": "Todas",
+    "clear": "Limpar filtros",
+    "statusLabel": "Status",
+    "qualityLabel": "Qualidade",
+    "deliveryLabel": "Entrega",
+    "categoryLabel": "Categoria",
+    "vendorLabel": "Vendedor",
+    "recipePending": "Pendentes",
+    "recipeReady": "Prontas",
+    "recipeCompleted": "Fabricadas",
+    "emptyTitle": "Nenhum resultado encontrado",
+    "emptyDescription": "Tente ajustar os filtros ou buscar por outro nome em português ou inglês."
+  },
+  "materialSheet": {
+    "openDetailsAria": "Abrir ficha rápida de {name}",
+    "guideTitle": "Guia Rápido de Caça",
+    "animalLabel": "Animal",
+    "weaponLabel": "Arma e munição ideais",
+    "regionLabel": "Região principal",
+    "notesLabel": "Observações",
+    "progressTitle": "Seu progresso",
+    "pendingRecipesTitle": "Receitas pendentes que usam este material",
+    "noPendingRecipes": "Nenhuma receita pendente precisa deste material no momento.",
+    "quantityNeeded": "{quantity}x"
   }
 }

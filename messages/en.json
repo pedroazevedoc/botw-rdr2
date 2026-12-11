@@ -123,5 +123,38 @@
   },
   "footer": {
     "disclaimer": "Independent fan-made companion for Red Dead Redemption 2 (Story Mode). Progress is saved locally in your browser."
+  },
+  "search": {
+    "huntingPlaceholder": "Search material or animal in EN or PT (e.g., Cougar, Suçuarana, Bisão)...",
+    "catalogPlaceholder": "Search recipe or ingredient in EN or PT (e.g., Legend of the East, Pantera)...",
+    "clearAria": "Clear search",
+    "resultsCount": "Showing {shown} of {total}"
+  },
+  "filters": {
+    "all": "All",
+    "allFeminine": "All",
+    "clear": "Clear filters",
+    "statusLabel": "Status",
+    "qualityLabel": "Quality",
+    "deliveryLabel": "Delivery",
+    "categoryLabel": "Category",
+    "vendorLabel": "Vendor",
+    "recipePending": "Pending",
+    "recipeReady": "Ready",
+    "recipeCompleted": "Crafted",
+    "emptyTitle": "No matching results",
+    "emptyDescription": "Try adjusting the filters or searching by another name in English or Portuguese."
+  },
+  "materialSheet": {
+    "openDetailsAria": "Open quick guide for {name}",
+    "guideTitle": "Quick Hunting Guide",
+    "animalLabel": "Animal",
+    "weaponLabel": "Recommended weapon & ammo",
+    "regionLabel": "Primary region",
+    "notesLabel": "Notes",
+    "progressTitle": "Your progress",
+    "pendingRecipesTitle": "Pending recipes requiring this material",
+    "noPendingRecipes": "No pending recipes currently require this material.",
+    "quantityNeeded": "{quantity}x"
   }
 }
