@@ -2,8 +2,13 @@
 
 import { useMemo, useState } from "react";
 import { RotateCcw, SearchX } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { getRecipesByVendor, MATERIALS_BY_ID, VENDORS } from "@/lib/game-data";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  getRecipesByVendor,
+  MATERIALS_BY_ID,
+  RECIPES_BY_ID,
+  VENDORS,
+} from "@/lib/game-data";
 import {
   DEFAULT_CATALOG_FILTERS,
   filterVendorRecipes,
@@ -14,9 +19,11 @@ import {
 import { createRecipeSearchIndex, searchRecipeIds } from "@/lib/search";
 import { useProgressStore } from "@/store/use-progress-store";
 import type {
+  Locale,
   MaterialId,
   Recipe,
   RecipeCategory,
+  RecipeId,
   VendorId,
 } from "@/types/game";
 import { Badge } from "@/components/ui/badge";
@@ -32,6 +39,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { toast } from "@/components/ui/toast";
 import { RecipeCard } from "@/components/catalog/recipe-card";
 import {
   FilterChipGroup,
@@ -105,11 +113,13 @@ function CatalogSkeleton() {
 }
 
 export function VendorCatalog() {
+  const locale = useLocale() as Locale;
   const tCatalog = useTranslations("catalogPage");
   const tVendors = useTranslations("vendors");
   const tCategories = useTranslations("categories");
   const tSearch = useTranslations("search");
   const tFilters = useTranslations("filters");
+  const tToast = useTranslations("toast");
 
   const [activeVendor, setActiveVendor] = useState<VendorId>("pearson");
   const [filters, setFilters] = useState<CatalogFilterState>(
@@ -126,6 +136,31 @@ export function VendorCatalog() {
   const toggleRecipeCompleted = useProgressStore(
     (state) => state.toggleRecipeCompleted
   );
+  const setRecipeCompleted = useProgressStore(
+    (state) => state.setRecipeCompleted
+  );
+
+  const handleToggleRecipe = (recipeId: RecipeId) => {
+    const wasCompleted = completedRecipeIds.includes(recipeId);
+    toggleRecipeCompleted(recipeId);
+
+    if (!wasCompleted) {
+      const recipe = RECIPES_BY_ID.get(recipeId);
+      if (!recipe) return;
+
+      const id = toast.add({
+        type: "success",
+        title: tToast("recipeCrafted", { name: recipe.name[locale] }),
+        actionProps: {
+          children: tToast("undo"),
+          onClick: () => {
+            setRecipeCompleted(recipeId, false);
+            toast.close(id);
+          },
+        },
+      });
+    }
+  };
 
   const activeVendorRecipes = RECIPES_BY_VENDOR[activeVendor];
   const activeVendorCategories = VENDOR_CATEGORY_ORDER[activeVendor];
@@ -312,7 +347,7 @@ export function VendorCatalog() {
                         recipe={recipe}
                         completedRecipeIds={completedRecipeIds}
                         materialsProgress={materialsProgress}
-                        onToggleCompleted={toggleRecipeCompleted}
+                        onToggleCompleted={handleToggleRecipe}
                         onInspectMaterial={setSelectedMaterialId}
                       />
                     ))}

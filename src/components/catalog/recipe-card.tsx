@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CheckCircle2, Circle, CircleDollarSign, Info, Lock, RotateCcw } from "lucide-react";
+import { Check, CheckCircle2, CircleDollarSign, Info, Lock, RotateCcw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { MATERIALS_BY_ID } from "@/lib/game-data";
 import { getRecipeProgress } from "@/lib/hunting-list";

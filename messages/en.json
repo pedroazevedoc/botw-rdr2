@@ -195,5 +195,9 @@
       "invalid-recipes": "Invalid completed recipes list in backup file.",
       "invalid-materials": "Invalid material counters in backup file."
     }
+  },
+  "toast": {
+    "undo": "Undo",
+    "recipeCrafted": "{name} marked as crafted"
   }
 }
