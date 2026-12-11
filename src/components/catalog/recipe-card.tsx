@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CheckCircle2, Info, Lock, RotateCcw } from "lucide-react";
+import { Check, CheckCircle2, Circle, CircleDollarSign, Info, Lock, RotateCcw } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { MATERIALS_BY_ID } from "@/lib/game-data";
 import { getRecipeProgress } from "@/lib/hunting-list";
@@ -94,6 +94,22 @@ export function RecipeCard({
             </Badge>
           )}
         </div>
+
+        {(recipe.outfitSet || recipe.price > 0) && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {recipe.outfitSet && (
+              <Badge variant="outline">
+                {tCatalog("outfitSetLabel", { set: recipe.outfitSet[locale] })}
+              </Badge>
+            )}
+            {recipe.price > 0 && (
+              <Badge variant="secondary" className="tabular-nums">
+                <CircleDollarSign />
+                {tCatalog("priceLabel", { price: recipe.price.toFixed(2) })}
+              </Badge>
+            )}
+          </div>
+        )}
 
         {!progressInfo.isCompleted && !progressInfo.prerequisitesMet && (
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">

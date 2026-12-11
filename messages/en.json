@@ -87,8 +87,8 @@
     "ctaHuntingList": "Open Hunting List",
     "quickOverviewTitle": "Catalogue Vendors",
     "quickOverviewSubtitle": "Recipes grouped by vendor, automatically deducted from your Consolidated Hunting List.",
-    "phaseBadge": "Phase 1 — Foundation Ready",
-    "phaseNote": "Pearson's full recipe data, persistent Zustand store, and Reverse View calculation arrive in Phase 2."
+    "phaseBadge": "MVP Complete",
+    "phaseNote": "Includes Pearson, Trapper, and Fence, per-vendor Reverse View, cross-language bilingual search, and local JSON backup."
   },
   "catalogPage": {
     "title": "Vendor Catalogue",
@@ -99,8 +99,8 @@
     "readyToCraft": "Ready to craft",
     "prerequisitesPending": "Requires prior recipes",
     "inHorseShort": "{count} on horse",
-    "vendorComingSoonTitle": "Catalogue expanding in Phase 4",
-    "vendorComingSoonDescription": "Full Trapper and Fence recipes will be added in Phase 4 of the roadmap."
+    "outfitSetLabel": "Set: {set}",
+    "priceLabel": "${price}"
   },
   "huntingListPage": {
     "title": "Consolidated Hunting List",
@@ -163,5 +163,37 @@
     "pendingRecipesTitle": "Pending recipes requiring this material",
     "noPendingRecipes": "No pending recipes currently require this material.",
     "quantityNeeded": "{quantity}x"
+  },
+  "backup": {
+    "openButtonAria": "Open backup and local data",
+    "sheetTitle": "Backup & Local Data",
+    "sheetDescription": "Export your progress to a JSON file to back up or transfer between devices, or import a previous backup.",
+    "currentSummaryTitle": "Current saved progress",
+    "currentStats": "{recipes} crafted recipes · {materials} tracked materials",
+    "exportTitle": "Export progress",
+    "exportDescription": "Download a .json file containing all completed recipes and material counters.",
+    "exportButton": "Export .json",
+    "exportSuccess": "Backup exported successfully.",
+    "importTitle": "Import progress",
+    "importDescription": "Choose a previously exported .json file. It will be strictly validated before replacing your current progress.",
+    "selectFileButton": "Choose .json file",
+    "previewTitle": "Backup preview",
+    "previewStats": "{recipes} crafted recipes · {materials} tracked materials",
+    "previewIgnored": "{count} unknown identifier(s) will be safely ignored.",
+    "confirmImport": "Confirm import",
+    "cancel": "Cancel",
+    "importSuccess": "Progress imported successfully.",
+    "resetTitle": "Reset local progress",
+    "resetDescription": "Clears all crafted recipes and material counters stored in this browser.",
+    "resetButton": "Reset progress",
+    "resetConfirm": "Confirm reset",
+    "resetSuccess": "Local progress cleared.",
+    "errors": {
+      "invalid-json": "The selected file is not valid JSON.",
+      "invalid-structure": "The backup file structure is invalid.",
+      "unsupported-version": "Unsupported backup schema version.",
+      "invalid-recipes": "Invalid completed recipes list in backup file.",
+      "invalid-materials": "Invalid material counters in backup file."
+    }
   }
 }
