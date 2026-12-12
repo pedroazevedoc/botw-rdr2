@@ -41,6 +41,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/components/ui/toast";
 import { RecipeCard } from "@/components/catalog/recipe-card";
+import { TrapperInfoSheet } from "@/components/catalog/trapper-info-sheet";
 import {
   FilterChipGroup,
   type FilterChipOption,
@@ -261,12 +262,16 @@ export function VendorCatalog() {
             ))}
           </TabsList>
 
-          <Badge variant="outline" className="tabular-nums">
-            {tCatalog("progressSummary", {
-              completed: completedCount,
-              total: activeVendorRecipes.length,
-            })}
-          </Badge>
+          <div className="flex flex-wrap items-center gap-2">
+            {activeVendor === "trapper" && <TrapperInfoSheet />}
+
+            <Badge variant="outline" className="tabular-nums">
+              {tCatalog("progressSummary", {
+                completed: completedCount,
+                total: activeVendorRecipes.length,
+              })}
+            </Badge>
+          </div>
         </div>
 
         <TabsContent value={activeVendor} className="flex flex-col gap-6">
