@@ -39,7 +39,25 @@
     "trapper": {
       "name": "Armadilheiro",
       "role": "Trajes, Selas e Peças Avulsas",
-      "description": "Venda peles perfeitas e lendárias para liberar trajes exclusivos e equipamentos."
+      "description": "Venda peles perfeitas e lendárias para liberar trajes exclusivos e equipamentos.",
+      "info": {
+        "buttonLabel": "Locais e Como Funciona",
+        "title": "Armadilheiro — Locais e Funcionamento",
+        "howItWorksTitle": "Como funciona a venda e o armazenamento",
+        "ruleIndependentStock": "Estoque independente do Pearson: os materiais vendidos ao Armadilheiro ficam disponíveis apenas para as peças, selas e trajes dele, sem contar para as bolsas ou melhorias do acampamento.",
+        "ruleSafeStorage": "Venda para não perder: peles e carcaças comuns mantidas no cavalo podem ser perdidas caso você morra; após vender ao Armadilheiro, o material fica registrado em segurança.",
+        "ruleSharedStalls": "Estoque compartilhado entre bancas: você não precisa levar todos os materiais de uma vez — tudo o que for vendido fica guardado e pode ser usado depois em qualquer uma das bancas dele.",
+        "ruleLegendaryPelts": "Peles lendárias perdidas: se você morrer ou perder uma pele lendária no caminho, ela é enviada automaticamente para o estoque do Armadilheiro para fabricação (você apenas deixa de receber o dinheiro da venda).",
+        "locationsTitle": "Onde encontrar o Armadilheiro (5 locais)",
+        "locationsNote": "Ele mantém uma banca fixa em Saint Denis e outras quatro na natureza (nenhuma em Ambarino ou New Austin):",
+        "locationsList": [
+          "Saint Denis (Lemoyne): mercado ao ar livre no lado leste da cidade (única banca que não funciona 24h).",
+          "Roanoke Ridge (New Hanover): a oeste de Elysian Pool, perto da divisa sul com Grizzlies East.",
+          "Riggs Station (West Elizabeth): no topo de uma colina logo a leste da estação.",
+          "Big Valley (West Elizabeth): na floresta a oeste de Black Bone Forest, perto da borda oeste do mapa (noroeste do Lago Owanjila).",
+          "Tall Trees (West Elizabeth): a oeste de Bear Claw e próximo ao Lower Montana River (acessível a partir do Epílogo)."
+        ]
+      }
     },
     "fence": {
       "name": "Receptador",
@@ -88,7 +106,19 @@
     "quickOverviewTitle": "Vendedores do Catálogo",
     "quickOverviewSubtitle": "Receitas organizadas por personagem, com abate automático na Lista de Caça Consolidada.",
     "phaseBadge": "MVP Completo",
-    "phaseNote": "Inclui Pearson, Armadilheiro e Receptador, Visão Reversa por vendedor, busca bilíngue cruzada e backup local em JSON."
+    "phaseNote": "Inclui Pearson, Armadilheiro e Receptador, Visão Reversa por vendedor, busca bilíngue cruzada e backup local em JSON.",
+    "intro": {
+      "badge": "Red Dead Redemption 2 • Modo História",
+      "subtitle": "Guia e rastreador de caça para Pearson, Armadilheiro e Receptador",
+      "description": "Organize todas as peles, carcaças, penas e itens únicos necessários para bolsas, melhorias do acampamento, trajes e amuletos sem depender de planilhas confusas.",
+      "howItWorksTitle": "Como usar",
+      "step1": "1. Escolha o vendedor ou abra a Lista de Caça para ver o total que ainda falta.",
+      "step2": "2. Controle o status de cada material: Falta caçar → No cavalo → Entregue.",
+      "step3": "3. Pesquise em português ou inglês a qualquer momento (ex.: \"Cougar\" ou \"Suçuarana\").",
+      "storageNote": "Seu progresso fica salvo automaticamente neste navegador. Use Exportar/Importar JSON para fazer backup ou transferir entre dispositivos.",
+      "dismissButton": "Entendi, ocultar introdução",
+      "showIntroTooltip": "Sobre o site e como usar"
+    }
   },
   "catalogPage": {
     "title": "Catálogo por Vendedor",
@@ -121,8 +151,10 @@
     "allDoneTitle": "Nenhum material pendente",
     "allDoneDescription": "Todas as receitas cadastradas já foram marcadas como fabricadas."
   },
-  "footer": {
-    "disclaimer": "Projeto independente de fã para Red Dead Redemption 2 (Modo História). Progresso salvo localmente no navegador."
+  "footer": { 
+    "disclaimer": "Projeto independente feito por fã para Red Dead Redemption 2. Sem vínculo oficial com a Rockstar Games.",
+    "feedback": "Enviar feedback",
+    "support": "Apoiar o projeto"
   },
   "search": {
     "huntingPlaceholder": "Buscar material ou animal em PT ou EN (ex.: Suçuarana, Cougar, Bison)...",

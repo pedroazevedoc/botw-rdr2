@@ -39,7 +39,25 @@
     "trapper": {
       "name": "Trapper",
       "role": "Garments, Saddles & Clothing",
-      "description": "Sell perfect and legendary pelts to unlock exclusive outfits and gear."
+      "description": "Sell perfect and legendary pelts to unlock exclusive outfits and gear.",
+      "info": {
+        "buttonLabel": "Locations & How It Works",
+        "title": "Trapper — Locations & Mechanics",
+        "howItWorksTitle": "How selling and storage work",
+        "ruleIndependentStock": "Independent from Pearson: materials sold to the Trapper only count toward his outfits, saddles, and individual pieces, not for Pearson's satchels or camp upgrades.",
+        "ruleSafeStorage": "Sell to keep them safe: regular pelts and carcasses carried on your horse can be lost if you die; once sold to the Trapper, they remain safely stored for crafting.",
+        "ruleSharedStalls": "Shared inventory across stalls: you don't need to bring all required pelts at once — anything you sell is stored and can be used later at any of his locations.",
+        "ruleLegendaryPelts": "Lost Legendary Pelts: if you die or lose a Legendary Pelt before selling it, it is automatically sent to the Trapper's inventory for crafting (you only miss out on the cash payout).",
+        "locationsTitle": "Where to find the Trapper (5 locations)",
+        "locationsNote": "He operates one permanent stall in Saint Denis and four wilderness stalls (none in Ambarino or New Austin):",
+        "locationsList": [
+          "Saint Denis (Lemoyne): outdoor market on the east side of the city (his only stall not open 24/7).",
+          "Roanoke Ridge (New Hanover): west of Elysian Pool, near the southerly border to Grizzlies East.",
+          "Riggs Station (West Elizabeth): atop a small hill just east of the station.",
+          "Big Valley (West Elizabeth): west of Black Bone Forest near the western edge of the map (northwest of Lake Owanjila).",
+          "Tall Trees (West Elizabeth): west of Bear Claw and near the Lower Montana River (accessible starting in the Epilogue)."
+        ]
+      }
     },
     "fence": {
       "name": "Fence",
@@ -88,7 +106,19 @@
     "quickOverviewTitle": "Catalogue Vendors",
     "quickOverviewSubtitle": "Recipes grouped by vendor, automatically deducted from your Consolidated Hunting List.",
     "phaseBadge": "MVP Complete",
-    "phaseNote": "Includes Pearson, Trapper, and Fence, per-vendor Reverse View, cross-language bilingual search, and local JSON backup."
+    "phaseNote": "Includes Pearson, Trapper, and Fence, per-vendor Reverse View, cross-language bilingual search, and local JSON backup.",
+    "intro": {
+      "badge": "Red Dead Redemption 2 • Story Mode",
+      "subtitle": "Hunting & crafting tracker for Pearson, the Trapper, and the Fence",
+      "description": "Track every pelt, carcass, feather, and unique item needed for satchels, camp upgrades, outfits, and trinkets without wrestling with messy spreadsheets.",
+      "howItWorksTitle": "How it works",
+      "step1": "1. Browse by vendor or open the Hunting List to see everything you still need.",
+      "step2": "2. Track each material across 3 states: To Hunt → On Horse → Delivered.",
+      "step3": "3. Search in English or Portuguese anytime (e.g., \"Cougar\" or \"Suçuarana\").",
+      "storageNote": "Your progress is saved automatically in this browser. Use Export/Import JSON to back up or move your save across devices.",
+      "dismissButton": "Got it, hide intro",
+      "showIntroTooltip": "About & how to use"
+    }
   },
   "catalogPage": {
     "title": "Vendor Catalogue",
@@ -122,7 +152,9 @@
     "allDoneDescription": "All currently listed recipes have been marked as crafted."
   },
   "footer": {
-    "disclaimer": "Independent fan-made companion for Red Dead Redemption 2 (Story Mode). Progress is saved locally in your browser."
+    "disclaimer": "Independent fan-made tracker for Red Dead Redemption 2. Not affiliated with Rockstar Games.",
+    "feedback": "Send feedback",
+    "support": "Buy me a coffee"
   },
   "search": {
     "huntingPlaceholder": "Search material or animal in EN or PT (e.g., Cougar, Suçuarana, Bisão)...",
