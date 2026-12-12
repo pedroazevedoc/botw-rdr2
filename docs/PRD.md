@@ -46,10 +46,10 @@ Ao inspecionar um material, exibir informações práticas de caça:
 
 ---
 
-## 3. Fora de Escopo (Não implementar no MVP)
-- Autenticação, contas de usuário e banco de dados em nuvem (planejado apenas para fase futura com Supabase).
-- Pagamentos, assinaturas ou paywalls.
-- Conteúdo de *Red Dead Online*.
+## 3. Fora de Escopo (Atual)
+- Autenticação, contas de usuário e banco de dados em nuvem (planejado apenas para expansão futura com Supabase).
+- Paywalls, assinaturas pagas ou bloqueio de funcionalidades (o núcleo do site é 100% gratuito).
+- Conteúdo de *Red Dead Online* (foco exclusivo no Modo História).
 - Mapas interativos completos ou checklists de desafios/colecionáveis (expansão futura).
 
 ---
@@ -77,3 +77,24 @@ Os dados do jogo são estáticos, versionados no repositório e separados em ent
 2. **Fase 2 (Core):** Tipagem TypeScript, dados iniciais do **Pearson**, Store (Zustand) e cálculo da Visão Reversa.
 3. **Fase 3 (Busca & UX):** Busca bilíngue cruzada (Fuse.js), ficha rápida do animal e filtros.
 4. **Fase 4 (Expansão & Backup):** Inclusão dos dados do **Receptador** e **Armadilheiro** + Exportar/Importar JSON.
+
+### Pós-MVP (Novas Fases) 
+5. **Fase 5 (Validação de Dados & Conteúdo Explicativo):** 
+- Criar script de validação (`scripts/validate-data.ts\`) para checar IDs únicos em `kebab-case`, integridade de `materialId` entre `recipes.json` e `materials.json`, e campos `{ pt, en }` obrigatórios. 
+- Revisar e validar todos os materiais, receitas, quantidades e traduções (Pearson, Armadilheiro e Receptador). 
+- Criar banner introdutório recolhível na página inicial (`IntroBanner`) explicando o objetivo do site, o foco no Modo História de RDR2 e os 3 status de caça (salvando preferência no `localStorage`). 
+- Adicionar modal/accordion **"Locais e Como Funciona"** na aba do Armadilheiro (bancas no mapa, estoque compartilhado entre bancas e independente do Pearson, risco de perda no cavalo e peles lendárias perdidas).
+
+6. **Fase 6 (Identidade Visual, SEO & Feedback):** 
+- Adicionar logotipo em SVG (`src/app/icon.svg`), imagem de compartilhamento (`opengraph-image.png`) e rodapé com aviso legal (fan-made - copyright (informando alguma informação sobre mim, sendo um link pro github ou pro meu portfolio), sem vínculo com a Rockstar Games). 
+- Configurar SEO técnico no App Router: `generateMetadata` bilíngue (`pt-BR` / `en`), `src/app/sitemap.ts` e `src/app/robots.ts`. 
+- Implementar canal de Feedback discreto (link no rodapé/cabeçalho e botão *"Reportar erro neste item"* no `Sheet` do material). 
+
+7. **Fase 7 (Deploy, Domínio & Apoio Comunitário):** 
+- Realizar deploy inicial na Vercel e validar responsividade, performance e indexação no Google Search Console. 
+- Configurar domínio próprio na Vercel. 
+- Adicionar botão discreto de apoio voluntário (**Buy Me a Coffee** no rodapé/sobre). 
+
+8. **Fase 8 (Pós-Lançamento & Expansões Futuras):** 
+- **Monetização (Google AdSense — apenas após tráfego orgânico):** Criar páginas de Política de Privacidade e Termos de Uso, banner de consentimento de cookies (LGPD/GDPR) e blocos manuais com altura fixa via `next/script`. 
+- **Evoluções opcionais:** Fotos próprias otimizadas (`.webp`) no `Sheet` dos animais, PWA (`manifest.ts`) e novos módulos de progresso do jogo.
