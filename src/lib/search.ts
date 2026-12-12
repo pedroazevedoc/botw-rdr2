@@ -6,12 +6,15 @@ import type {
   RecipeId,
 } from "../types/game.ts";
 
+const SEARCH_THRESHOLD = 0.18;
+const MIN_MATCH_CHAR_LENGTH = 2;
+
 const MATERIAL_FUSE_OPTIONS: IFuseOptions<Material> = {
   includeScore: true,
   ignoreLocation: true,
   ignoreDiacritics: true,
-  threshold: 0.35,
-  minMatchCharLength: 2,
+  threshold: SEARCH_THRESHOLD,
+  minMatchCharLength: MIN_MATCH_CHAR_LENGTH,
   keys: [
     { name: "name.pt", weight: 2.0 },
     { name: "name.en", weight: 2.0 },
@@ -34,8 +37,8 @@ const RECIPE_FUSE_OPTIONS: IFuseOptions<SearchableRecipe> = {
   includeScore: true,
   ignoreLocation: true,
   ignoreDiacritics: true,
-  threshold: 0.35,
-  minMatchCharLength: 2,
+  threshold: SEARCH_THRESHOLD,
+  minMatchCharLength: MIN_MATCH_CHAR_LENGTH,
   keys: [
     { name: "recipe.name.pt", weight: 2.0 },
     { name: "recipe.name.en", weight: 2.0 },
