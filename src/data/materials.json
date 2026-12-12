@@ -842,8 +842,8 @@
     "quality": "legendary",
     "deliveryType": "part",
     "region": {
-      "pt": "Gaptooth Ridge (oeste de Tumbleweed, New Austin)",
-      "en": "Gaptooth Ridge (west of Tumbleweed, New Austin)"
+      "pt": "Gaptooth Ridge (oeste de Tumbleweed, New Austin — Epílogo)",
+      "en": "Gaptooth Ridge (west of Tumbleweed, New Austin — Epilogue)"
     }
   },
   {
@@ -989,8 +989,8 @@
     "quality": "legendary",
     "deliveryType": "part",
     "region": {
-      "pt": "Rio Del Lobo Rock (leste de Armadillo, New Austin)",
-      "en": "Rio Del Lobo Rock (east of Armadillo, New Austin)"
+      "pt": "Rio Del Lobo Rock (leste de Armadillo, New Austin — Epílogo)",
+      "en": "Rio Del Lobo Rock (east of Armadillo, New Austin — Epilogue)"
     }
   },
   {
@@ -1031,8 +1031,8 @@
     "quality": "legendary",
     "deliveryType": "part",
     "region": {
-      "pt": "Hennigan's Stead (sudeste de MacFarlane's Ranch, New Austin)",
-      "en": "Hennigan's Stead (southeast of MacFarlane's Ranch, New Austin)"
+      "pt": "Hennigan's Stead (sudeste de MacFarlane's Ranch, New Austin — Epílogo)",
+      "en": "Hennigan's Stead (southeast of MacFarlane's Ranch, New Austin — Epilogue)"
     }
   },
   {
@@ -1216,12 +1216,12 @@
       "en": "Perfect Bear Pelt"
     },
     "animal": {
-      "pt": "Urso-Pardo / Urso-Negro",
-      "en": "Grizzly Bear / American Black Bear"
+      "pt": "Urso-Pardo",
+      "en": "Grizzly Bear"
     },
     "aliases": {
-      "pt": ["urso pardo", "urso negro", "urso"],
-      "en": ["grizzly bear", "black bear", "bear"]
+      "pt": ["urso pardo", "urso"],
+      "en": ["grizzly bear", "grizzly", "bear"]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1232,6 +1232,10 @@
     "region": {
       "pt": "Big Valley (oeste de Wallace Station) e Grizzlies East",
       "en": "Big Valley (west of Wallace Station) and Grizzlies East"
+    },
+    "notes": {
+      "pt": "Deve ser de Urso-Pardo (Grizzly). Peles de Urso-Negro contam como um material diferente no Armadilheiro.",
+      "en": "Must be from a Grizzly Bear. American Black Bear pelts count as a separate material at the Trapper."
     }
   },
   {
@@ -1330,8 +1334,8 @@
       "en": "Varmint Rifle (.22)"
     },
     "region": {
-      "pt": "Cholla Springs, Gaptooth Ridge e Rio Bravo (New Austin)",
-      "en": "Cholla Springs, Gaptooth Ridge, and Rio Bravo (New Austin)"
+      "pt": "Cholla Springs, Gaptooth Ridge e Rio Bravo (New Austin — Epílogo)",
+      "en": "Cholla Springs, Gaptooth Ridge, and Rio Bravo (New Austin — Epilogue)"
     }
   },
   {
@@ -1403,6 +1407,10 @@
     "region": {
       "pt": "Grizzlies East (norte de O'Creagh's Run)",
       "en": "Grizzlies East (north of O'Creagh's Run)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
     }
   },
   {
@@ -1424,6 +1432,10 @@
     "region": {
       "pt": "Cattail Pond (oeste de Valentine, Grizzlies West)",
       "en": "Cattail Pond (west of Valentine, Grizzlies West)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
     }
   },
   {
@@ -1445,6 +1457,10 @@
     "region": {
       "pt": "Norte de Lake Isabella (Grizzlies West, Ambarino)",
       "en": "North of Lake Isabella (Grizzlies West, Ambarino)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
     }
   },
   {
@@ -1466,6 +1482,10 @@
     "region": {
       "pt": "Sudoeste de Butcher Creek (Rio Kamassa, New Hanover)",
       "en": "Southwest of Butcher Creek (Kamassa River, New Hanover)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
     }
   },
   {
@@ -1508,6 +1528,10 @@
     "region": {
       "pt": "Bayou Nwa (norte de Lagras, disponível a partir do Capítulo 6)",
       "en": "Bayou Nwa (north of Lagras, available from Chapter 6)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
     }
   },
   {
@@ -1529,6 +1553,10 @@
     "region": {
       "pt": "Oeste de Shady Belle (libera no Desafio Mestre Caçador 10)",
       "en": "West of Shady Belle (unlocks at Master Hunter Challenge 10)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
     }
   }
 ]
