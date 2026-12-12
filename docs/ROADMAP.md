@@ -132,3 +132,93 @@ Checklist detalhado e executável derivado de [docs/PRD.md](./PRD.md) e alinhado
 - [x] Revisar geração estática (SSG) das rotas, performance com a base completa e tamanho do bundle
 - [x] Verificar consistência visual em ambos os temas (Catálogo Claro e Noturno), em `pt` e `en`, no desktop e mobile
 - [x] Rodar suíte completa de verificação (`npx tsc --noEmit`, `npm run lint`, testes unitários e `npm run build`)
+
+---
+
+## Fase 5 — Validação de Dados & Conteúdo Explicativo
+
+### 5.1. Script de Validação da Base de Dados (`scripts/validate-data.ts`)
+- [ ] Criar script CLI `scripts/validate-data.ts` (e comando `npm run validate:data` no `package.json`) reutilizando a função pura `validateGameData` de `src/lib/validate-game-data.ts`
+- [ ] Garantir checagem de IDs únicos em `kebab-case`, integridade referencial de `materialId` e `prerequisiteRecipeIds` entre `recipes.json` e `materials.json`, e preenchimento obrigatório de `{ pt, en }`
+- [ ] Adicionar checagens extras de higiene de dados (ex.: materiais órfãos sem uso em nenhuma receita e nomes duplicados por idioma)
+
+### 5.2. Auditoria Completa de Materiais, Receitas e Traduções
+- [ ] Revisar e validar todos os materiais, receitas, quantidades, pré-requisitos e traduções (`pt`/`en`) do **Pearson** (Bolsas e Melhorias do Acampamento)
+- [ ] Revisar e validar todos os materiais, receitas, categorias, `outfitSet`, preços e traduções (`pt`/`en`) do **Armadilheiro (Trapper)**
+- [ ] Revisar e validar todos os materiais lendários/únicos, receitas, preços e traduções (`pt`/`en`) do **Receptador (Fence)**
+- [ ] Validar 100% da base com `npm run validate:data` e `npm test`
+
+### 5.3. Banner Introdutório Recolhível (`IntroBanner`)
+- [ ] Criar componente cliente `IntroBanner` na página inicial usando as traduções de `home.intro` (`next-intl`, zero texto hardcoded)
+- [ ] Apresentar objetivo do site, foco no Modo História de RDR2, resumo dos 3 status de caça (`Falta caçar` → `No cavalo` → `Entregue`) e nota de salvamento local/backup
+- [ ] Persistir preferência de ocultar/exibir o banner no `localStorage` com hidratação segura (sem mismatch no SSR) e botão discreto para reabrir a introdução
+
+### 5.4. Guia do Armadilheiro — "Locais e Como Funciona"
+- [ ] Adicionar botão e modal/accordion acessível (`Dialog`/`Sheet` do `shadcn/ui` com título acessível) na aba do **Armadilheiro** (`VendorCatalog`) consumindo `vendors.trapper.info`
+- [ ] Exibir regras de funcionamento (estoque independente do Pearson, venda para evitar perda ao morrer, estoque compartilhado entre bancas e envio automático de peles lendárias perdidas)
+- [ ] Exibir a lista das 5 bancas do Armadilheiro no mapa (Saint Denis, Roanoke Ridge, Riggs Station, Big Valley e Tall Trees)
+
+### 5.5. Critérios de Aceite da Fase 5
+- [ ] `npm run validate:data`, `npm test`, `npx tsc --noEmit`, `npm run lint` e `npm run build` passando sem erros
+- [ ] `IntroBanner` recolhe/reabre e persiste preferência no `localStorage` sem avisos de hidratação, em `pt`/`en` e nos temas Claro/Escuro
+- [ ] Modal/accordion do Armadilheiro renderiza todas as regras e os 5 locais corretamente em `pt`/`en` no mobile e desktop
+
+---
+
+## Fase 6 — Identidade Visual, SEO & Feedback
+
+### 6.1. Identidade Visual e Rodapé Legal
+- [ ] Criar logotipo em SVG (`src/app/icon.svg`) alinhado à identidade visual *Wheeler, Rawson & Co.*
+- [ ] Criar imagem de compartilhamento social (`opengraph-image.png` ou rota `opengraph-image`) para pré-visualização em redes sociais e mensageiros
+- [ ] Atualizar `SiteFooter` com aviso legal *fan-made* (sem vínculo com a Rockstar Games) e créditos/copyright com link para GitHub ou portfólio do autor (via `next-intl`)
+
+### 6.2. SEO Técnico no App Router
+- [ ] Implementar `generateMetadata` bilíngue (`pt-BR` / `en`) nas rotas de `[locale]` com `alternates` (`canonical` e `languages`), Open Graph e Twitter Cards
+- [ ] Criar `src/app/sitemap.ts` listando todas as rotas públicas em `pt` e `en`
+- [ ] Criar `src/app/robots.ts` definindo diretivas de rastreamento e URL do sitemap
+
+### 6.3. Canal de Feedback Discreto
+- [ ] Adicionar link discreto de feedback no rodapé/cabeçalho (`footer.feedback`) direcionando para o canal de reporte escolhido (ex.: GitHub Issues ou formulário)
+- [ ] Adicionar botão discreto *"Reportar erro neste item"* no `MaterialDetailSheet` com contexto pré-preenchido do material (`id` e nome) para facilitar correções na base
+
+### 6.4. Critérios de Aceite da Fase 6
+- [ ] Metadados bilíngues, `icon.svg`, imagem Open Graph, `sitemap.xml` e `robots.txt` validados no build de produção
+- [ ] Rodapé legal e fluxo de feedback funcionando em `pt`/`en` e nos temas Claro/Escuro sem poluir a interface
+
+---
+
+## Fase 7 — Deploy, Domínio & Apoio Comunitário
+
+### 7.1. Deploy Inicial na Vercel e Validação em Produção
+- [ ] Configurar projeto na Vercel com variável de URL pública (`NEXT_PUBLIC_SITE_URL`) e publicar a primeira versão em produção
+- [ ] Validar responsividade (mobile e segundo monitor), performance (Lighthouse / Core Web Vitals), alternância de temas e idiomas em produção
+- [ ] Submeter `sitemap.xml` e verificar indexação inicial no Google Search Console
+
+### 7.2. Domínio Próprio
+- [ ] Configurar domínio próprio na Vercel com registros DNS e certificado SSL/HTTPS ativos
+- [ ] Atualizar `NEXT_PUBLIC_SITE_URL` para o domínio final e validar URLs canônicas, redirecionamentos e pré-visualização Open Graph
+
+### 7.3. Apoio Voluntário Comunitário
+- [ ] Adicionar botão discreto de apoio voluntário (**Buy Me a Coffee**) no rodapé/seção sobre usando `footer.support`, sem interferir na usabilidade das telas principais
+
+### 7.4. Critérios de Aceite da Fase 7
+- [ ] Site acessível no domínio próprio via HTTPS, indexado no Google Search Console e sem erros no console do navegador
+- [ ] Link de apoio voluntário traduzido (`pt`/`en`) e legível em ambos os temas
+
+---
+
+## Fase 8 — Pós-Lançamento & Expansões Futuras
+
+### 8.1. Monetização (Google AdSense — apenas após tráfego orgânico)
+- [ ] Criar páginas estáticas traduzidas (`pt`/`en`) de **Política de Privacidade** e **Termos de Uso** com links no rodapé
+- [ ] Implementar banner de consentimento de cookies (LGPD/GDPR) condicionando o carregamento de scripts de anúncios
+- [ ] Integrar blocos manuais de anúncio com altura fixa (evitando CLS) via `next/script`, preservando a legibilidade no mobile e segundo monitor
+
+### 8.2. Evoluções Opcionais
+- [ ] Adicionar fotos próprias otimizadas (`.webp`) dos animais no `MaterialDetailSheet` com carregamento sob demanda e fallback limpo
+- [ ] Configurar suporte a PWA (`src/app/manifest.ts` e ícones) para instalação rápida no celular
+- [ ] Avaliar e planejar novos módulos de progresso do Modo História (ex.: desafios, colecionáveis ou sincronização opcional em nuvem)
+
+### 8.3. Critérios de Aceite da Fase 8
+- [ ] Conformidade com LGPD/GDPR e zero regressão relevante de CLS/performance caso a monetização seja ativada
+- [ ] Evoluções opcionais preservando compatibilidade retroativa com o `localStorage` e backups `.json` existentes
