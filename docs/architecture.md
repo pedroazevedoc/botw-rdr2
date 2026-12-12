@@ -96,7 +96,7 @@ Extraído de `package.json`:
 - **Dados e índices (`src/data/`, `src/lib/game-data.ts`):** expõe `VENDORS`, `MATERIALS`, `RECIPES`, mapas `ReadonlyMap` (`MATERIALS_BY_ID`, `RECIPES_BY_ID`, `VENDORS_BY_ID`) e `getRecipesByVendor`.
 - **Validação (`src/lib/validate-game-data.ts`):** verifica unicidade e formato `kebab-case` dos IDs, integridade referencial de `materialId` e `prerequisiteRecipeIds` e completude bilíngue (`pt` e `en`).
 - **Visão Reversa (`src/lib/hunting-list.ts`):** funções puras `calculateHuntingList`, `getHuntingListSummary` e `getRecipeProgress` (entregas independentes por vendedor, status `missing` / `in-inventory` / `delivered` e ordenação estável por `totalRequired` + `materialId`).
-- **Busca bilíngue (`src/lib/search.ts`):** índices Fuse.js (`createMaterialSearchIndex`, `createRecipeSearchIndex`) e buscas (`searchMaterialIds`, `searchRecipeIds`) com `ignoreDiacritics: true`, `ignoreLocation: true` e `threshold: 0.35`, indexando `pt`/`en` de nomes, animais, aliases, regiões, conjuntos e ingredientes.
+- **Busca bilíngue (`src/lib/search.ts`):** índices Fuse.js (`createMaterialSearchIndex`, `createRecipeSearchIndex`) e buscas (`searchMaterialIds`, `searchRecipeIds`) com `ignoreDiacritics: true`, `ignoreLocation: true` e `threshold: 0.18`, indexando `pt`/`en` de nomes, animais, aliases, regiões, conjuntos e ingredientes.
 - **Filtros combináveis (`src/lib/filters.ts`):** funções puras `filterHuntingList` (busca + status, qualidade, tipo de entrega e vendedor) e `filterVendorRecipes` (busca + categoria e status `pending`/`ready`/`completed`).
 - **Testes (`src/lib/__tests__/`):** 4 suítes (`hunting-list`, `validate-game-data`, `search`, `filters`) executadas com `npm test` via `node --test`.
 
