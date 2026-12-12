@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { IntroBanner } from "@/components/home/intro-banner";
 import type { VendorId } from "@/types/game";
 
 const VENDOR_CARDS: ReadonlyArray<{
@@ -29,6 +30,8 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col gap-8">
+      <IntroBanner />
+
       <Card>
         <CardHeader className="gap-3">
           <div className="flex flex-wrap items-center gap-2">
