@@ -45,4 +45,54 @@ describe("validateGameData (Full dataset integrity: Pearson, Fence, Trapper)", (
     assert.ok(result.errors.some((e) => e.includes("incomplete bilingual name")));
     assert.ok(result.errors.some((e) => e.includes("unknown materialId")));
   });
+
+  it("detects orphan materials and duplicate names per language", () => {
+    const sampleMaterials: Material[] = [
+      {
+        id: "used-pelt",
+        name: { pt: "Pele Repetida", en: "Repeated Pelt" },
+        quality: "perfect",
+        deliveryType: "pelt",
+        region: { pt: "Heartlands", en: "The Heartlands" },
+      },
+      {
+        id: "orphan-pelt",
+        name: { pt: "pele repetida", en: "Unique Pelt" },
+        quality: "perfect",
+        deliveryType: "pelt",
+        region: { pt: "Heartlands", en: "The Heartlands" },
+      },
+    ];
+
+    const sampleRecipes: Recipe[] = [
+      {
+        id: "sample-recipe-a",
+        name: { pt: "Receita A", en: "Same Recipe" },
+        vendor: "pearson",
+        category: "satchel",
+        price: 0,
+        ingredients: [
+          { materialId: "used-pelt", quantity: 1 },
+          { materialId: "used-pelt", quantity: 2 },
+        ],
+        prerequisiteRecipeIds: ["sample-recipe-a"],
+      },
+      {
+        id: "sample-recipe-b",
+        name: { pt: "Receita B", en: "same recipe" },
+        vendor: "pearson",
+        category: "satchel",
+        price: 0,
+        ingredients: [{ materialId: "used-pelt", quantity: 1 }],
+      },
+    ];
+
+    const result = validateGameData(sampleMaterials, sampleRecipes);
+    assert.equal(result.valid, false);
+    assert.ok(result.errors.some((e) => e.includes("Orphan material")));
+    assert.ok(result.errors.some((e) => e.includes("Duplicate material name.pt")));
+    assert.ok(result.errors.some((e) => e.includes("Duplicate recipe name.en")));
+    assert.ok(result.errors.some((e) => e.includes("duplicate ingredient")));
+    assert.ok(result.errors.some((e) => e.includes("itself as a prerequisite")));
+  });
 });
