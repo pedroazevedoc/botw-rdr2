@@ -1,7 +1,22 @@
 {
   "metadata": {
     "title": "The Best of the West — Rastreador de Caça RDR2",
-    "description": "Organize e rastreie peles, carcaças, penas e materiais únicos para o Pearson, Armadilheiro e Receptador em Red Dead Redemption 2."
+    "description": "Organize e rastreie peles, carcaças, penas e materiais únicos para o Pearson, Armadilheiro e Receptador em Red Dead Redemption 2.",
+    "keywords": [
+      "Red Dead Redemption 2",
+      "RDR2",
+      "rastreador de caça",
+      "lista de caça RDR2",
+      "Pearson",
+      "Armadilheiro",
+      "Receptador",
+      "peles perfeitas",
+      "bolsas RDR2",
+      "amuletos e talismãs",
+      "guia de fabricação RDR2",
+      "rastreador de fabricação",
+      "guia de caça RDR2"
+    ]
   },
   "brand": {
     "name": "The Best of the West",
@@ -163,6 +178,7 @@
   },
   "footer": {
     "disclaimer": "Projeto independente feito por fã para Red Dead Redemption 2. Sem vínculo oficial com a Rockstar Games.",
+    "copyright": "© {year} The Best of the West. Todos os direitos reservados.",
     "madeBy": "Criado por {author}",
     "feedback": "Enviar feedback",
     "support": "Apoiar o projeto"
