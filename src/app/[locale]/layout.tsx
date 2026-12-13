@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { buildBaseMetadata } from "@/lib/metadata";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -51,12 +52,15 @@ export async function generateMetadata({
     return {};
   }
 
-  const t = await getTranslations({ locale, namespace: "metadata" });
+  const tMeta = await getTranslations({ locale, namespace: "metadata" });
+  const tBrand = await getTranslations({ locale, namespace: "brand" });
 
-  return {
-    title: t("title"),
-    description: t("description"),
-  };
+  return buildBaseMetadata({
+    locale,
+    title: tMeta("title"),
+    description: tMeta("description"),
+    siteName: tBrand("name"),
+  });
 }
 
 export default async function LocaleLayout({
