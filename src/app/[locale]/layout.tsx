@@ -23,14 +23,12 @@ const THEME_CONFIG = {
 const playfairDisplay = Playfair_Display({
   variable: "--font-editorial",
   subsets: ["latin"],
-  weight: ["600", "700"],
   display: "swap",
 });
 
 const sourceSans3 = Source_Sans_3({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
