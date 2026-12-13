@@ -442,7 +442,7 @@
   {
     "id": "scout-fire-buck-antlers",
     "name": {
-      "pt": "Galhada de Gamo",
+      "pt": "Galhada de Cariacu",
       "en": "Buck Antlers"
     },
     "vendor": "pearson",
@@ -586,7 +586,7 @@
   {
     "id": "buck-antler-trinket",
     "name": {
-      "pt": "Amuleto de Galhada de Gamo",
+      "pt": "Amuleto de Galhada de Cariacu",
       "en": "Buck Antler Trinket"
     },
     "vendor": "fence",
@@ -988,7 +988,7 @@
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Gamo Troféu",
+      "pt": "O Cariacu Troféu",
       "en": "The Trophy Buck"
     },
     "price": 21,
@@ -1010,13 +1010,13 @@
   {
     "id": "legendary-buck-vest",
     "name": {
-      "pt": "Colete de Gamo Lendário",
+      "pt": "Colete de Cariacu Lendário",
       "en": "Legendary Buck Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "O Gamo Troféu",
+      "pt": "O Cariacu Troféu",
       "en": "The Trophy Buck"
     },
     "price": 26,
@@ -1040,7 +1040,7 @@
     "vendor": "trapper",
     "category": "boots",
     "outfitSet": {
-      "pt": "O Gamo Troféu",
+      "pt": "O Cariacu Troféu",
       "en": "The Trophy Buck"
     },
     "price": 40,
@@ -1058,13 +1058,13 @@
   {
     "id": "legendary-buck-and-fox-range-gloves",
     "name": {
-      "pt": "Luvas de Campo de Gamo e Raposa Lendários",
+      "pt": "Luvas de Campo de Cariacu e Raposa Lendários",
       "en": "Legendary Buck & Fox Range Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Gamo Troféu",
+      "pt": "O Cariacu Troféu",
       "en": "The Trophy Buck"
     },
     "price": 28,
@@ -1802,7 +1802,7 @@
   {
     "id": "javelina-half-chaps",
     "name": {
-      "pt": "Meias-Perneiras de Cateto",
+      "pt": "Meias-Perneiras de Caititu",
       "en": "Javelina Half Chaps"
     },
     "vendor": "trapper",
@@ -2242,7 +2242,7 @@
   {
     "id": "buck-riding-gloves",
     "name": {
-      "pt": "Luvas de Montaria de Gamo",
+      "pt": "Luvas de Montaria de Cariacu",
       "en": "Buck Riding Gloves"
     },
     "vendor": "trapper",
@@ -2766,7 +2766,7 @@
   {
     "id": "deer-cavalry-hat",
     "name": {
-      "pt": "Chapéu de Cavalaria de Cervo",
+      "pt": "Chapéu de Cavalaria de Veado",
       "en": "Deer Cavalry Hat"
     },
     "vendor": "trapper",
@@ -3206,7 +3206,7 @@
   {
     "id": "batwing-chaps",
     "name": {
-      "pt": "Perneiras Batwing de Cervo",
+      "pt": "Perneiras Batwing de Veado",
       "en": "Batwing Chaps"
     },
     "vendor": "trapper",
@@ -3270,7 +3270,7 @@
   {
     "id": "deer-pelt-half-chaps",
     "name": {
-      "pt": "Meias-Perneiras de Pele de Cervo",
+      "pt": "Meias-Perneiras de Pele de Veado",
       "en": "Deer Pelt Half Chaps"
     },
     "vendor": "trapper",
@@ -3286,7 +3286,7 @@
   {
     "id": "javelina-moccasins",
     "name": {
-      "pt": "Mocassins de Cateto",
+      "pt": "Mocassins de Caititu",
       "en": "Javelina Moccasins"
     },
     "vendor": "trapper",
@@ -3318,7 +3318,7 @@
   {
     "id": "moccasins",
     "name": {
-      "pt": "Mocassins de Gamo",
+      "pt": "Mocassins de Cariacu",
       "en": "Moccasins"
     },
     "vendor": "trapper",
