@@ -67,7 +67,12 @@
   },
   "categories": {
     "satchel": "Satchels",
-    "camp-upgrade": "Camp Upgrades",
+    "arthurs-lodging": "Arthur's Lodging",
+    "johns-lodging": "John's Lodging",
+    "camp-tables": "Camp Tables",
+    "chuckwagon": "Chuckwagon",
+    "main-campfire": "Main Campfire",
+    "scout-campfire": "Scout Campfire",
     "hat": "Hats",
     "coat": "Coats",
     "vest": "Vests",
@@ -130,7 +135,12 @@
     "prerequisitesPending": "Requires prior recipes",
     "inHorseShort": "{count} on horse",
     "outfitSetLabel": "Set: {set}",
-    "priceLabel": "${price}"
+    "priceLabel": "${price}",
+    "groupByLabel": "Group Trapper recipes",
+    "groupByCategory": "By Category",
+    "groupByOutfitSet": "By Garment Set",
+    "standaloneClothingTitle": "Non-Set Piece Clothing",
+    "saddlesSectionTitle": "Saddles"
   },
   "huntingListPage": {
     "title": "Consolidated Hunting List",
