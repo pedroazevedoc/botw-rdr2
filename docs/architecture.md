@@ -18,11 +18,13 @@ Extraído de `package.json`:
 | i18n | `next-intl` | `^4.17.2` |
 | Estado & Persistência | `zustand` | `^5.1.0` |
 | Busca Bilíngue | `fuse.js` | `^7.5.0` |
+| Telemetria (Vercel) | `@vercel/analytics` + `@vercel/speed-insights` | `^2.0.1` / `^2.1.1` |
 | Lint & Testes | ESLint (`eslint-config-next`) + `node --test` | `^10` / `16.5.1` |
 
 ## Estrutura de Diretórios
 
 ```text
+├── .env.example                       # Modelo de variáveis de ambiente opcionais (URL, apoio, Search Console)
 ├── messages/
 │   ├── pt.json                        # Mensagens da UI em português
 │   └── en.json                        # Mensagens da UI em inglês
@@ -54,7 +56,7 @@ Extraído de `package.json`:
     │   └── ui/                        # Componentes shadcn/ui (badge, button, button-group, card, empty, input, input-group, item, separator, sheet, skeleton, tabs, textarea, toast, toggle, toggle-group)
     ├── config/
     │   ├── navigation.ts              # Rotas primárias (/catalog, /hunting-list) e helper isRouteActive
-    │   └── site.ts                    # URL pública (NEXT_PUBLIC_SITE_URL), links, rotas públicas e buildMaterialIssueUrl
+    │   └── site.ts                    # URL pública, links, rotas públicas, apoio, verificação Google e buildMaterialIssueUrl
     ├── data/
     │   ├── vendors.json               # Cadastro dos 3 vendedores (pearson, trapper, fence)
     │   ├── materials.json             # 109 materiais bilíngues (caça, lendários e itens únicos)
@@ -98,9 +100,9 @@ Extraído de `package.json`:
 ### 2. UI, Tema e Navegação (`src/components/`, `src/config/`)
 
 - **Design System:** `components.json` usa o estilo `base-nova` (`rsc: true`, `cssVariables: true`) sobre `@base-ui/react` com ícones `lucide-react`.
-- **Tipografia:** `Playfair Display` (`--font-editorial`) para títulos e `Source Sans 3` (`--font-body`) para corpo, carregadas via `next/font/google`.
+- **Tipografia e telemetria:** `Playfair Display` (`--font-editorial`) e `Source Sans 3` (`--font-body`) carregadas como fontes variáveis via `next/font/google` (eliminando preloads não utilizados), além de `<Analytics />` (`@vercel/analytics/next`) e `<SpeedInsights />` (`@vercel/speed-insights/next`) no `src/app/[locale]/layout.tsx`.
 - **Tema:** `ThemeProvider` (`@teispace/next-themes`, compatível com React 19, `attribute="class"`, `defaultTheme="system"`, `enableSystem`) integrado ao `ThemeToggle` no cabeçalho.
-- **Navegação, marca e rodapé:** `PRIMARY_NAV_ITEMS` (`src/config/navigation.ts`) e `BrandMark` no `SiteHeader` (desktop e menu mobile com `Sheet`); `SiteFooter` exibe selo da marca, aviso legal *fan-made*, créditos e link de feedback (`src/config/site.ts`).
+- **Navegação, marca e rodapé:** `PRIMARY_NAV_ITEMS` (`src/config/navigation.ts`) e `BrandMark` no `SiteHeader` (desktop e menu mobile com `Sheet`); `SiteFooter` exibe selo da marca, aviso legal *fan-made*, créditos, link de feedback e botão opcional de apoio voluntário (`getSupportUrl()` em `src/config/site.ts`).
 - **Módulos de domínio e compartilhados:** `VendorCatalog` (7 categorias no Pearson, alternância categoria/`outfitSet` no Armadilheiro) + `RecipeCard` + `TrapperInfoSheet` (`src/components/catalog/`), `IntroBanner` (`src/components/home/`, persistido em `localStorage` via `useSyncExternalStore` na chave `botw-rdr2-intro-dismissed`), `HuntingListBoard` + `HuntingMaterialCard` (`src/components/hunting-list/`), `BackupSheet` (`src/components/layout/`), `Toast` (`@base-ui/react/toast`, `z-60`) e componentes reutilizáveis em `src/components/shared/` (`BrandMark`, `SearchFilterBar`, `SearchInput`, `FilterChipGroup`, `VendorDeliveryControls` e `MaterialDetailSheet` com link de reporte de erro via `buildMaterialIssueUrl`), protegidos com `Skeleton` enquanto `hasHydrated === false`.
 
 ### 3. Dados Estáticos, Domínio Puro e Testes (`src/data/`, `src/lib/`, `src/types/game.ts`)
@@ -122,13 +124,13 @@ Extraído de `package.json`:
 
 ### 5. SEO, Metadados e Web App Manifest (`src/config/site.ts`, `src/lib/metadata.ts`, `src/app/`)
 
-- **Metadados bilíngues (`src/lib/metadata.ts`):** `buildBaseMetadata` e `buildPageMetadata` geram `canonical`, `alternates.languages` (`pt-BR`, `en`, `x-default`), Open Graph e Twitter Cards usando `getSiteUrl()` (`NEXT_PUBLIC_SITE_URL` com fallback para `https://botw-rdr2.vercel.app`).
+- **Metadados bilíngues (`src/lib/metadata.ts`):** `buildBaseMetadata` e `buildPageMetadata` geram `canonical`, `alternates.languages` (`pt-BR`, `en`, `x-default`), Open Graph, Twitter Cards e `verification.google` opcional (via `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`) usando `getSiteUrl()` (`NEXT_PUBLIC_SITE_URL` com fallback para `https://botw-rdr2.vercel.app`).
 - **Rotas de SEO e assets (`src/app/`):** `sitemap.ts` (com `"use cache"` + `cacheLife("max")`), `robots.ts`, `manifest.ts`, `icon.svg`, além de `icon.tsx` (32x32), `apple-icon.tsx` (180x180) e `[locale]/opengraph-image.tsx` (1200x630 por locale) gerados via `ImageResponse`.
 
 ## Camadas Previstas (Ainda Não Implementadas)
 
-- Deploy em produção na Vercel com domínio próprio, Google Search Console e link de apoio comunitário (Fase 7).
-- Evoluções opcionais pós-lançamento: monetização após tráfego orgânico, fotos `.webp` e novos módulos de progresso (Fase 8).
+- Submissão do `sitemap.xml` e validação de indexação inicial no Google Search Console (Fase 7).
+- Domínio próprio e evoluções opcionais pós-lançamento: monetização após tráfego orgânico, fotos `.webp` e novos módulos de progresso (Fase 8).
 
 ## Referências
 

@@ -28,7 +28,11 @@ npm run dev
 
 Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamente para `/pt` ou `/en` conforme o locale).
 
-Opcionalmente, defina `NEXT_PUBLIC_SITE_URL` para configurar a URL pública usada em tags canônicas, `sitemap.xml` e `robots.txt` (padrão: `https://botw-rdr2.vercel.app`).
+### Variáveis de ambiente opcionais (`.env.example`)
+
+- `NEXT_PUBLIC_SITE_URL`: URL pública usada em tags canônicas, `sitemap.xml`, `robots.txt` e Open Graph (padrão: `https://botw-rdr2.vercel.app`).
+- `NEXT_PUBLIC_SUPPORT_URL`: URL de apoio voluntário (ex.: Buy Me a Coffee); quando definida, exibe o botão discreto no rodapé.
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: token de verificação do Google Search Console (meta tag).
 
 ## Scripts disponíveis
 
@@ -44,6 +48,7 @@ Opcionalmente, defina `NEXT_PUBLIC_SITE_URL` para configurar a URL pública usad
 ## Estrutura principal
 
 ```text
+├── .env.example           # Modelo de variáveis de ambiente opcionais
 ├── docs/                  # Documentação técnica e de produto
 ├── messages/              # Traduções da interface (pt.json, en.json)
 ├── scripts/               # Scripts utilitários (validate-data.ts)

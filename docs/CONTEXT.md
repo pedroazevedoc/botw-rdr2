@@ -4,8 +4,8 @@
 
 ## 1. Estado Atual do Projeto
 
-- **Branch ativa:** `feat/phase-6-branding-seo-feedback`
-- **Status do MVP:** **Fases 1 a 6 do [ROADMAP.md](./ROADMAP.md) concluídas** (base completa auditada, validação CLI, `IntroBanner`, `TrapperInfoSheet`, backup `.json` com `Toast`, identidade visual/ícones, SEO bilíngue, `manifest.ts`, rodapé legal e canal de feedback).
+- **Branch ativa:** `feat/phase-7-deploy-prep`
+- **Status do MVP:** **Fases 1 a 6 concluídas** (`v0.1.0` publicada na `main`) e **Fase 7 quase concluída** (deploy na Vercel validado, `@vercel/analytics` + `@vercel/speed-insights`, `.env.example`, verificação do Google Search Console via env, fontes variáveis e botão opcional de apoio voluntário no rodapé).
 - **Base de dados atual:** **109 materiais** bilíngues (`src/data/materials.json`) e **165 receitas** (`src/data/recipes.json`):
   - **Pearson:** 24 receitas em 7 categorias (7 Bolsas + 17 Melhorias do Acampamento)
   - **Receptador (Fence):** 18 receitas (5 Talismãs + 13 Amuletos, incluindo itens únicos fora de caça)
@@ -35,6 +35,8 @@ Não duplicar estas fontes; consulte-as diretamente quando necessário:
 - Estrutura padronizada em `src/` (`src/app/[locale]/...`, alias `@/* -> ./src/*`).
 - Interceptação de rotas via **`src/proxy.ts`** (convenção do Next.js 16, não `middleware.ts`), com matcher excluindo `icon` e `apple-icon` para não redirecionar rotas geradas via `ImageResponse`.
 - `src/app/sitemap.ts` utiliza `"use cache"` + `cacheLife("max")` para compatibilidade com `cacheComponents: true` ao gerar `lastModified`.
+- `Playfair_Display` e `Source_Sans_3` em `src/app/[locale]/layout.tsx` usam fontes variáveis (sem array fixo `weight`) para eliminar avisos de preload não utilizado, junto com `<Analytics />` e `<SpeedInsights />` da Vercel.
+- Variáveis opcionais centralizadas em `.env.example` e lidas em `src/config/site.ts` (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPPORT_URL`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`).
 - `src/i18n/request.ts` resolve o `locale` via **`next/root-params`** (`import { locale as rootLocale } from "next/root-params"`). **Nunca** usar as APIs depreciadas `requestLocale` ou `setRequestLocale`.
 - `next.config.ts` inclui `allowedDevOrigins: ["127.0.0.1"]` para evitar bloqueio de chunks dev/HMR ao acessar por `127.0.0.1`.
 
@@ -68,11 +70,12 @@ Não duplicar estas fontes; consulte-as diretamente quando necessário:
 
 ## 4. Pendências Abertas e Próximos Passos
 
-1. **Finalização da Fase 6:** revisar e fazer merge da branch `feat/phase-6-branding-seo-feedback` para `dev` / `main`.
-2. **Fase 7 — Deploy, Domínio & Apoio Comunitário:**
-   - Publicar na Vercel (`NEXT_PUBLIC_SITE_URL`), configurar domínio próprio, submeter `sitemap.xml` no Google Search Console e adicionar botão discreto de apoio (**Buy Me a Coffee**).
-3. **Fase 8 — Pós-Lançamento (Opcional):**
-   - Monetização (Google AdSense após tráfego orgânico), fotos `.webp` no `MaterialDetailSheet` e eventuais módulos extras (`manifest.ts` e ícones já implementados na Fase 6).
+1. **Finalização da Fase 7:**
+   - Submeter `sitemap.xml` e verificar indexação inicial no Google Search Console.
+   - Fazer merge da branch `feat/phase-7-deploy-prep` para `dev` / `main`.
+2. **Fase 8 — Pós-Lançamento & Expansões Futuras:**
+   - **Domínio próprio:** configurar DNS/SSL na Vercel e atualizar `NEXT_PUBLIC_SITE_URL`.
+   - **Evoluções opcionais:** monetização (Google AdSense após tráfego orgânico), fotos `.webp` no `MaterialDetailSheet` e eventuais módulos extras (`manifest.ts` e ícones já implementados na Fase 6).
 
 ---
 
