@@ -72,7 +72,12 @@ export interface Material {
  */
 export type RecipeCategory =
   | "satchel"
-  | "camp-upgrade"
+  | "arthurs-lodging"
+  | "johns-lodging"
+  | "camp-tables"
+  | "chuckwagon"
+  | "main-campfire"
+  | "scout-campfire"
   | "hat"
   | "coat"
   | "vest"

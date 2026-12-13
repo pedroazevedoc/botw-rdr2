@@ -1558,5 +1558,1034 @@
       "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
       "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
     }
+  },
+  {
+    "id": "perfect-armadillo-skin",
+    "name": {
+      "pt": "Couro Perfeito de Tatu",
+      "en": "Perfect Armadillo Skin"
+    },
+    "animal": {
+      "pt": "Tatu-de-Nove-Bandas",
+      "en": "Nine-Banded Armadillo"
+    },
+    "aliases": {
+      "pt": ["tatu", "tatu-galinha"],
+      "en": ["armadillo", "nine-banded armadillo"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Cholla Springs, Rio Bravo e Gaptooth Ridge (New Austin — Epílogo)",
+      "en": "Cholla Springs, Rio Bravo, and Gaptooth Ridge (New Austin — Epilogue)"
+    }
+  },
+  {
+    "id": "perfect-black-bear-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Urso-Negro",
+      "en": "Perfect Black Bear Pelt"
+    },
+    "animal": {
+      "pt": "Urso-Negro-Americano",
+      "en": "American Black Bear"
+    },
+    "aliases": {
+      "pt": ["urso negro", "urso preto"],
+      "en": ["black bear", "american black bear"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle (tiro na cabeça) ou Arco com Flecha Melhorada",
+      "en": "Rifle (headshot) or Bow with Improved Arrow"
+    },
+    "region": {
+      "pt": "Big Valley (oeste de Wallace Station), Roanoke Ridge e Bayou Nwa",
+      "en": "Big Valley (west of Wallace Station), Roanoke Ridge, and Bayou Nwa"
+    },
+    "notes": {
+      "pt": "Exclusivo de Urso-Negro. Peles de Urso-Pardo (Grizzly) contam como outro material no Armadilheiro.",
+      "en": "Must be from an American Black Bear. Grizzly Bear pelts count as a separate material at the Trapper."
+    }
+  },
+  {
+    "id": "perfect-collared-peccary-pig-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Cateto",
+      "en": "Perfect Collared Peccary Pig Pelt"
+    },
+    "animal": {
+      "pt": "Cateto",
+      "en": "Collared Peccary Pig"
+    },
+    "aliases": {
+      "pt": ["cateto", "porco-do-mato", "queixada", "javelina"],
+      "en": ["collared peccary", "peccary pig", "javelina"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "Cholla Springs, Hennigan's Stead e Rio Bravo (New Austin — Epílogo)",
+      "en": "Cholla Springs, Hennigan's Stead, and Rio Bravo (New Austin — Epilogue)"
+    }
+  },
+  {
+    "id": "perfect-coyote-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Coiote",
+      "en": "Perfect Coyote Pelt"
+    },
+    "animal": {
+      "pt": "Coiote-da-Califórnia",
+      "en": "California Valley Coyote"
+    },
+    "aliases": {
+      "pt": ["coiote"],
+      "en": ["coyote"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Carabina de Repetição ou Arco com Flecha Normal",
+      "en": "Repeater or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "The Heartlands, Scarlett Meadows e Big Valley",
+      "en": "The Heartlands, Scarlett Meadows, and Big Valley"
+    }
+  },
+  {
+    "id": "perfect-opossum-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Gambá",
+      "en": "Perfect Opossum Pelt"
+    },
+    "animal": {
+      "pt": "Gambá-da-Virgínia",
+      "en": "Virginia Opossum"
+    },
+    "aliases": {
+      "pt": ["gambá", "gambá da virgínia"],
+      "en": ["opossum", "possum", "virginia opossum"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Riggs Station, Black Bone Forest e The Heartlands (ativo à noite)",
+      "en": "Riggs Station, Black Bone Forest, and The Heartlands (active at night)"
+    }
+  },
+  {
+    "id": "perfect-pig-hide",
+    "name": {
+      "pt": "Couro Perfeito de Porco",
+      "en": "Perfect Pig Hide"
+    },
+    "animal": {
+      "pt": "Porco Doméstico",
+      "en": "Berkshire / Big China / Old Spot Pig"
+    },
+    "aliases": {
+      "pt": ["porco", "porco doméstico"],
+      "en": ["pig", "berkshire pig", "domestic pig"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "Flatneck Station, Granger's Hoggery e fazendas em Valentine",
+      "en": "Flatneck Station, Granger's Hoggery, and farms around Valentine"
+    }
+  },
+  {
+    "id": "perfect-rat-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Rato",
+      "en": "Perfect Rat Pelt"
+    },
+    "animal": {
+      "pt": "Rato",
+      "en": "Brown Rat / Black Rat"
+    },
+    "aliases": {
+      "pt": ["rato", "ratazana"],
+      "en": ["rat", "brown rat", "black rat"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Arco com Flecha para Caça Pequena",
+      "en": "Bow with Small Game Arrow"
+    },
+    "region": {
+      "pt": "Caverna de Elysian Pool, Limpany, Fort Brennand e taverna de Saint Denis",
+      "en": "Elysian Pool cave, Limpany, Fort Brennand, and Saint Denis saloon"
+    }
+  },
+  {
+    "id": "perfect-sheep-hide",
+    "name": {
+      "pt": "Couro Perfeito de Ovelha",
+      "en": "Perfect Sheep Hide"
+    },
+    "animal": {
+      "pt": "Ovelha Merino",
+      "en": "Merino Sheep"
+    },
+    "aliases": {
+      "pt": ["ovelha", "carneiro doméstico"],
+      "en": ["sheep", "merino sheep"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle ou Arco com Flecha Normal",
+      "en": "Rifle or Bow with Regular Arrow"
+    },
+    "region": {
+      "pt": "Emerald Ranch e currais de Valentine (à noite para evitar testemunhas)",
+      "en": "Emerald Ranch and Valentine livestock pens (at night to avoid witnesses)"
+    }
+  },
+  {
+    "id": "perfect-skunk-pelt",
+    "name": {
+      "pt": "Pele Perfeita de Cangambá",
+      "en": "Perfect Skunk Pelt"
+    },
+    "animal": {
+      "pt": "Cangambá-Listrado",
+      "en": "Striped Skunk"
+    },
+    "aliases": {
+      "pt": ["cangambá", "doninha fedorenta", "zorrilho"],
+      "en": ["skunk", "striped skunk"]
+    },
+    "quality": "perfect",
+    "deliveryType": "pelt",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Black Bone Forest (Big Valley), Riggs Station e Bolger Glade (ativo à noite)",
+      "en": "Black Bone Forest (Big Valley), Riggs Station, and Bolger Glade (active at night)"
+    }
+  },
+  {
+    "id": "legendary-buck-pelt",
+    "name": {
+      "pt": "Pele de Gamo Lendário",
+      "en": "Legendary Buck Pelt"
+    },
+    "animal": {
+      "pt": "Gamo Lendário",
+      "en": "Legendary Buck"
+    },
+    "aliases": {
+      "pt": ["gamo lendário", "cervo lendário"],
+      "en": ["legendary buck", "legendary stag"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Noroeste de Strawberry (Big Valley, West Elizabeth)",
+      "en": "Northwest of Strawberry (Big Valley, West Elizabeth)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
+    }
+  },
+  {
+    "id": "legendary-fox-pelt",
+    "name": {
+      "pt": "Pele de Raposa Lendária",
+      "en": "Legendary Fox Pelt"
+    },
+    "animal": {
+      "pt": "Raposa Lendária",
+      "en": "Legendary Fox"
+    },
+    "aliases": {
+      "pt": ["raposa lendária"],
+      "en": ["legendary fox"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Mattock Pond (norte de Rhodes, Lemoyne)",
+      "en": "Mattock Pond (north of Rhodes, Lemoyne)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
+    }
+  },
+  {
+    "id": "legendary-tatanka-bison-pelt",
+    "name": {
+      "pt": "Pele de Bisão Tatanka Lendário",
+      "en": "Legendary Tatanka Bison Pelt"
+    },
+    "animal": {
+      "pt": "Bisão Tatanka Lendário",
+      "en": "Legendary Tatanka Bison"
+    },
+    "aliases": {
+      "pt": ["bisão tatanka", "tatanka"],
+      "en": ["tatanka bison", "legendary tatanka"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Hennigan's Stead (sudeste de MacFarlane's Ranch, New Austin — Epílogo)",
+      "en": "Hennigan's Stead (southeast of MacFarlane's Ranch, New Austin — Epilogue)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
+    }
+  },
+  {
+    "id": "legendary-cougar-pelt",
+    "name": {
+      "pt": "Pele de Suçuarana Lendária",
+      "en": "Legendary Cougar Pelt"
+    },
+    "animal": {
+      "pt": "Suçuarana Lendária",
+      "en": "Legendary Cougar"
+    },
+    "aliases": {
+      "pt": ["suçuarana lendária", "puma lendário"],
+      "en": ["legendary cougar", "legendary puma"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Gaptooth Ridge (oeste de Tumbleweed, New Austin — Epílogo)",
+      "en": "Gaptooth Ridge (west of Tumbleweed, New Austin — Epilogue)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
+    }
+  },
+  {
+    "id": "legendary-wolf-pelt",
+    "name": {
+      "pt": "Pele de Lobo Lendário",
+      "en": "Legendary Wolf Pelt"
+    },
+    "animal": {
+      "pt": "Lobo Lendário",
+      "en": "Legendary Wolf"
+    },
+    "aliases": {
+      "pt": ["lobo lendário"],
+      "en": ["legendary wolf"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Cotorra Springs (oeste de Bacchus Bridge, Ambarino)",
+      "en": "Cotorra Springs (west of Bacchus Bridge, Ambarino)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
+    }
+  },
+  {
+    "id": "legendary-coyote-pelt",
+    "name": {
+      "pt": "Pele de Coiote Lendário",
+      "en": "Legendary Coyote Pelt"
+    },
+    "animal": {
+      "pt": "Coiote Lendário",
+      "en": "Legendary Coyote"
+    },
+    "aliases": {
+      "pt": ["coiote lendário"],
+      "en": ["legendary coyote"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Noroeste de Rhodes (Scarlett Meadows, Lemoyne)",
+      "en": "Northwest of Rhodes (Scarlett Meadows, Lemoyne)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
+    }
+  },
+  {
+    "id": "legendary-pronghorn-hide",
+    "name": {
+      "pt": "Couro de Antilocapra Lendária",
+      "en": "Legendary Pronghorn Hide"
+    },
+    "animal": {
+      "pt": "Antilocapra Lendária",
+      "en": "Legendary Pronghorn"
+    },
+    "aliases": {
+      "pt": ["antilocapra lendária", "antílope lendário"],
+      "en": ["legendary pronghorn", "legendary antelope"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Rio Del Lobo Rock (leste de Armadillo, New Austin — Epílogo)",
+      "en": "Rio Del Lobo Rock (east of Armadillo, New Austin — Epilogue)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
+    }
+  },
+  {
+    "id": "legendary-moose-pelt",
+    "name": {
+      "pt": "Pele de Alce Lendário",
+      "en": "Legendary Moose Pelt"
+    },
+    "animal": {
+      "pt": "Alce Lendário",
+      "en": "Legendary Moose"
+    },
+    "aliases": {
+      "pt": ["alce lendário"],
+      "en": ["legendary moose"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Roanoke Ridge (extremo nordeste do mapa, acima de Brandywine Drop)",
+      "en": "Roanoke Ridge (far northeast corner, north of Brandywine Drop)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
+    }
+  },
+  {
+    "id": "legendary-elk-pelt",
+    "name": {
+      "pt": "Pele de Uapiti Lendário",
+      "en": "Legendary Elk Pelt"
+    },
+    "animal": {
+      "pt": "Uapiti Lendário",
+      "en": "Legendary Elk"
+    },
+    "aliases": {
+      "pt": ["uapiti lendário"],
+      "en": ["legendary elk"]
+    },
+    "quality": "legendary",
+    "deliveryType": "pelt",
+    "region": {
+      "pt": "Leste de Bacchus Station (Ambarino / New Hanover)",
+      "en": "East of Bacchus Station (Ambarino / New Hanover)"
+    },
+    "notes": {
+      "pt": "Vender a única pele lendária ao Armadilheiro libera automaticamente todas as peças que a utilizam.",
+      "en": "Selling the single legendary pelt to the Trapper automatically covers all garments that require it."
+    }
+  },
+  {
+    "id": "blue-jay-feather",
+    "name": {
+      "pt": "Pena de Gaio-Azul",
+      "en": "Blue Jay Feather"
+    },
+    "animal": {
+      "pt": "Gaio-Azul",
+      "en": "Blue Jay"
+    },
+    "aliases": {
+      "pt": ["gaio azul", "pássaro azul"],
+      "en": ["blue jay", "jay feather"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Arco com Flecha para Caça Pequena ou Rifle Antipragas (.22)",
+      "en": "Bow with Small Game Arrow or Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Margens do Rio Kamassa, Fort Brennand e florestas de Roanoke Ridge",
+      "en": "Kamassa River banks, Fort Brennand, and Roanoke Ridge forests"
+    }
+  },
+  {
+    "id": "cardinal-feather",
+    "name": {
+      "pt": "Pena de Cardeal",
+      "en": "Cardinal Feather"
+    },
+    "animal": {
+      "pt": "Cardeal",
+      "en": "Cardinal"
+    },
+    "aliases": {
+      "pt": ["cardeal", "pássaro vermelho"],
+      "en": ["cardinal"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Arco com Flecha para Caça Pequena ou Rifle Antipragas (.22)",
+      "en": "Bow with Small Game Arrow or Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Margens do Rio Dakota, Rio Kamassa e Fort Brennand",
+      "en": "Dakota River banks, Kamassa River, and Fort Brennand"
+    }
+  },
+  {
+    "id": "cedar-waxwing-feather",
+    "name": {
+      "pt": "Pena de Picoteiro-de-Cedro",
+      "en": "Cedar Waxwing Feather"
+    },
+    "animal": {
+      "pt": "Picoteiro-de-Cedro",
+      "en": "Cedar Waxwing"
+    },
+    "aliases": {
+      "pt": ["picoteiro", "picoteiro de cedro"],
+      "en": ["cedar waxwing", "waxwing"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Arco com Flecha para Caça Pequena ou Rifle Antipragas (.22)",
+      "en": "Bow with Small Game Arrow or Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Bandos voando sobre Fort Brennand, The Heartlands e Big Valley",
+      "en": "Flocks flying over Fort Brennand, The Heartlands, and Big Valley"
+    }
+  },
+  {
+    "id": "chicken-feather",
+    "name": {
+      "pt": "Pena de Galinha",
+      "en": "Chicken Feather"
+    },
+    "animal": {
+      "pt": "Galinha",
+      "en": "Chicken"
+    },
+    "aliases": {
+      "pt": ["galinha"],
+      "en": ["chicken", "hen"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Emerald Ranch, Lagras e fazendas de New Hanover",
+      "en": "Emerald Ranch, Lagras, and farms across New Hanover"
+    }
+  },
+  {
+    "id": "condor-feather",
+    "name": {
+      "pt": "Pena de Condor",
+      "en": "Condor Feather"
+    },
+    "animal": {
+      "pt": "Condor-da-Califórnia",
+      "en": "Californian Condor"
+    },
+    "aliases": {
+      "pt": ["condor"],
+      "en": ["condor", "californian condor"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Céus e penhascos de Gaptooth Ridge, Rio Bravo e Cholla Springs (New Austin — Epílogo)",
+      "en": "Skies and cliffs of Gaptooth Ridge, Rio Bravo, and Cholla Springs (New Austin — Epilogue)"
+    }
+  },
+  {
+    "id": "crow-feather",
+    "name": {
+      "pt": "Pena de Corvo-Americano",
+      "en": "Crow Feather"
+    },
+    "animal": {
+      "pt": "Corvo-Americano",
+      "en": "American Crow"
+    },
+    "aliases": {
+      "pt": ["corvo americano", "gralha"],
+      "en": ["american crow", "crow"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Comum em The Heartlands, Scarlett Meadows e Big Valley",
+      "en": "Common across The Heartlands, Scarlett Meadows, and Big Valley"
+    }
+  },
+  {
+    "id": "duck-feather",
+    "name": {
+      "pt": "Pena de Pato",
+      "en": "Duck Feather"
+    },
+    "animal": {
+      "pt": "Pato",
+      "en": "Mallard / Pekin Duck"
+    },
+    "aliases": {
+      "pt": ["pato", "marreco"],
+      "en": ["duck", "mallard", "pekin duck"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Heartland Overflow, Lago Owanjila e margens do Rio Dakota",
+      "en": "Heartland Overflow, Lake Owanjila, and Dakota River banks"
+    }
+  },
+  {
+    "id": "goose-feather",
+    "name": {
+      "pt": "Pena de Ganso",
+      "en": "Goose Feather"
+    },
+    "animal": {
+      "pt": "Ganso-do-Canadá",
+      "en": "Canada Goose"
+    },
+    "aliases": {
+      "pt": ["ganso"],
+      "en": ["goose", "canada goose"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Heartland Overflow, Bard's Crossing e margens de Flat Iron Lake",
+      "en": "Heartland Overflow, Bard's Crossing, and Flat Iron Lake shores"
+    }
+  },
+  {
+    "id": "hawk-feather",
+    "name": {
+      "pt": "Pena de Falcão",
+      "en": "Hawk Feather"
+    },
+    "animal": {
+      "pt": "Falcão",
+      "en": "Ferruginous / Red-Tailed / Rough-Legged Hawk"
+    },
+    "aliases": {
+      "pt": ["falcão", "gavião"],
+      "en": ["hawk", "red-tailed hawk"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Cumberland Forest, Big Valley e penhascos de The Heartlands",
+      "en": "Cumberland Forest, Big Valley, and cliffs of The Heartlands"
+    }
+  },
+  {
+    "id": "loon-feather",
+    "name": {
+      "pt": "Pena de Mobelha",
+      "en": "Loon Feather"
+    },
+    "animal": {
+      "pt": "Mobelha",
+      "en": "Common / Western / Yellow-Billed Loon"
+    },
+    "aliases": {
+      "pt": ["mobelha", "mergulhão"],
+      "en": ["loon", "common loon"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Lago Owanjila, O'Creagh's Run e margem norte de Flat Iron Lake",
+      "en": "Lake Owanjila, O'Creagh's Run, and northern shore of Flat Iron Lake"
+    }
+  },
+  {
+    "id": "oriole-feather",
+    "name": {
+      "pt": "Pena de Corrupião",
+      "en": "Oriole Feather"
+    },
+    "animal": {
+      "pt": "Corrupião",
+      "en": "Baltimore / Hooded Oriole"
+    },
+    "aliases": {
+      "pt": ["corrupião", "oriole"],
+      "en": ["oriole", "baltimore oriole", "hooded oriole"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Arco com Flecha para Caça Pequena ou Rifle Antipragas (.22)",
+      "en": "Bow with Small Game Arrow or Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Margens do Rio Dakota, Fort Brennand e Roanoke Ridge",
+      "en": "Dakota River banks, Fort Brennand, and Roanoke Ridge"
+    }
+  },
+  {
+    "id": "owl-feather",
+    "name": {
+      "pt": "Pena de Coruja",
+      "en": "Owl Feather"
+    },
+    "animal": {
+      "pt": "Coruja",
+      "en": "Californian / Coastal / Great Horned Owl"
+    },
+    "aliases": {
+      "pt": ["coruja"],
+      "en": ["owl", "horned owl"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Emerald Ranch, Bayou Nwa e Big Valley (ativa à noite)",
+      "en": "Emerald Ranch, Bayou Nwa, and Big Valley (active at night)"
+    }
+  },
+  {
+    "id": "pigeon-feather",
+    "name": {
+      "pt": "Pena de Pombo",
+      "en": "Pigeon Feather"
+    },
+    "animal": {
+      "pt": "Pombo",
+      "en": "Band-Tailed / Rock Pigeon"
+    },
+    "aliases": {
+      "pt": ["pombo", "pomba"],
+      "en": ["pigeon", "rock pigeon"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Ponte ferroviária de Bard's Crossing, cais de Saint Denis e Van Horn",
+      "en": "Bard's Crossing railway bridge, Saint Denis docks, and Van Horn"
+    }
+  },
+  {
+    "id": "quail-feather",
+    "name": {
+      "pt": "Pena de Codorna",
+      "en": "Quail Feather"
+    },
+    "animal": {
+      "pt": "Codorna-da-Califórnia",
+      "en": "California Quail"
+    },
+    "aliases": {
+      "pt": ["codorna"],
+      "en": ["quail", "california quail"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Arco com Flecha para Caça Pequena ou Rifle Antipragas (.22)",
+      "en": "Bow with Small Game Arrow or Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Great Plains, norte de Riggs Station e oeste de The Heartlands",
+      "en": "Great Plains, north of Riggs Station, and western The Heartlands"
+    }
+  },
+  {
+    "id": "raven-feather",
+    "name": {
+      "pt": "Pena de Corvo-Comum",
+      "en": "Raven Feather"
+    },
+    "animal": {
+      "pt": "Corvo-Comum",
+      "en": "Western Raven"
+    },
+    "aliases": {
+      "pt": ["corvo", "corvo comum"],
+      "en": ["raven", "western raven"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Muito comum em todo o mapa (especialmente perto de carcaças)",
+      "en": "Very common across the map (especially around carcasses)"
+    }
+  },
+  {
+    "id": "robin-feather",
+    "name": {
+      "pt": "Pena de Tordo-Americano",
+      "en": "Robin Feather"
+    },
+    "animal": {
+      "pt": "Tordo-Americano",
+      "en": "American Robin"
+    },
+    "aliases": {
+      "pt": ["tordo", "pisco", "robin"],
+      "en": ["robin", "american robin"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Arco com Flecha para Caça Pequena ou Rifle Antipragas (.22)",
+      "en": "Bow with Small Game Arrow or Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Fort Brennand, ilhas perto de Braithwaite Manor e margens do Rio Kamassa",
+      "en": "Fort Brennand, islands near Braithwaite Manor, and Kamassa River banks"
+    }
+  },
+  {
+    "id": "rooster-feather",
+    "name": {
+      "pt": "Pena de Galo",
+      "en": "Rooster Feather"
+    },
+    "animal": {
+      "pt": "Galo",
+      "en": "Dominique / Java / Leghorn Rooster"
+    },
+    "aliases": {
+      "pt": ["galo"],
+      "en": ["rooster"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Emerald Ranch, Rathskeller Fork e fazendas em Rhodes / Lagras",
+      "en": "Emerald Ranch, Rathskeller Fork, and farms around Rhodes / Lagras"
+    }
+  },
+  {
+    "id": "seagull-feather",
+    "name": {
+      "pt": "Pena de Gaivota",
+      "en": "Seagull Feather"
+    },
+    "animal": {
+      "pt": "Gaivota",
+      "en": "Herring / Laughing / Ring-Billed Gull"
+    },
+    "aliases": {
+      "pt": ["gaivota"],
+      "en": ["seagull", "gull"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Margens de Flat Iron Lake, cais de Saint Denis e Blackwater",
+      "en": "Flat Iron Lake shores, Saint Denis docks, and Blackwater"
+    }
+  },
+  {
+    "id": "songbird-feather",
+    "name": {
+      "pt": "Pena de Pássaro Canoro",
+      "en": "Songbird Feather"
+    },
+    "animal": {
+      "pt": "Pássaro Canoro",
+      "en": "Scarlet / Western Tanager Songbird"
+    },
+    "aliases": {
+      "pt": ["pássaro canoro", "sanhaço"],
+      "en": ["songbird", "tanager"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Arco com Flecha para Caça Pequena ou Rifle Antipragas (.22)",
+      "en": "Bow with Small Game Arrow or Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Margens do Rio Kamassa (Roanoke Ridge) e Fort Brennand",
+      "en": "Kamassa River banks (Roanoke Ridge) and Fort Brennand"
+    }
+  },
+  {
+    "id": "sparrow-feather",
+    "name": {
+      "pt": "Pena de Pardal",
+      "en": "Sparrow Feather"
+    },
+    "animal": {
+      "pt": "Pardal",
+      "en": "American Tree / Eurasian Tree / Golden-Crowned Sparrow"
+    },
+    "aliases": {
+      "pt": ["pardal"],
+      "en": ["sparrow"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Arco com Flecha para Caça Pequena ou Rifle Antipragas (.22)",
+      "en": "Bow with Small Game Arrow or Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Fort Brennand, margens do Rio Dakota e Little Creek River (Big Valley)",
+      "en": "Fort Brennand, Dakota River banks, and Little Creek River (Big Valley)"
+    }
+  },
+  {
+    "id": "turkey-feather",
+    "name": {
+      "pt": "Pena de Peru",
+      "en": "Turkey Feather"
+    },
+    "animal": {
+      "pt": "Peru-Selvagem",
+      "en": "Eastern / Rio Grande Wild Turkey"
+    },
+    "aliases": {
+      "pt": ["peru", "peru selvagem"],
+      "en": ["turkey", "wild turkey"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Comum em florestas de New Hanover, Scarlett Meadows e Big Valley",
+      "en": "Common in forests of New Hanover, Scarlett Meadows, and Big Valley"
+    }
+  },
+  {
+    "id": "vulture-feather",
+    "name": {
+      "pt": "Pena de Abutre",
+      "en": "Vulture Feather"
+    },
+    "animal": {
+      "pt": "Abutre",
+      "en": "Eastern / Western Turkey Vulture"
+    },
+    "aliases": {
+      "pt": ["abutre", "urubu"],
+      "en": ["vulture", "turkey vulture"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Rifle Antipragas (.22)",
+      "en": "Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "The Heartlands, Bluewater Marsh e New Austin (comum perto de carcaças)",
+      "en": "The Heartlands, Bluewater Marsh, and New Austin (common near carcasses)"
+    }
+  },
+  {
+    "id": "woodpecker-feather",
+    "name": {
+      "pt": "Pena de Pica-Pau",
+      "en": "Woodpecker Feather"
+    },
+    "animal": {
+      "pt": "Pica-Pau",
+      "en": "Pileated / Red-Bellied Woodpecker"
+    },
+    "aliases": {
+      "pt": ["pica-pau", "pica pau"],
+      "en": ["woodpecker", "pileated woodpecker"]
+    },
+    "quality": "any",
+    "deliveryType": "part",
+    "recommendedWeapon": {
+      "pt": "Arco com Flecha para Caça Pequena ou Rifle Antipragas (.22)",
+      "en": "Bow with Small Game Arrow or Varmint Rifle (.22)"
+    },
+    "region": {
+      "pt": "Fort Brennand, margens do Rio Dakota e florestas de Big Valley",
+      "en": "Fort Brennand, Dakota River banks, and Big Valley forests"
+    }
   }
 ]

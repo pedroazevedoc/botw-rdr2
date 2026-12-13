@@ -93,6 +93,7 @@ describe("bilingual cross-language search (Fuse.js)", () => {
       bearMatches,
       new Set([
         "perfect-bear-pelt",
+        "perfect-black-bear-pelt",
         "legendary-bear-pelt",
         "legendary-bear-claw",
       ])
@@ -105,6 +106,7 @@ describe("bilingual cross-language search (Fuse.js)", () => {
         "perfect-moose-pelt",
         "moose-antler",
         "legendary-moose-antler",
+        "legendary-moose-pelt",
         "perfect-elk-pelt",
       ])
     );
