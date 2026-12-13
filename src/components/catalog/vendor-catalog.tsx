@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { RotateCcw, SearchX } from "lucide-react";
+import { LayoutGrid, Layers, RotateCcw, SearchX } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   getRecipesByVendor,
@@ -39,6 +39,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { toast } from "@/components/ui/toast";
 import { RecipeCard } from "@/components/catalog/recipe-card";
 import { TrapperInfoSheet } from "@/components/catalog/trapper-info-sheet";
@@ -53,7 +54,15 @@ import {
 } from "@/components/shared/search-filter-bar";
 
 const VENDOR_CATEGORY_ORDER: Record<VendorId, readonly RecipeCategory[]> = {
-  pearson: ["satchel", "camp-upgrade"],
+  pearson: [
+    "satchel",
+    "arthurs-lodging",
+    "johns-lodging",
+    "camp-tables",
+    "chuckwagon",
+    "main-campfire",
+    "scout-campfire",
+  ],
   trapper: [
     "saddle",
     "hat",
@@ -66,6 +75,14 @@ const VENDOR_CATEGORY_ORDER: Record<VendorId, readonly RecipeCategory[]> = {
   ],
   fence: ["talisman", "trinket"],
 };
+
+type TrapperGroupMode = "category" | "outfitSet";
+
+interface RecipeSectionGroup {
+  key: string;
+  title: string;
+  items: Recipe[];
+}
 
 const RECIPES_BY_VENDOR: Record<VendorId, readonly Recipe[]> = {
   pearson: getRecipesByVendor("pearson"),
@@ -81,8 +98,9 @@ const RECIPE_INDEX_BY_VENDOR = {
 
 function groupRecipesByCategory(
   recipes: readonly Recipe[],
-  order: readonly RecipeCategory[]
-): Array<{ category: RecipeCategory; items: Recipe[] }> {
+  order: readonly RecipeCategory[],
+  getCategoryLabel: (category: RecipeCategory) => string
+): RecipeSectionGroup[] {
   const map = new Map<RecipeCategory, Recipe[]>();
 
   for (const recipe of recipes) {
@@ -94,9 +112,66 @@ function groupRecipesByCategory(
   return order
     .filter((category) => (map.get(category)?.length ?? 0) > 0)
     .map((category) => ({
-      category,
+      key: category,
+      title: getCategoryLabel(category),
       items: map.get(category) ?? [],
     }));
+}
+
+function groupTrapperRecipesByOutfitSet(
+  recipes: readonly Recipe[],
+  locale: Locale,
+  standaloneTitle: string,
+  saddlesTitle: string
+): RecipeSectionGroup[] {
+  const outfitMap = new Map<string, { title: string; items: Recipe[] }>();
+  const standalone: Recipe[] = [];
+  const saddles: Recipe[] = [];
+
+  for (const recipe of recipes) {
+    if (recipe.outfitSet) {
+      const setKey = recipe.outfitSet.en;
+      const existing = outfitMap.get(setKey);
+      if (existing) {
+        existing.items.push(recipe);
+      } else {
+        outfitMap.set(setKey, {
+          title: recipe.outfitSet[locale],
+          items: [recipe],
+        });
+      }
+    } else if (recipe.category === "saddle") {
+      saddles.push(recipe);
+    } else {
+      standalone.push(recipe);
+    }
+  }
+
+  const sections: RecipeSectionGroup[] = Array.from(outfitMap.entries()).map(
+    ([setKey, group]) => ({
+      key: `set:${setKey}`,
+      title: group.title,
+      items: group.items,
+    })
+  );
+
+  if (standalone.length > 0) {
+    sections.push({
+      key: "trapper:standalone",
+      title: standaloneTitle,
+      items: standalone,
+    });
+  }
+
+  if (saddles.length > 0) {
+    sections.push({
+      key: "trapper:saddles",
+      title: saddlesTitle,
+      items: saddles,
+    });
+  }
+
+  return sections;
 }
 
 function CatalogSkeleton() {
@@ -123,6 +198,8 @@ export function VendorCatalog() {
   const tToast = useTranslations("toast");
 
   const [activeVendor, setActiveVendor] = useState<VendorId>("pearson");
+  const [trapperGroupBy, setTrapperGroupBy] =
+    useState<TrapperGroupMode>("outfitSet");
   const [filters, setFilters] = useState<CatalogFilterState>(
     DEFAULT_CATALOG_FILTERS
   );
@@ -197,10 +274,30 @@ export function VendorCatalog() {
     ]
   );
 
-  const recipeGroups = useMemo(
-    () => groupRecipesByCategory(filteredRecipes, activeVendorCategories),
-    [filteredRecipes, activeVendorCategories]
-  );
+  const recipeGroups = useMemo(() => {
+    if (activeVendor === "trapper" && trapperGroupBy === "outfitSet") {
+      return groupTrapperRecipesByOutfitSet(
+        filteredRecipes,
+        locale,
+        tCatalog("standaloneClothingTitle"),
+        tCatalog("saddlesSectionTitle")
+      );
+    }
+
+    return groupRecipesByCategory(
+      filteredRecipes,
+      activeVendorCategories,
+      (category) => tCategories(category)
+    );
+  }, [
+    activeVendor,
+    trapperGroupBy,
+    filteredRecipes,
+    locale,
+    activeVendorCategories,
+    tCatalog,
+    tCategories,
+  ]);
 
   const completedCount = useMemo(() => {
     const completedSet = new Set(completedRecipeIds);
@@ -263,7 +360,32 @@ export function VendorCatalog() {
           </TabsList>
 
           <div className="flex flex-wrap items-center gap-2">
-            {activeVendor === "trapper" && <TrapperInfoSheet />}
+            {activeVendor === "trapper" && (
+              <>
+                <ToggleGroup
+                  variant="outline"
+                  size="sm"
+                  spacing={0}
+                  value={[trapperGroupBy]}
+                  onValueChange={(values) => {
+                    const next = values[0] as TrapperGroupMode | undefined;
+                    if (next) setTrapperGroupBy(next);
+                  }}
+                  aria-label={tCatalog("groupByLabel")}
+                >
+                  <ToggleGroupItem value="outfitSet">
+                    <Layers data-icon="inline-start" aria-hidden="true" />
+                    <span>{tCatalog("groupByOutfitSet")}</span>
+                  </ToggleGroupItem>
+                  <ToggleGroupItem value="category">
+                    <LayoutGrid data-icon="inline-start" aria-hidden="true" />
+                    <span>{tCatalog("groupByCategory")}</span>
+                  </ToggleGroupItem>
+                </ToggleGroup>
+
+                <TrapperInfoSheet />
+              </>
+            )}
 
             <Badge variant="outline" className="tabular-nums">
               {tCatalog("progressSummary", {
@@ -335,12 +457,12 @@ export function VendorCatalog() {
             </Empty>
           ) : (
             <div className="flex flex-col gap-8">
-              {recipeGroups.map(({ category, items }, index) => (
-                <section key={category} className="flex flex-col gap-4">
+              {recipeGroups.map(({ key, title, items }, index) => (
+                <section key={key} className="flex flex-col gap-4">
                   {index > 0 && <Separator />}
                   <div className="flex items-center justify-between gap-2">
                     <h2 className="text-xl font-bold text-foreground">
-                      {tCategories(category)}
+                      {title}
                     </h2>
                     <Badge variant="secondary">{items.length}</Badge>
                   </div>
