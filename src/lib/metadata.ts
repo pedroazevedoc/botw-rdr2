@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { buildLocalizedUrl, getSiteUrl, SITE_LINKS } from "@/config/site";
+import {
+  buildLocalizedUrl,
+  getGoogleSiteVerification,
+  getSiteUrl,
+  SITE_LINKS,
+} from "@/config/site";
 import type { Locale } from "@/types/game";
 
 interface PageMetadataOptions {
@@ -76,6 +81,8 @@ export function buildBaseMetadata({
     siteName,
   });
 
+  const googleVerification = getGoogleSiteVerification();
+
   return {
     ...base,
     metadataBase: new URL(getSiteUrl()),
@@ -96,6 +103,9 @@ export function buildBaseMetadata({
       address: false,
       telephone: false,
     },
+    verification: googleVerification
+      ? { google: googleVerification }
+      : undefined,
     title: {
       default: title,
       template: `%s | ${siteName}`,
