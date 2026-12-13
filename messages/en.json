@@ -1,7 +1,22 @@
 {
   "metadata": {
     "title": "The Best of the West — RDR2 Hunting Tracker",
-    "description": "Organize and track pelts, carcasses, feathers, and unique items for Pearson, the Trapper, and the Fence in Red Dead Redemption 2."
+    "description": "Organize and track pelts, carcasses, feathers, and unique items for Pearson, the Trapper, and the Fence in Red Dead Redemption 2.",
+    "keywords": [
+      "Red Dead Redemption 2",
+      "RDR2",
+      "hunting tracker",
+      "RDR2 hunting list",
+      "Pearson",
+      "Trapper",
+      "Fence",
+      "perfect pelts",
+      "RDR2 satchels",
+      "trinkets and talismans",
+      "RDR2 crafting",
+      "crafting tracker",
+      "crafting guide"
+    ]
   },
   "brand": {
     "name": "The Best of the West",
@@ -163,6 +178,7 @@
   },
   "footer": {
     "disclaimer": "Independent fan-made tracker for Red Dead Redemption 2. Not affiliated with Rockstar Games.",
+    "copyright": "© {year} The Best of the West. All rights reserved.",
     "madeBy": "Created by {author}",
     "feedback": "Send feedback",
     "support": "Buy me a coffee"
