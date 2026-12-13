@@ -32,7 +32,7 @@ describe("filterHuntingList and filterVendorRecipes", () => {
       },
     };
 
-    const needs = calculateHuntingList(recipes, progress);
+    const needs = calculateHuntingList(recipes, progress, materialsById);
 
     const carcasses = filterHuntingList(
       needs,
