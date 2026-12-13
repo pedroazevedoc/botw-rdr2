@@ -163,6 +163,7 @@
   },
   "footer": {
     "disclaimer": "Independent fan-made tracker for Red Dead Redemption 2. Not affiliated with Rockstar Games.",
+    "madeBy": "Created by {author}",
     "feedback": "Send feedback",
     "support": "Buy me a coffee"
   },
@@ -204,7 +205,8 @@
     "progressTitle": "Your progress",
     "pendingRecipesTitle": "Pending recipes requiring this material",
     "noPendingRecipes": "No pending recipes currently require this material.",
-    "quantityNeeded": "{quantity}x"
+    "quantityNeeded": "{quantity}x",
+    "reportError": "Report an error in this item"
   },
   "backup": {
     "openButtonAria": "Open backup and local data",

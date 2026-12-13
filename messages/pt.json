@@ -161,8 +161,9 @@
     "allDoneTitle": "Nenhum material pendente",
     "allDoneDescription": "Todas as receitas cadastradas já foram marcadas como fabricadas."
   },
-  "footer": { 
+  "footer": {
     "disclaimer": "Projeto independente feito por fã para Red Dead Redemption 2. Sem vínculo oficial com a Rockstar Games.",
+    "madeBy": "Criado por {author}",
     "feedback": "Enviar feedback",
     "support": "Apoiar o projeto"
   },
@@ -204,7 +205,8 @@
     "progressTitle": "Seu progresso",
     "pendingRecipesTitle": "Receitas pendentes que usam este material",
     "noPendingRecipes": "Nenhuma receita pendente precisa deste material no momento.",
-    "quantityNeeded": "{quantity}x"
+    "quantityNeeded": "{quantity}x",
+    "reportError": "Reportar erro neste item"
   },
   "backup": {
     "openButtonAria": "Abrir backup e dados locais",
