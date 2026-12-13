@@ -23,6 +23,22 @@ export function getSiteUrl(): string {
 }
 
 /**
+ * Retorna a URL configurada para apoio voluntário (ex.: Buy Me a Coffee), se houver.
+ */
+export function getSupportUrl(): string | null {
+  const configured = process.env.NEXT_PUBLIC_SUPPORT_URL?.trim();
+  return configured ? configured : null;
+}
+
+/**
+ * Retorna o token de verificação do Google Search Console, se configurado.
+ */
+export function getGoogleSiteVerification(): string | null {
+  const configured = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+  return configured ? configured : null;
+}
+
+/**
  * Monta URL absoluta para uma rota localizada.
  */
 export function buildLocalizedUrl(locale: Locale, pathname = ""): string {

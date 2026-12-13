@@ -1,6 +1,6 @@
-import { ExternalLink, MessageSquareWarning } from "lucide-react";
+import { Coffee, ExternalLink, MessageSquareWarning } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import { COPYRIGHT_YEAR, SITE_LINKS } from "@/config/site";
+import { COPYRIGHT_YEAR, getSupportUrl, SITE_LINKS } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { BrandMark } from "@/components/shared/brand-mark";
@@ -8,6 +8,7 @@ import { BrandMark } from "@/components/shared/brand-mark";
 export async function SiteFooter() {
   const tBrand = await getTranslations("brand");
   const tFooter = await getTranslations("footer");
+  const supportUrl = getSupportUrl();
 
   return (
     <footer className="border-t border-border/80 bg-card/60">
@@ -67,6 +68,31 @@ export async function SiteFooter() {
               />
               <span>{tFooter("feedback")}</span>
             </Button>
+
+            {supportUrl && (
+              <>
+                <Separator
+                  orientation="vertical"
+                  className="my-auto h-3.5 self-center"
+                />
+
+                <Button
+                  variant="ghost"
+                  size="xs"
+                  nativeButton={false}
+                  render={
+                    <a
+                      href={supportUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  }
+                >
+                  <Coffee data-icon="inline-start" aria-hidden="true" />
+                  <span>{tFooter("support")}</span>
+                </Button>
+              </>
+            )}
           </div>
         </div>
 
