@@ -28,6 +28,8 @@ npm run dev
 
 Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamente para `/pt` ou `/en` conforme o locale).
 
+Opcionalmente, defina `NEXT_PUBLIC_SITE_URL` para configurar a URL pública usada em tags canônicas, `sitemap.xml` e `robots.txt` (padrão: `https://botw-rdr2.vercel.app`).
+
 ## Scripts disponíveis
 
 | Comando | Descrição |
@@ -46,12 +48,12 @@ Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamen
 ├── messages/              # Traduções da interface (pt.json, en.json)
 ├── scripts/               # Scripts utilitários (validate-data.ts)
 └── src/
-    ├── app/[locale]/      # Rotas App Router (/, /catalog, /hunting-list)
+    ├── app/               # Rotas App Router ([locale]/, /catalog, /hunting-list), SEO (sitemap, robots, opengraph-image), ícones e manifest
     ├── components/        # Layout, providers, shadcn/ui, shared e módulos de domínio (home, catalog, hunting-list)
-    ├── config/            # Configuração central de navegação
+    ├── config/            # Configuração de navegação, links do projeto e URL pública (navigation.ts, site.ts)
     ├── data/              # Dados estáticos bilíngues (vendors.json, materials.json, recipes.json)
     ├── i18n/              # Roteamento, navegação e request config do next-intl
-    ├── lib/               # Utilitários, validação, Visão Reversa, busca bilíngue, filtros, backup e testes unitários
+    ├── lib/               # Utilitários, validação, Visão Reversa, busca bilíngue, filtros, backup, metadados e testes unitários
     ├── store/             # Store Zustand persistido em localStorage (use-progress-store.ts)
     ├── types/             # Tipagem central de domínio e estado (game.ts)
     └── proxy.ts           # Proxy de detecção e redirecionamento de locale

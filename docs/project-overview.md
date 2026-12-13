@@ -1,6 +1,6 @@
 # Visão Geral do Projeto — The Best of the West
 
-> Última atualização: 2026-12-12
+> Última atualização: 2026-12-13
 
 ## O que é
 
@@ -14,20 +14,20 @@ Todo o progresso do usuário reside no navegador (`localStorage`), sem backend, 
 
 ## Estado atual da implementação
 
-A base estrutural (**Fase 1**), o núcleo com Visão Reversa (**Fase 2**), a busca bilíngue, filtros e ficha rápida (**Fase 3**), a expansão completa com backup local (**Fase 4**) e a validação automatizada com conteúdo explicativo (**Fase 5**) estão implementados no código:
+A base estrutural (**Fase 1**), o núcleo com Visão Reversa (**Fase 2**), a busca bilíngue, filtros e ficha rápida (**Fase 3**), a expansão completa com backup local (**Fase 4**), a validação automatizada com conteúdo explicativo (**Fase 5**) e a identidade visual, SEO técnico e canal de feedback (**Fase 6**) estão implementados no código:
 
-- **Identidade visual e temas:** design system *Wheeler, Rawson & Co.* com **Tema Catálogo (claro)** e **Tema Noturno (escuro)** via `@teispace/next-themes`, utilizando tipografia editorial (`Playfair Display` e `Source Sans 3`) e componentes `shadcn/ui`.
+- **Identidade visual e temas:** design system *Wheeler, Rawson & Co.* com **Tema Catálogo (claro)** e **Tema Noturno (escuro)** via `@teispace/next-themes`, tipografia editorial (`Playfair Display` e `Source Sans 3`), emblema `BrandMark`, ícones (`icon.svg`, `icon.tsx`, `apple-icon.tsx`), `manifest.ts` e componentes `shadcn/ui`.
 - **Internacionalização (PT-BR / EN):** roteamento com prefixo de idioma (`/pt` e `/en`) via `next-intl`, seletor de idioma no cabeçalho e dicionários em `messages/pt.json` e `messages/en.json`.
 - **Base completa e validação:** dados estáticos bilíngues em `src/data/` (**3 vendedores, 109 materiais e 165 receitas**: 24 do Pearson em 7 categorias, 18 do Receptador e 123 do Armadilheiro em 16 conjuntos + peças avulsas e selas), validados via `npm run validate:data` e `npm test` (23 testes em 5 suítes).
 - **Progresso persistido e backup local:** store Zustand em `src/store/use-progress-store.ts` salvando apenas IDs e contadores em `localStorage` (com `hasHydrated` e entregas independentes por vendedor) e `BackupSheet` (`src/lib/backup.ts`) para exportar/importar `.json` com validação rigorosa e feedback via `Toast`.
 - **Catálogo, Lista de Caça e conteúdo explicativo:** rotas `/[locale]/catalog` (incluindo alternador por categoria/conjunto no Armadilheiro e guia `TrapperInfoSheet`) e `/[locale]/hunting-list` (Visão Reversa com status em 3 níveis, ordenação estável e demanda não acumulativa de materiais lendários por vendedor), além do `IntroBanner` recolhível na página inicial.
-- **Busca bilíngue, filtros e ficha rápida:** busca cruzada PT/EN via Fuse.js (tolerante a erros e acentos), filtros combináveis em `Sheet` reutilizável com badges removíveis e ficha rápida do material (`MaterialDetailSheet`) com guia de caça, controles de progresso e receitas pendentes.
+- **Busca bilíngue, filtros e ficha rápida:** busca cruzada PT/EN via Fuse.js (tolerante a erros e acentos), filtros combináveis em `Sheet` reutilizável com badges removíveis e ficha rápida do material (`MaterialDetailSheet`) com guia de caça, controles de progresso, receitas pendentes e link para reportar erro no item.
+- **SEO técnico, rodapé legal e feedback:** `generateMetadata` bilíngue (`canonical`, `hreflang`, Open Graph e Twitter Cards), `opengraph-image.tsx` por idioma, `sitemap.ts`, `robots.ts`, rodapé *fan-made* com créditos e canal de feedback via GitHub Issues.
 
 ## Ainda não implementado (próximas fases)
 
-- Identidade visual (`icon.svg`, imagem Open Graph), SEO técnico (`generateMetadata` bilíngue, `sitemap.ts`, `robots.ts`), rodapé legal e canal de feedback (Fase 6).
 - Deploy em produção com domínio próprio, Google Search Console e botão de apoio comunitário (Fase 7).
-- Evoluções pós-lançamento opcionais (monetização após tráfego orgânico, fotos otimizadas, PWA) (Fase 8).
+- Evoluções pós-lançamento opcionais: monetização após tráfego orgânico, fotos otimizadas `.webp` e novos módulos de progresso (Fase 8).
 
 ## Documentos relacionados
 

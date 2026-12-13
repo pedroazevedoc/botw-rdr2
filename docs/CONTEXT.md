@@ -4,8 +4,8 @@
 
 ## 1. Estado Atual do Projeto
 
-- **Branch ativa:** `dev`
-- **Status do MVP:** **Fases 1 a 5 do [ROADMAP.md](./ROADMAP.md) concluídas** (base completa auditada, validação CLI, `IntroBanner` recolhível, `TrapperInfoSheet`, alternador por conjunto no Armadilheiro e backup `.json` com `Toast`).
+- **Branch ativa:** `feat/phase-6-branding-seo-feedback`
+- **Status do MVP:** **Fases 1 a 6 do [ROADMAP.md](./ROADMAP.md) concluídas** (base completa auditada, validação CLI, `IntroBanner`, `TrapperInfoSheet`, backup `.json` com `Toast`, identidade visual/ícones, SEO bilíngue, `manifest.ts`, rodapé legal e canal de feedback).
 - **Base de dados atual:** **109 materiais** bilíngues (`src/data/materials.json`) e **165 receitas** (`src/data/recipes.json`):
   - **Pearson:** 24 receitas em 7 categorias (7 Bolsas + 17 Melhorias do Acampamento)
   - **Receptador (Fence):** 18 receitas (5 Talismãs + 13 Amuletos, incluindo itens únicos fora de caça)
@@ -33,7 +33,8 @@ Não duplicar estas fontes; consulte-as diretamente quando necessário:
 
 ### Next.js 16.5 + `next-intl` v4.17
 - Estrutura padronizada em `src/` (`src/app/[locale]/...`, alias `@/* -> ./src/*`).
-- Interceptação de rotas via **`src/proxy.ts`** (convenção do Next.js 16, não `middleware.ts`).
+- Interceptação de rotas via **`src/proxy.ts`** (convenção do Next.js 16, não `middleware.ts`), com matcher excluindo `icon` e `apple-icon` para não redirecionar rotas geradas via `ImageResponse`.
+- `src/app/sitemap.ts` utiliza `"use cache"` + `cacheLife("max")` para compatibilidade com `cacheComponents: true` ao gerar `lastModified`.
 - `src/i18n/request.ts` resolve o `locale` via **`next/root-params`** (`import { locale as rootLocale } from "next/root-params"`). **Nunca** usar as APIs depreciadas `requestLocale` ou `setRequestLocale`.
 - `next.config.ts` inclui `allowedDevOrigins: ["127.0.0.1"]` para evitar bloqueio de chunks dev/HMR ao acessar por `127.0.0.1`.
 
@@ -67,14 +68,11 @@ Não duplicar estas fontes; consulte-as diretamente quando necessário:
 
 ## 4. Pendências Abertas e Próximos Passos
 
-1. **Fase 6 — Identidade Visual, SEO & Feedback:**
-   - Criar logotipo em SVG (`src/app/icon.svg`) e imagem Open Graph.
-   - Implementar `generateMetadata` bilíngue com `alternates`, `src/app/sitemap.ts` e `src/app/robots.ts`.
-   - Atualizar `SiteFooter` com aviso legal *fan-made* e adicionar canal de feedback discreto no rodapé e no `MaterialDetailSheet`.
+1. **Finalização da Fase 6:** revisar e fazer merge da branch `feat/phase-6-branding-seo-feedback` para `dev` / `main`.
 2. **Fase 7 — Deploy, Domínio & Apoio Comunitário:**
-   - Publicar na Vercel (`NEXT_PUBLIC_SITE_URL`), configurar domínio próprio, submeter sitemap no Google Search Console e adicionar botão discreto de apoio (**Buy Me a Coffee**).
+   - Publicar na Vercel (`NEXT_PUBLIC_SITE_URL`), configurar domínio próprio, submeter `sitemap.xml` no Google Search Console e adicionar botão discreto de apoio (**Buy Me a Coffee**).
 3. **Fase 8 — Pós-Lançamento (Opcional):**
-   - Monetização (Google AdSense após tráfego orgânico), fotos `.webp` no `MaterialDetailSheet`, suporte a PWA e eventuais módulos extras.
+   - Monetização (Google AdSense após tráfego orgânico), fotos `.webp` no `MaterialDetailSheet` e eventuais módulos extras (`manifest.ts` e ícones já implementados na Fase 6).
 
 ---
 
