@@ -1,6 +1,6 @@
 # Arquitetura — The Best of the West
 
-> Última atualização: 2026-12-12
+> Última atualização: 2026-12-13
 
 ## Stack e Dependências
 
@@ -32,8 +32,15 @@ Extraído de `package.json`:
     ├── proxy.ts                       # Middleware/proxy de roteamento de locale
     ├── app/
     │   ├── globals.css                # Tokens de tema Wheeler, Rawson & Co. (claro/escuro)
+    │   ├── icon.svg                   # Logotipo/ícone vetorial da marca
+    │   ├── icon.tsx                   # Ícone PNG 32x32 gerado via ImageResponse
+    │   ├── apple-icon.tsx             # Ícone Apple Touch 180x180 gerado via ImageResponse
+    │   ├── manifest.ts                # Web App Manifest (nome, tema e ícones)
+    │   ├── robots.ts                  # Diretivas de rastreamento e URL do sitemap
+    │   ├── sitemap.ts                 # Sitemap bilíngue com alternates ("use cache")
     │   └── [locale]/
-    │       ├── layout.tsx             # Root layout por locale, fontes, ThemeProvider e NextIntlClientProvider
+    │       ├── layout.tsx             # Root layout por locale, generateMetadata, fontes, ThemeProvider e NextIntlClientProvider
+    │       ├── opengraph-image.tsx    # Imagem Open Graph bilíngue 1200x630 via ImageResponse
     │       ├── page.tsx               # Página inicial (IntroBanner, overview dos vendedores e atalhos)
     │       ├── catalog/page.tsx       # Catálogo por vendedor (VendorCatalog)
     │       └── hunting-list/page.tsx  # Lista de caça consolidada (HuntingListBoard)
@@ -43,10 +50,11 @@ Extraído de `package.json`:
     │   ├── hunting-list/              # HuntingListBoard, HuntingMaterialCard
     │   ├── layout/                    # SiteHeader, SiteFooter, PageHeader, LocaleSwitcher, ThemeToggle, BackupSheet
     │   ├── providers/                 # ThemeProvider (wrapper de @teispace/next-themes)
-    │   ├── shared/                    # SearchFilterBar, SearchInput, FilterChipGroup, MaterialDetailSheet, VendorDeliveryControls
+    │   ├── shared/                    # BrandMark, SearchFilterBar, SearchInput, FilterChipGroup, MaterialDetailSheet, VendorDeliveryControls
     │   └── ui/                        # Componentes shadcn/ui (badge, button, button-group, card, empty, input, input-group, item, separator, sheet, skeleton, tabs, textarea, toast, toggle, toggle-group)
     ├── config/
-    │   └── navigation.ts              # Rotas primárias (/catalog, /hunting-list) e helper isRouteActive
+    │   ├── navigation.ts              # Rotas primárias (/catalog, /hunting-list) e helper isRouteActive
+    │   └── site.ts                    # URL pública (NEXT_PUBLIC_SITE_URL), links, rotas públicas e buildMaterialIssueUrl
     ├── data/
     │   ├── vendors.json               # Cadastro dos 3 vendedores (pearson, trapper, fence)
     │   ├── materials.json             # 109 materiais bilíngues (caça, lendários e itens únicos)
@@ -63,6 +71,7 @@ Extraído de `package.json`:
     │   ├── search.ts                  # Índices e busca bilíngue cruzada via Fuse.js (materiais e receitas)
     │   ├── filters.ts                 # Filtros combináveis puros para Lista de Caça e Catálogo
     │   ├── backup.ts                  # Serialização e validação rigorosa de backup local (.json)
+    │   ├── metadata.ts                # Builders de Metadata bilíngue (buildBaseMetadata, buildPageMetadata)
     │   └── __tests__/                 # 5 suítes de testes unitários (backup, filters, hunting-list, search, validate-game-data)
     ├── store/
     │   └── use-progress-store.ts      # Store Zustand com persistência em localStorage e hasHydrated
@@ -82,7 +91,7 @@ Extraído de `package.json`:
 ### 1. Internacionalização e Roteamento (`src/proxy.ts` + `src/i18n/`)
 
 - `src/i18n/routing.ts` define `locales: ["pt", "en"]`, `defaultLocale: "pt"` e `localePrefix: "always"`.
-- `src/proxy.ts` intercepta rotas da aplicação (excluindo `api`, `trpc`, `_next`, `_vercel` e arquivos estáticos) usando `createMiddleware(routing)`.
+- `src/proxy.ts` intercepta rotas da aplicação (excluindo `api`, `trpc`, `_next`, `_vercel`, `icon`, `apple-icon` e arquivos estáticos) usando `createMiddleware(routing)`.
 - `src/i18n/request.ts` resolve o locale atual via `next/root-params` (`locale()`) com fallback para `defaultLocale` e carrega dinamicamente `messages/${locale}.json`.
 - `src/app/[locale]/layout.tsx` gera parâmetros estáticos (`generateStaticParams`), valida o locale com `hasLocale` (retornando `notFound()` se inválido) e fornece `NextIntlClientProvider`.
 
@@ -91,8 +100,8 @@ Extraído de `package.json`:
 - **Design System:** `components.json` usa o estilo `base-nova` (`rsc: true`, `cssVariables: true`) sobre `@base-ui/react` com ícones `lucide-react`.
 - **Tipografia:** `Playfair Display` (`--font-editorial`) para títulos e `Source Sans 3` (`--font-body`) para corpo, carregadas via `next/font/google`.
 - **Tema:** `ThemeProvider` (`@teispace/next-themes`, compatível com React 19, `attribute="class"`, `defaultTheme="system"`, `enableSystem`) integrado ao `ThemeToggle` no cabeçalho.
-- **Navegação:** centralizada em `src/config/navigation.ts` (`PRIMARY_NAV_ITEMS`) e consumida pelo `SiteHeader` (desktop e menu mobile com `Sheet`).
-- **Módulos de domínio e compartilhados:** `VendorCatalog` (7 categorias no Pearson, alternância categoria/`outfitSet` no Armadilheiro) + `RecipeCard` + `TrapperInfoSheet` (`src/components/catalog/`), `IntroBanner` (`src/components/home/`, persistido em `localStorage` via `useSyncExternalStore` na chave `botw-rdr2-intro-dismissed`), `HuntingListBoard` + `HuntingMaterialCard` (`src/components/hunting-list/`), `BackupSheet` (`src/components/layout/`), `Toast` (`@base-ui/react/toast`, `z-60`) e componentes reutilizáveis em `src/components/shared/` (`SearchFilterBar`, `SearchInput`, `FilterChipGroup`, `VendorDeliveryControls` e `MaterialDetailSheet`), protegidos com `Skeleton` enquanto `hasHydrated === false`.
+- **Navegação, marca e rodapé:** `PRIMARY_NAV_ITEMS` (`src/config/navigation.ts`) e `BrandMark` no `SiteHeader` (desktop e menu mobile com `Sheet`); `SiteFooter` exibe selo da marca, aviso legal *fan-made*, créditos e link de feedback (`src/config/site.ts`).
+- **Módulos de domínio e compartilhados:** `VendorCatalog` (7 categorias no Pearson, alternância categoria/`outfitSet` no Armadilheiro) + `RecipeCard` + `TrapperInfoSheet` (`src/components/catalog/`), `IntroBanner` (`src/components/home/`, persistido em `localStorage` via `useSyncExternalStore` na chave `botw-rdr2-intro-dismissed`), `HuntingListBoard` + `HuntingMaterialCard` (`src/components/hunting-list/`), `BackupSheet` (`src/components/layout/`), `Toast` (`@base-ui/react/toast`, `z-60`) e componentes reutilizáveis em `src/components/shared/` (`BrandMark`, `SearchFilterBar`, `SearchInput`, `FilterChipGroup`, `VendorDeliveryControls` e `MaterialDetailSheet` com link de reporte de erro via `buildMaterialIssueUrl`), protegidos com `Skeleton` enquanto `hasHydrated === false`.
 
 ### 3. Dados Estáticos, Domínio Puro e Testes (`src/data/`, `src/lib/`, `src/types/game.ts`)
 
@@ -111,11 +120,15 @@ Extraído de `package.json`:
 - `clientStorage` retorna `undefined` no SSR (`typeof window === "undefined"`), evitando warnings de `localStorage` no Node e mantendo `hasHydrated = false` até `onRehydrateStorage`.
 - `partialize` persiste apenas `version`, `completedRecipeIds` e `materials` (IDs e contadores sanitizados, removendo entradas zeradas).
 
+### 5. SEO, Metadados e Web App Manifest (`src/config/site.ts`, `src/lib/metadata.ts`, `src/app/`)
+
+- **Metadados bilíngues (`src/lib/metadata.ts`):** `buildBaseMetadata` e `buildPageMetadata` geram `canonical`, `alternates.languages` (`pt-BR`, `en`, `x-default`), Open Graph e Twitter Cards usando `getSiteUrl()` (`NEXT_PUBLIC_SITE_URL` com fallback para `https://botw-rdr2.vercel.app`).
+- **Rotas de SEO e assets (`src/app/`):** `sitemap.ts` (com `"use cache"` + `cacheLife("max")`), `robots.ts`, `manifest.ts`, `icon.svg`, além de `icon.tsx` (32x32), `apple-icon.tsx` (180x180) e `[locale]/opengraph-image.tsx` (1200x630 por locale) gerados via `ImageResponse`.
+
 ## Camadas Previstas (Ainda Não Implementadas)
 
-- Identidade visual e SEO técnico no App Router: `src/app/icon.svg`, imagem Open Graph, `generateMetadata` bilíngue com `alternates`, `src/app/sitemap.ts` e `src/app/robots.ts` (Fase 6).
-- Rodapé legal (*fan-made*) e canal de feedback discreto no rodapé e no `MaterialDetailSheet` (Fase 6).
-- Deploy em produção na Vercel com domínio próprio e link de apoio comunitário (Fase 7).
+- Deploy em produção na Vercel com domínio próprio, Google Search Console e link de apoio comunitário (Fase 7).
+- Evoluções opcionais pós-lançamento: monetização após tráfego orgânico, fotos `.webp` e novos módulos de progresso (Fase 8).
 
 ## Referências
 
