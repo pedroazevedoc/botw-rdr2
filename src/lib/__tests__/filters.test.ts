@@ -106,7 +106,7 @@ describe("filterHuntingList and filterVendorRecipes", () => {
     const readyUpgrades = filterVendorRecipes(
       recipes,
       progress,
-      { ...DEFAULT_CATALOG_FILTERS, category: "camp-upgrade", status: "ready" },
+      { ...DEFAULT_CATALOG_FILTERS, category: "arthurs-lodging", status: "ready" },
       null
     );
     assert.equal(readyUpgrades.length, 1);

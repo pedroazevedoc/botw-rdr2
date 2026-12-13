@@ -22,8 +22,8 @@ describe("validateGameData (Full dataset integrity: Pearson, Fence, Trapper)", (
       true,
       `Data validation failed:\n${result.errors.join("\n")}`
     );
-    assert.ok(materials.length >= 65);
-    assert.ok(recipes.length >= 70);
+    assert.ok(materials.length >= 109);
+    assert.ok(recipes.length >= 165);
     assert.ok(recipes.some((r) => r.vendor === "pearson"));
     assert.ok(recipes.some((r) => r.vendor === "fence"));
     assert.ok(recipes.some((r) => r.vendor === "trapper"));
