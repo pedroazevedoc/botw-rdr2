@@ -37,19 +37,21 @@ Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamen
 | `npm run start` | Executa o servidor de produção (`next start`) |
 | `npm run lint` | Executa a verificação de lint (`eslint`) |
 | `npm test` | Executa os testes unitários nativos (`node --test src/lib/__tests__/*.test.ts`) |
+| `npm run validate:data` | Valida integridade referencial, traduções bilíngues e higiene da base em `src/data/` (`node scripts/validate-data.ts`) |
 
 ## Estrutura principal
 
 ```text
 ├── docs/                  # Documentação técnica e de produto
 ├── messages/              # Traduções da interface (pt.json, en.json)
+├── scripts/               # Scripts utilitários (validate-data.ts)
 └── src/
     ├── app/[locale]/      # Rotas App Router (/, /catalog, /hunting-list)
-    ├── components/        # Layout, providers, shadcn/ui, shared e módulos de domínio (catalog, hunting-list)
+    ├── components/        # Layout, providers, shadcn/ui, shared e módulos de domínio (home, catalog, hunting-list)
     ├── config/            # Configuração central de navegação
     ├── data/              # Dados estáticos bilíngues (vendors.json, materials.json, recipes.json)
     ├── i18n/              # Roteamento, navegação e request config do next-intl
-    ├── lib/               # Utilitários, validação, Visão Reversa, busca bilíngue, filtros e testes unitários
+    ├── lib/               # Utilitários, validação, Visão Reversa, busca bilíngue, filtros, backup e testes unitários
     ├── store/             # Store Zustand persistido em localStorage (use-progress-store.ts)
     ├── types/             # Tipagem central de domínio e estado (game.ts)
     └── proxy.ts           # Proxy de detecção e redirecionamento de locale
