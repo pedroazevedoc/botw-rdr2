@@ -4,16 +4,15 @@
 
 ## 1. Estado Atual do Projeto
 
-- **Branch ativa:** `feat/phase-4-expansion-backup`
-- **Status do MVP:** **Todas as 4 fases do [ROADMAP.md](./ROADMAP.md) concluídas** + componente `Toast` (`shadcn/ui` Base UI) integrado.
-- **Base de dados atual:** **68 materiais** bilíngues (`src/data/materials.json`) e **72 receitas** (`src/data/recipes.json`):
-  - **Pearson:** 24 receitas (7 Bolsas + 17 Melhorias do Acampamento)
-  - **Receptador (Fence):** 18 receitas (5 Talismãs + 13 Amuletos, incluindo 9 itens únicos fora de caça)
-  - **Armadilheiro (Trapper):** 30 receitas (7 Selas + peças de conjuntos agrupadas por `outfitSet` + peças avulsas)
+- **Branch ativa:** `dev`
+- **Status do MVP:** **Fases 1 a 5 do [ROADMAP.md](./ROADMAP.md) concluídas** (base completa auditada, validação CLI, `IntroBanner` recolhível, `TrapperInfoSheet`, alternador por conjunto no Armadilheiro e backup `.json` com `Toast`).
+- **Base de dados atual:** **109 materiais** bilíngues (`src/data/materials.json`) e **165 receitas** (`src/data/recipes.json`):
+  - **Pearson:** 24 receitas em 7 categorias (7 Bolsas + 17 Melhorias do Acampamento)
+  - **Receptador (Fence):** 18 receitas (5 Talismãs + 13 Amuletos, incluindo itens únicos fora de caça)
+  - **Armadilheiro (Trapper):** 123 receitas (7 Selas + peças de 16 conjuntos agrupadas por `outfitSet` + peças avulsas)
 - **Verificação mais recente:**
-  - `npm test`: **18/18 testes passando** (5 suítes: `backup`, `filters`, `hunting-list`, `search`, `validate-game-data`)
-  - `npx tsc --noEmit`: **0 erros**
-  - `npm run build`: **passando** (12 páginas estáticas `○` geradas + `Proxy`)
+  - `npm test`: **23/23 testes passando** (5 suítes: `backup`, `filters`, `hunting-list`, `search`, `validate-game-data`)
+  - `npm run validate:data`: **109 materiais e 165 receitas válidos** (sem órfãos, referências quebradas ou duplicidades)
 
 ---
 
@@ -49,9 +48,11 @@ Não duplicar estas fontes; consulte-as diretamente quando necessário:
 
 ### Regras de Domínio (RDR2)
 - **`deliveredByVendor: Partial<Record<VendorId, number>>`:** no RDR2, o estoque doado ao Pearson e o vendido ao Armadilheiro são independentes; excesso entregue em um vendedor nunca abate a demanda de outro.
+- **Materiais lendários (`quality === "legendary"`):** animais lendários só podem ser caçados uma vez; na Visão Reversa (`src/lib/hunting-list.ts`), a demanda por vendedor usa `Math.max` (não acumula entre múltiplas receitas do mesmo vendedor).
 - **Ordenação estável na Visão Reversa (`src/lib/hunting-list.ts`):** ordenada por `totalRequired` decrescente + `materialId` (nunca por `remainingToHunt` ou `status`), evitando que cards pulem de posição sob o cursor durante cliques rápidos em `+`, `-` ou `Entregar`.
 - **`Material`:** `animal` e `recommendedWeapon` são opcionais para suportar itens únicos do Receptador.
 - **`RecipeCategory`:** sem `"garment-set"`; cada peça do Armadilheiro mantém sua categoria específica e é agrupada pelo campo opcional `outfitSet`.
+- **`IntroBanner` (`src/components/home/intro-banner.tsx`):** preferência de ocultar/exibir persistida em `localStorage` (`botw-rdr2-intro-dismissed`) via `useSyncExternalStore`, evitando warnings de `useEffect` e mismatch de hidratação no SSR.
 
 ### `shadcn/ui` (Base UI — `base-nova`)
 - Usar `render` + `nativeButton={false}` ao compor `Button` com `<Link>` ou elementos não-botão (nunca `asChild`).
@@ -66,12 +67,14 @@ Não duplicar estas fontes; consulte-as diretamente quando necessário:
 
 ## 4. Pendências Abertas e Próximos Passos
 
-1. **Z-index do `Toast` sobre `Sheet`:** alterar `z-50` para `z-60` no `ToastViewport` em `src/components/ui/toast.tsx` (linha 25) para que notificações de exportação/importação apareçam **acima** do `Sheet` aberto.
-2. **Limpeza menor de lint:** remover eventual import não utilizado (`Circle` em `src/components/catalog/recipe-card.tsx`) caso ainda presente.
-3. **Finalização da branch:** revisar visualmente em `pt`/`en`, temas Claro/Escuro, desktop e mobile, e fazer merge de `feat/phase-4-expansion-backup` para `main`.
-4. **Expansões futuras (pós-MVP):**
-   - Expandir o restante das peças/conjuntos do Armadilheiro em `src/data/recipes.json` e `src/data/materials.json` (se desejado).
-   - Autenticação e sincronização em nuvem (Supabase), conforme seção "Fora de Escopo do MVP" no `docs/PRD.md`.
+1. **Fase 6 — Identidade Visual, SEO & Feedback:**
+   - Criar logotipo em SVG (`src/app/icon.svg`) e imagem Open Graph.
+   - Implementar `generateMetadata` bilíngue com `alternates`, `src/app/sitemap.ts` e `src/app/robots.ts`.
+   - Atualizar `SiteFooter` com aviso legal *fan-made* e adicionar canal de feedback discreto no rodapé e no `MaterialDetailSheet`.
+2. **Fase 7 — Deploy, Domínio & Apoio Comunitário:**
+   - Publicar na Vercel (`NEXT_PUBLIC_SITE_URL`), configurar domínio próprio, submeter sitemap no Google Search Console e adicionar botão discreto de apoio (**Buy Me a Coffee**).
+3. **Fase 8 — Pós-Lançamento (Opcional):**
+   - Monetização (Google AdSense após tráfego orgânico), fotos `.webp` no `MaterialDetailSheet`, suporte a PWA e eventuais módulos extras.
 
 ---
 
