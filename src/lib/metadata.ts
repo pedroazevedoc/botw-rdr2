@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { buildLocalizedUrl, getSiteUrl } from "@/config/site";
+import { buildLocalizedUrl, getSiteUrl, SITE_LINKS } from "@/config/site";
 import type { Locale } from "@/types/game";
 
 interface PageMetadataOptions {
@@ -8,6 +8,10 @@ interface PageMetadataOptions {
   title: string;
   description: string;
   siteName: string;
+}
+
+interface BaseMetadataOptions extends Omit<PageMetadataOptions, "pathname"> {
+  keywords: string[];
 }
 
 const OG_LOCALE_BY_LOCALE: Record<Locale, string> = {
@@ -62,7 +66,8 @@ export function buildBaseMetadata({
   title,
   description,
   siteName,
-}: Omit<PageMetadataOptions, "pathname">): Metadata {
+  keywords,
+}: BaseMetadataOptions): Metadata {
   const base = buildPageMetadata({
     locale,
     pathname: "",
@@ -74,6 +79,23 @@ export function buildBaseMetadata({
   return {
     ...base,
     metadataBase: new URL(getSiteUrl()),
+    applicationName: siteName,
+    generator: "Next.js",
+    referrer: "origin-when-cross-origin",
+    keywords,
+    authors: [{ name: SITE_LINKS.authorName, url: SITE_LINKS.authorUrl }],
+    creator: SITE_LINKS.authorName,
+    publisher: SITE_LINKS.authorName,
+    category: "gaming",
+    robots: {
+      index: true,
+      follow: true,
+    },
+    formatDetection: {
+      email: false,
+      address: false,
+      telephone: false,
+    },
     title: {
       default: title,
       template: `%s | ${siteName}`,

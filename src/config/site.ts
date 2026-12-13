@@ -9,6 +9,8 @@ export const SITE_LINKS = {
   feedbackUrl: "https://github.com/pedroazevedoc/botw-rdr2/issues/new",
 } as const;
 
+export const COPYRIGHT_YEAR = 2026;
+
 export const PUBLIC_ROUTES = ["", "/catalog", "/hunting-list"] as const;
 
 /**

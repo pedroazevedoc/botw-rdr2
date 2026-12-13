@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Source_Sans_3 } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -37,6 +37,13 @@ interface LocaleLayoutProps {
   params: Promise<{ locale: string }>;
 }
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F4ECD8" },
+    { media: "(prefers-color-scheme: dark)", color: "#1A1512" },
+  ],
+};
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -60,6 +67,7 @@ export async function generateMetadata({
     title: tMeta("title"),
     description: tMeta("description"),
     siteName: tBrand("name"),
+    keywords: tMeta.raw("keywords") as string[],
   });
 }
 
