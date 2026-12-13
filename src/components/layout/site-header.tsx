@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { BookOpen, Compass, Crosshair, Menu } from "lucide-react";
+import { BookOpen, Crosshair, Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import {
@@ -20,6 +20,7 @@ import {
 import { BackupSheet } from "@/components/layout/backup-sheet";
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { BrandMark } from "@/components/shared/brand-mark";
 
 const ROUTE_ICONS: Record<
   PrimaryRoute,
@@ -43,9 +44,7 @@ export function SiteHeader() {
             href="/"
             className="group flex items-center gap-2.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="flex size-8 items-center justify-center rounded-sm border border-primary/40 bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-              <Compass className="size-4" aria-hidden="true" />
-            </span>
+            <BrandMark className="size-8 transition-transform group-hover:scale-105" />
             <div className="flex flex-col leading-none">
               <span className="font-serif text-base font-bold tracking-tight text-foreground sm:text-lg">
                 {tBrand("name")}
