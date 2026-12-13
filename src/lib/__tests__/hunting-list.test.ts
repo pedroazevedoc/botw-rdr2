@@ -5,7 +5,11 @@ import {
   getHuntingListSummary,
   getRecipeProgress,
 } from "../hunting-list.ts";
-import type { PersistedProgressState, Recipe } from "../../types/game.ts";
+import type {
+  Material,
+  PersistedProgressState,
+  Recipe,
+} from "../../types/game.ts";
 
 const SAMPLE_RECIPES: Recipe[] = [
   {
@@ -201,5 +205,82 @@ describe("calculateHuntingList", () => {
     }).map((item) => item.materialId);
 
     assert.deepEqual(updatedOrder, initialOrder);
+  });
+
+  it("requires hunting legendary materials only once even when used in multiple recipes", () => {
+    const legendaryMaterials = new Map<string, Material>([
+      [
+        "legendary-alligator-skin",
+        {
+          id: "legendary-alligator-skin",
+          name: {
+            pt: "Couro de Jacaré Lendário",
+            en: "Legendary Alligator Skin",
+          },
+          quality: "legendary",
+          deliveryType: "pelt",
+          region: { pt: "Bayou Nwa", en: "Bayou Nwa" },
+        },
+      ],
+    ]);
+
+    const legendaryRecipes: Recipe[] = [
+      {
+        id: "legendary-alligator-gamblers-hat",
+        name: { pt: "Chapéu", en: "Hat" },
+        vendor: "trapper",
+        category: "hat",
+        price: 22,
+        ingredients: [{ materialId: "legendary-alligator-skin", quantity: 1 }],
+      },
+      {
+        id: "legendary-alligator-vest",
+        name: { pt: "Colete", en: "Vest" },
+        vendor: "trapper",
+        category: "vest",
+        price: 35,
+        ingredients: [{ materialId: "legendary-alligator-skin", quantity: 1 }],
+      },
+      {
+        id: "legendary-alligator-fowlers",
+        name: { pt: "Botas", en: "Fowlers" },
+        vendor: "trapper",
+        category: "boots",
+        price: 35,
+        ingredients: [{ materialId: "legendary-alligator-skin", quantity: 1 }],
+      },
+    ];
+
+    const missingNeeds = calculateHuntingList(
+      legendaryRecipes,
+      EMPTY_PROGRESS,
+      legendaryMaterials
+    );
+    assert.equal(missingNeeds.length, 1);
+    assert.equal(missingNeeds[0].totalRequired, 1);
+    assert.equal(missingNeeds[0].remainingToHunt, 1);
+    assert.equal(missingNeeds[0].pendingRecipeIds.length, 3);
+    assert.deepEqual(missingNeeds[0].byVendor.trapper, {
+      required: 1,
+      delivered: 0,
+      remaining: 1,
+    });
+
+    const deliveredNeeds = calculateHuntingList(
+      legendaryRecipes,
+      {
+        completedRecipeIds: [],
+        materials: {
+          "legendary-alligator-skin": {
+            inInventory: 0,
+            deliveredByVendor: { trapper: 1 },
+          },
+        },
+      },
+      legendaryMaterials
+    );
+    assert.equal(deliveredNeeds[0].remainingToHunt, 0);
+    assert.equal(deliveredNeeds[0].remainingToDeliver, 0);
+    assert.equal(deliveredNeeds[0].status, "delivered");
   });
 });
