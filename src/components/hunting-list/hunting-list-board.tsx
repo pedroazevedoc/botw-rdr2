@@ -109,10 +109,14 @@ export function HuntingListBoard() {
 
   const needs = useMemo(
     () =>
-      calculateHuntingList(RECIPES, {
-        completedRecipeIds,
-        materials: materialsProgress,
-      }),
+      calculateHuntingList(
+        RECIPES,
+        {
+          completedRecipeIds,
+          materials: materialsProgress,
+        },
+        MATERIALS_BY_ID
+      ),
     [completedRecipeIds, materialsProgress]
   );
 

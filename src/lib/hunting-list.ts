@@ -1,5 +1,6 @@
 import type {
   ConsolidatedMaterialNeed,
+  Material,
   MaterialHuntingStatus,
   MaterialId,
   PersistedProgressState,
@@ -46,10 +47,14 @@ function clampNonNegative(value: number | undefined): number {
  *   excesso doado ao Pearson não abate peles exigidas pelo Armadilheiro.
  * - `inInventory` (no inventário/cavalo) abate do total ainda não entregue
  *   (`remainingToDeliver`) para indicar quanto ainda falta caçar (`remainingToHunt`).
+ * - Materiais lendários (`quality === "legendary"`) vêm de animais únicos que só podem
+ *   ser caçados uma vez; vender a única pele lendária ao vendedor cobre todas as
+ *   receitas pendentes que a utilizam (demanda não acumulativa por vendedor).
  */
 export function calculateHuntingList(
   recipes: readonly Recipe[],
-  progress: Pick<PersistedProgressState, "completedRecipeIds" | "materials">
+  progress: Pick<PersistedProgressState, "completedRecipeIds" | "materials">,
+  materialsById?: ReadonlyMap<MaterialId, Material>
 ): ConsolidatedMaterialNeed[] {
   const completedSet = new Set<RecipeId>(progress.completedRecipeIds);
   const accumulators = new Map<MaterialId, MaterialAccumulator>();
@@ -69,7 +74,12 @@ export function calculateHuntingList(
       }
 
       const previous = entry.requiredByVendor[recipe.vendor] ?? 0;
-      entry.requiredByVendor[recipe.vendor] = previous + ingredient.quantity;
+      const isLegendary =
+        materialsById?.get(ingredient.materialId)?.quality === "legendary";
+
+      entry.requiredByVendor[recipe.vendor] = isLegendary
+        ? Math.max(previous, ingredient.quantity)
+        : previous + ingredient.quantity;
     }
   }
 
