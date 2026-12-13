@@ -187,38 +187,38 @@ Checklist detalhado e executável derivado de [docs/PRD.md](./PRD.md) e alinhado
 
 ---
 
-## Fase 7 — Deploy, Domínio & Apoio Comunitário
+## Fase 7 — Deploy & Apoio Comunitário
 
 ### 7.1. Deploy Inicial na Vercel e Validação em Produção
-- [ ] Configurar projeto na Vercel com variável de URL pública (`NEXT_PUBLIC_SITE_URL`) e publicar a primeira versão em produção
-- [ ] Validar responsividade (mobile e segundo monitor), performance (Lighthouse / Core Web Vitals), alternância de temas e idiomas em produção
+- [x] Configurar projeto na Vercel com variável de URL pública (`NEXT_PUBLIC_SITE_URL`) e publicar a primeira versão em produção
+- [x] Validar responsividade (mobile e segundo monitor), performance (Lighthouse / Core Web Vitals), alternância de temas e idiomas em produção
 - [ ] Submeter `sitemap.xml` e verificar indexação inicial no Google Search Console
 
-### 7.2. Domínio Próprio
-- [ ] Configurar domínio próprio na Vercel com registros DNS e certificado SSL/HTTPS ativos
-- [ ] Atualizar `NEXT_PUBLIC_SITE_URL` para o domínio final e validar URLs canônicas, redirecionamentos e pré-visualização Open Graph
-
-### 7.3. Apoio Voluntário Comunitário
+### 7.2. Apoio Voluntário Comunitário
 - [x] Adicionar botão discreto de apoio voluntário (**Buy Me a Coffee**) no rodapé/seção sobre usando `footer.support`, sem interferir na usabilidade das telas principais
 
-### 7.4. Critérios de Aceite da Fase 7
-- [ ] Site acessível no domínio próprio via HTTPS, indexado no Google Search Console e sem erros no console do navegador
+### 7.3. Critérios de Aceite da Fase 7
+- [ ] Site acessível via HTTPS na Vercel, indexado no Google Search Console e sem erros no console do navegador
 - [x] Link de apoio voluntário traduzido (`pt`/`en`) e legível em ambos os temas
 
 ---
 
 ## Fase 8 — Pós-Lançamento & Expansões Futuras
 
-### 8.1. Monetização (Google AdSense — apenas após tráfego orgânico)
+### 8.1. Domínio Próprio
+- [ ] Configurar domínio próprio na Vercel com registros DNS e certificado SSL/HTTPS ativos
+- [ ] Atualizar `NEXT_PUBLIC_SITE_URL` para o domínio final e validar URLs canônicas, redirecionamentos e pré-visualização Open Graph
+
+### 8.2. Monetização (Google AdSense — apenas após tráfego orgânico)
 - [ ] Criar páginas estáticas traduzidas (`pt`/`en`) de **Política de Privacidade** e **Termos de Uso** com links no rodapé
 - [ ] Implementar banner de consentimento de cookies (LGPD/GDPR) condicionando o carregamento de scripts de anúncios
 - [ ] Integrar blocos manuais de anúncio com altura fixa (evitando CLS) via `next/script`, preservando a legibilidade no mobile e segundo monitor
 
-### 8.2. Evoluções Opcionais
+### 8.3. Evoluções Opcionais
 - [ ] Adicionar fotos próprias otimizadas (`.webp`) dos animais no `MaterialDetailSheet` com carregamento sob demanda e fallback limpo
 - [x] Configurar suporte a PWA (`src/app/manifest.ts` e ícones) para instalação rápida no celular
 - [ ] Avaliar e planejar novos módulos de progresso do Modo História (ex.: desafios, colecionáveis ou sincronização opcional em nuvem)
 
-### 8.3. Critérios de Aceite da Fase 8
+### 8.4. Critérios de Aceite da Fase 8
 - [ ] Conformidade com LGPD/GDPR e zero regressão relevante de CLS/performance caso a monetização seja ativada
 - [ ] Evoluções opcionais preservando compatibilidade retroativa com o `localStorage` e backups `.json` existentes
