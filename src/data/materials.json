@@ -2,16 +2,25 @@
   {
     "id": "perfect-deer-pelt",
     "name": {
-      "pt": "Pele Perfeita de Cervo",
+      "pt": "Pele Perfeita de Veado",
       "en": "Perfect Deer Pelt"
     },
     "animal": {
-      "pt": "Cervo-de-Cauda-Branca",
+      "pt": "Veado-de-Cauda-Branca",
       "en": "Whitetail Deer"
     },
     "aliases": {
-      "pt": ["veado", "cervo", "corça"],
-      "en": ["whitetail", "doe", "deer"]
+      "pt": [
+        "veado",
+        "cervo",
+        "corça",
+        "veado-de-cauda-branca"
+      ],
+      "en": [
+        "whitetail",
+        "doe",
+        "deer"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -27,16 +36,25 @@
   {
     "id": "perfect-buck-pelt",
     "name": {
-      "pt": "Pele Perfeita de Gamo",
+      "pt": "Pele Perfeita de Cariacu",
       "en": "Perfect Buck Pelt"
     },
     "animal": {
-      "pt": "Gamo-de-Cauda-Branca",
+      "pt": "Cariacu",
       "en": "Whitetail Buck"
     },
     "aliases": {
-      "pt": ["gamo", "cervo macho", "veado macho"],
-      "en": ["whitetail buck", "stag", "male deer"]
+      "pt": [
+        "cariacu",
+        "gamo",
+        "veado macho",
+        "cervo macho"
+      ],
+      "en": [
+        "whitetail buck",
+        "stag",
+        "male deer"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -56,12 +74,20 @@
       "en": "Perfect Elk Pelt"
     },
     "animal": {
-      "pt": "Uapiti",
+      "pt": "Uapiti-das-Montanhas-Rochosas",
       "en": "Rocky Mountain Elk"
     },
     "aliases": {
-      "pt": ["alce americano", "uapiti", "cervo grande"],
-      "en": ["bull elk", "cow elk", "elk"]
+      "pt": [
+        "alce americano",
+        "uapiti",
+        "cervo grande"
+      ],
+      "en": [
+        "bull elk",
+        "cow elk",
+        "elk"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -85,8 +111,12 @@
       "en": "American Badger"
     },
     "aliases": {
-      "pt": ["texugo"],
-      "en": ["badger"]
+      "pt": [
+        "texugo"
+      ],
+      "en": [
+        "badger"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -106,12 +136,20 @@
       "en": "Perfect Squirrel Pelt"
     },
     "animal": {
-      "pt": "Esquilo",
-      "en": "Squirrel"
+      "pt": "Esquilo-Vermelho-Americano / Esquilo-Cinzento-Ocidental / Esquilo-Negro",
+      "en": "American Red / Western Gray / Black Squirrel"
     },
     "aliases": {
-      "pt": ["esquilo cinzento", "esquilo vermelho", "esquilo preto"],
-      "en": ["gray squirrel", "red squirrel", "black squirrel"]
+      "pt": [
+        "esquilo cinzento",
+        "esquilo vermelho",
+        "esquilo preto"
+      ],
+      "en": [
+        "gray squirrel",
+        "red squirrel",
+        "black squirrel"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -131,12 +169,18 @@
       "en": "Perfect Panther Pelt"
     },
     "animal": {
-      "pt": "Pantera",
-      "en": "Panther"
+      "pt": "Pantera / Pantera-da-Flórida",
+      "en": "Panther / Florida Panther"
     },
     "aliases": {
-      "pt": ["pantera da florida", "felino"],
-      "en": ["florida panther", "panther"]
+      "pt": [
+        "pantera da florida",
+        "felino"
+      ],
+      "en": [
+        "florida panther",
+        "panther"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -160,8 +204,14 @@
       "en": "American Bison"
     },
     "aliases": {
-      "pt": ["búfalo", "bisão"],
-      "en": ["buffalo", "bison"]
+      "pt": [
+        "búfalo",
+        "bisão"
+      ],
+      "en": [
+        "buffalo",
+        "bison"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -181,12 +231,16 @@
       "en": "Perfect Raccoon Pelt"
     },
     "animal": {
-      "pt": "Guaxinim",
+      "pt": "Guaxinim-Americano",
       "en": "North American Raccoon"
     },
     "aliases": {
-      "pt": ["guaxinim"],
-      "en": ["raccoon"]
+      "pt": [
+        "guaxinim"
+      ],
+      "en": [
+        "raccoon"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -210,8 +264,14 @@
       "en": "Wild Boar"
     },
     "aliases": {
-      "pt": ["porco selvagem", "javali"],
-      "en": ["wild boar", "hog"]
+      "pt": [
+        "porco selvagem",
+        "javali"
+      ],
+      "en": [
+        "wild boar",
+        "hog"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -235,8 +295,14 @@
       "en": "Green Iguana"
     },
     "aliases": {
-      "pt": ["iguana", "lagarto"],
-      "en": ["iguana", "green iguana"]
+      "pt": [
+        "iguana",
+        "lagarto"
+      ],
+      "en": [
+        "iguana",
+        "green iguana"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -256,12 +322,16 @@
       "en": "Perfect Beaver Pelt"
     },
     "animal": {
-      "pt": "Castor-Norte-Americano",
+      "pt": "Castor-Americano",
       "en": "North American Beaver"
     },
     "aliases": {
-      "pt": ["castor"],
-      "en": ["beaver"]
+      "pt": [
+        "castor"
+      ],
+      "en": [
+        "beaver"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -281,12 +351,19 @@
       "en": "Perfect Rabbit Pelt"
     },
     "animal": {
-      "pt": "Coelho-de-Cauda-Preta",
+      "pt": "Coelho-de-Cauda-Negra",
       "en": "Black-Tailed Jackrabbit"
     },
     "aliases": {
-      "pt": ["lebre", "coelho"],
-      "en": ["jackrabbit", "rabbit", "hare"]
+      "pt": [
+        "lebre",
+        "coelho"
+      ],
+      "en": [
+        "jackrabbit",
+        "rabbit",
+        "hare"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -310,8 +387,16 @@
       "en": "Cougar"
     },
     "aliases": {
-      "pt": ["puma", "onça-parda", "suçuarana"],
-      "en": ["mountain lion", "puma", "cougar"]
+      "pt": [
+        "puma",
+        "onça-parda",
+        "suçuarana"
+      ],
+      "en": [
+        "mountain lion",
+        "puma",
+        "cougar"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -331,12 +416,20 @@
       "en": "Perfect Wolf Pelt"
     },
     "animal": {
-      "pt": "Lobo",
+      "pt": "Lobo-Cinzento / Lobo-Ocidental",
       "en": "Gray Wolf / Timber Wolf"
     },
     "aliases": {
-      "pt": ["lobo cinzento", "lobo da madeira", "lobo"],
-      "en": ["gray wolf", "timber wolf", "wolf"]
+      "pt": [
+        "lobo cinzento",
+        "lobo da madeira",
+        "lobo"
+      ],
+      "en": [
+        "gray wolf",
+        "timber wolf",
+        "wolf"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -360,8 +453,14 @@
       "en": "American Alligator"
     },
     "aliases": {
-      "pt": ["jacaré", "crocodilo"],
-      "en": ["gator", "alligator"]
+      "pt": [
+        "jacaré",
+        "crocodilo"
+      ],
+      "en": [
+        "gator",
+        "alligator"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -381,12 +480,20 @@
       "en": "Perfect Ram Carcass"
     },
     "animal": {
-      "pt": "Carneiro-Selvagem",
+      "pt": "Carneiro-Selvagem-da-Serra / Carneiro-Selvagem-da-Montanha",
       "en": "Sierra Nevada / Rocky Mountain Bighorn Ram"
     },
     "aliases": {
-      "pt": ["carneiro", "carneiro selvagem", "carcaça de carneiro"],
-      "en": ["bighorn ram", "ram carcass", "ram"]
+      "pt": [
+        "carneiro",
+        "carneiro selvagem",
+        "carcaça de carneiro"
+      ],
+      "en": [
+        "bighorn ram",
+        "ram carcass",
+        "ram"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "carcass",
@@ -406,12 +513,19 @@
       "en": "Perfect Ox Hide"
     },
     "animal": {
-      "pt": "Boi",
+      "pt": "Boi Angus / Boi Devon",
       "en": "Angus / Devon Ox"
     },
     "aliases": {
-      "pt": ["boi", "gado"],
-      "en": ["ox", "angus ox", "devon ox"]
+      "pt": [
+        "boi",
+        "gado"
+      ],
+      "en": [
+        "ox",
+        "angus ox",
+        "devon ox"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -431,12 +545,18 @@
       "en": "Perfect Pronghorn Hide"
     },
     "animal": {
-      "pt": "Antilocapra",
-      "en": "American Pronghorn"
+      "pt": "Antilocapra-Americana / Antilocapra-de-Sonora / Antilocapra-da-Baja-Califórnia",
+      "en": "American / Sonoran / Baja California Pronghorn"
     },
     "aliases": {
-      "pt": ["antílope", "antilocapra"],
-      "en": ["pronghorn", "antelope"]
+      "pt": [
+        "antílope",
+        "antilocapra"
+      ],
+      "en": [
+        "pronghorn",
+        "antelope"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -456,12 +576,19 @@
       "en": "Perfect Pronghorn Carcass"
     },
     "animal": {
-      "pt": "Antilocapra",
-      "en": "American Pronghorn"
+      "pt": "Antilocapra-Americana / Antilocapra-de-Sonora / Antilocapra-da-Baja-Califórnia",
+      "en": "American / Sonoran / Baja California Pronghorn"
     },
     "aliases": {
-      "pt": ["antílope", "antilocapra", "carcaça de antilocapra"],
-      "en": ["pronghorn carcass", "antelope carcass"]
+      "pt": [
+        "antílope",
+        "antilocapra",
+        "carcaça de antilocapra"
+      ],
+      "en": [
+        "pronghorn carcass",
+        "antelope carcass"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "carcass",
@@ -481,12 +608,19 @@
       "en": "Perfect Wolf Carcass"
     },
     "animal": {
-      "pt": "Lobo",
+      "pt": "Lobo-Cinzento / Lobo-Ocidental",
       "en": "Gray Wolf / Timber Wolf"
     },
     "aliases": {
-      "pt": ["lobo", "carcaça de lobo"],
-      "en": ["wolf carcass", "gray wolf", "timber wolf"]
+      "pt": [
+        "lobo",
+        "carcaça de lobo"
+      ],
+      "en": [
+        "wolf carcass",
+        "gray wolf",
+        "timber wolf"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "carcass",
@@ -510,8 +644,17 @@
       "en": "Snake"
     },
     "aliases": {
-      "pt": ["serpente", "cascavel", "cobra d'água"],
-      "en": ["rattlesnake", "water snake", "copperhead", "snake"]
+      "pt": [
+        "serpente",
+        "cascavel",
+        "cobra d'água"
+      ],
+      "en": [
+        "rattlesnake",
+        "water snake",
+        "copperhead",
+        "snake"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -531,12 +674,17 @@
       "en": "Perfect Muskrat Pelt"
     },
     "animal": {
-      "pt": "Rato-Almiscarado",
+      "pt": "Rato-Almiscarado-Americano",
       "en": "American Muskrat"
     },
     "aliases": {
-      "pt": ["rato almiscarado", "rato d'água"],
-      "en": ["muskrat"]
+      "pt": [
+        "rato almiscarado",
+        "rato d'água"
+      ],
+      "en": [
+        "muskrat"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -556,12 +704,20 @@
       "en": "Perfect Fox Pelt"
     },
     "animal": {
-      "pt": "Raposa",
+      "pt": "Raposa-Vermelha / Raposa-Cinzenta / Raposa-Prateada",
       "en": "Red / Gray Fox"
     },
     "aliases": {
-      "pt": ["raposa vermelha", "raposa cinzenta", "raposa"],
-      "en": ["red fox", "gray fox", "fox"]
+      "pt": [
+        "raposa vermelha",
+        "raposa cinzenta",
+        "raposa"
+      ],
+      "en": [
+        "red fox",
+        "gray fox",
+        "fox"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -581,12 +737,18 @@
       "en": "Perfect Cow Hide"
     },
     "animal": {
-      "pt": "Vaca",
+      "pt": "Vaca Florida Cracker",
       "en": "Florida Cracker Cow"
     },
     "aliases": {
-      "pt": ["vaca", "gado"],
-      "en": ["cow", "cracker cow"]
+      "pt": [
+        "vaca",
+        "gado"
+      ],
+      "en": [
+        "cow",
+        "cracker cow"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -610,8 +772,14 @@
       "en": "Alpine Goat"
     },
     "aliases": {
-      "pt": ["cabra", "bode"],
-      "en": ["goat", "alpine goat"]
+      "pt": [
+        "cabra",
+        "bode"
+      ],
+      "en": [
+        "goat",
+        "alpine goat"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -631,12 +799,19 @@
       "en": "Moose Antler"
     },
     "animal": {
-      "pt": "Alce-Macho",
+      "pt": "Alce-Ocidental Macho",
       "en": "Western Bull Moose"
     },
     "aliases": {
-      "pt": ["chifre de alce", "alce"],
-      "en": ["bull moose", "moose horn", "moose"]
+      "pt": [
+        "chifre de alce",
+        "alce"
+      ],
+      "en": [
+        "bull moose",
+        "moose horn",
+        "moose"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -656,12 +831,19 @@
       "en": "Elk Antler"
     },
     "animal": {
-      "pt": "Uapiti-Macho",
+      "pt": "Uapiti-das-Montanhas-Rochosas Macho",
       "en": "Rocky Mountain Bull Elk"
     },
     "aliases": {
-      "pt": ["chifre de uapiti", "uapiti macho"],
-      "en": ["bull elk", "elk horn", "elk"]
+      "pt": [
+        "chifre de uapiti",
+        "uapiti macho"
+      ],
+      "en": [
+        "bull elk",
+        "elk horn",
+        "elk"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -677,16 +859,26 @@
   {
     "id": "buck-antler",
     "name": {
-      "pt": "Galhada de Gamo",
+      "pt": "Galhada de Cariacu",
       "en": "Buck Antler"
     },
     "animal": {
-      "pt": "Gamo-de-Cauda-Branca",
+      "pt": "Cariacu",
       "en": "Whitetail Buck"
     },
     "aliases": {
-      "pt": ["chifre de gamo", "chifre de cervo"],
-      "en": ["buck horn", "whitetail buck", "antler"]
+      "pt": [
+        "cariacu",
+        "chifre de cariacu",
+        "gamo",
+        "chifre de gamo",
+        "chifre de veado"
+      ],
+      "en": [
+        "buck horn",
+        "whitetail buck",
+        "antler"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -710,8 +902,14 @@
       "en": "Legendary Bullgator"
     },
     "aliases": {
-      "pt": ["jacaré lendário", "dente lendário"],
-      "en": ["bullgator", "legendary gator"]
+      "pt": [
+        "jacaré lendário",
+        "dente lendário"
+      ],
+      "en": [
+        "bullgator",
+        "legendary gator"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -727,12 +925,20 @@
       "en": "Legendary Bear Claw"
     },
     "animal": {
-      "pt": "Urso Pardo Lendário Bharati",
+      "pt": "Urso-Cinzento Lendário Bharati",
       "en": "Legendary Bharati Grizzly Bear"
     },
     "aliases": {
-      "pt": ["urso lendário", "bharati"],
-      "en": ["legendary grizzly", "bharati bear"]
+      "pt": [
+        "urso lendário",
+        "urso cinzento lendário",
+        "urso pardo lendário",
+        "bharati"
+      ],
+      "en": [
+        "legendary grizzly",
+        "bharati bear"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -752,8 +958,14 @@
       "en": "Legendary White Bison"
     },
     "aliases": {
-      "pt": ["bisão branco", "búfalo lendário"],
-      "en": ["white bison", "legendary buffalo"]
+      "pt": [
+        "bisão branco",
+        "búfalo lendário"
+      ],
+      "en": [
+        "white bison",
+        "legendary buffalo"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -773,8 +985,13 @@
       "en": "Legendary Boar"
     },
     "aliases": {
-      "pt": ["javali lendário", "presa de javali"],
-      "en": ["legendary wild boar"]
+      "pt": [
+        "javali lendário",
+        "presa de javali"
+      ],
+      "en": [
+        "legendary wild boar"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -794,8 +1011,12 @@
       "en": "Legendary Beaver"
     },
     "aliases": {
-      "pt": ["castor lendário"],
-      "en": ["legendary beaver"]
+      "pt": [
+        "castor lendário"
+      ],
+      "en": [
+        "legendary beaver"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -807,16 +1028,23 @@
   {
     "id": "legendary-buck-antler",
     "name": {
-      "pt": "Galhada de Gamo Lendário",
+      "pt": "Galhada de Cariacu Lendário",
       "en": "Legendary Buck Antler"
     },
     "animal": {
-      "pt": "Gamo Lendário",
+      "pt": "Cariacu Lendário",
       "en": "Legendary Buck"
     },
     "aliases": {
-      "pt": ["gamo lendário", "cervo lendário"],
-      "en": ["legendary buck", "legendary stag"]
+      "pt": [
+        "cariacu lendário",
+        "gamo lendário",
+        "veado lendário"
+      ],
+      "en": [
+        "legendary buck",
+        "legendary stag"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -836,8 +1064,14 @@
       "en": "Legendary Cougar"
     },
     "aliases": {
-      "pt": ["suçuarana lendária", "puma lendário"],
-      "en": ["legendary cougar", "legendary puma"]
+      "pt": [
+        "suçuarana lendária",
+        "puma lendário"
+      ],
+      "en": [
+        "legendary cougar",
+        "legendary puma"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -857,8 +1091,12 @@
       "en": "Legendary Coyote"
     },
     "aliases": {
-      "pt": ["coiote lendário"],
-      "en": ["legendary coyote"]
+      "pt": [
+        "coiote lendário"
+      ],
+      "en": [
+        "legendary coyote"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -878,8 +1116,12 @@
       "en": "Legendary Elk"
     },
     "aliases": {
-      "pt": ["uapiti lendário"],
-      "en": ["legendary elk"]
+      "pt": [
+        "uapiti lendário"
+      ],
+      "en": [
+        "legendary elk"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -899,8 +1141,12 @@
       "en": "Legendary Fox"
     },
     "aliases": {
-      "pt": ["raposa lendária"],
-      "en": ["legendary fox"]
+      "pt": [
+        "raposa lendária"
+      ],
+      "en": [
+        "legendary fox"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -920,8 +1166,14 @@
       "en": "Lion"
     },
     "aliases": {
-      "pt": ["leão", "pata de leão"],
-      "en": ["lion paw", "he's british of course"]
+      "pt": [
+        "leão",
+        "pata de leão"
+      ],
+      "en": [
+        "lion paw",
+        "he's british of course"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -941,8 +1193,12 @@
       "en": "Legendary Moose"
     },
     "aliases": {
-      "pt": ["alce lendário"],
-      "en": ["legendary moose"]
+      "pt": [
+        "alce lendário"
+      ],
+      "en": [
+        "legendary moose"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -962,8 +1218,14 @@
       "en": "Legendary Giaguaro Panther"
     },
     "aliases": {
-      "pt": ["pantera lendária", "giaguaro"],
-      "en": ["giaguaro panther", "master hunter 10"]
+      "pt": [
+        "pantera lendária",
+        "giaguaro"
+      ],
+      "en": [
+        "giaguaro panther",
+        "master hunter 10"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -983,8 +1245,14 @@
       "en": "Legendary Pronghorn"
     },
     "aliases": {
-      "pt": ["antilocapra lendária", "antílope lendário"],
-      "en": ["legendary pronghorn", "legendary antelope"]
+      "pt": [
+        "antilocapra lendária",
+        "antílope lendário"
+      ],
+      "en": [
+        "legendary pronghorn",
+        "legendary antelope"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -1004,8 +1272,12 @@
       "en": "Legendary Bighorn Ram"
     },
     "aliases": {
-      "pt": ["carneiro lendário"],
-      "en": ["legendary bighorn ram"]
+      "pt": [
+        "carneiro lendário"
+      ],
+      "en": [
+        "legendary bighorn ram"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -1025,8 +1297,14 @@
       "en": "Legendary Tatanka Bison"
     },
     "aliases": {
-      "pt": ["bisão tatanka", "tatanka"],
-      "en": ["tatanka bison", "legendary tatanka"]
+      "pt": [
+        "bisão tatanka",
+        "tatanka"
+      ],
+      "en": [
+        "tatanka bison",
+        "legendary tatanka"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -1046,8 +1324,12 @@
       "en": "Legendary Wolf"
     },
     "aliases": {
-      "pt": ["lobo lendário"],
-      "en": ["legendary wolf"]
+      "pt": [
+        "lobo lendário"
+      ],
+      "en": [
+        "legendary wolf"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "part",
@@ -1063,8 +1345,15 @@
       "en": "Vintage Civil War Handcuffs"
     },
     "aliases": {
-      "pt": ["algemas", "guerra civil", "cartas de cigarro"],
-      "en": ["handcuffs", "cigarette cards"]
+      "pt": [
+        "algemas",
+        "guerra civil",
+        "cartas de cigarro"
+      ],
+      "en": [
+        "handcuffs",
+        "cigarette cards"
+      ]
     },
     "quality": "any",
     "deliveryType": "unique",
@@ -1080,8 +1369,14 @@
       "en": "Gold Jointed Bracelet"
     },
     "aliases": {
-      "pt": ["pulseira de ouro", "joia"],
-      "en": ["gold bracelet", "jewelry"]
+      "pt": [
+        "pulseira de ouro",
+        "joia"
+      ],
+      "en": [
+        "gold bracelet",
+        "jewelry"
+      ]
     },
     "quality": "any",
     "deliveryType": "unique",
@@ -1097,8 +1392,14 @@
       "en": "Quartz Chunk"
     },
     "aliases": {
-      "pt": ["quartzo", "ossos de dinossauro"],
-      "en": ["quartz", "dinosaur bones"]
+      "pt": [
+        "quartzo",
+        "ossos de dinossauro"
+      ],
+      "en": [
+        "quartz",
+        "dinosaur bones"
+      ]
     },
     "quality": "any",
     "deliveryType": "unique",
@@ -1114,8 +1415,14 @@
       "en": "Silver Chain Bracelet"
     },
     "aliases": {
-      "pt": ["pulseira de prata", "joia"],
-      "en": ["silver bracelet", "jewelry"]
+      "pt": [
+        "pulseira de prata",
+        "joia"
+      ],
+      "en": [
+        "silver bracelet",
+        "jewelry"
+      ]
     },
     "quality": "any",
     "deliveryType": "unique",
@@ -1131,8 +1438,14 @@
       "en": "Abalone Shell Fragment"
     },
     "aliases": {
-      "pt": ["concha de abalone", "abalone"],
-      "en": ["abalone shell", "rhodes house"]
+      "pt": [
+        "concha de abalone",
+        "abalone"
+      ],
+      "en": [
+        "abalone shell",
+        "rhodes house"
+      ]
     },
     "quality": "any",
     "deliveryType": "unique",
@@ -1148,8 +1461,14 @@
       "en": "Silver Earring"
     },
     "aliases": {
-      "pt": ["brinco prata", "joia"],
-      "en": ["silver earrings", "jewelry"]
+      "pt": [
+        "brinco prata",
+        "joia"
+      ],
+      "en": [
+        "silver earrings",
+        "jewelry"
+      ]
     },
     "quality": "any",
     "deliveryType": "unique",
@@ -1165,8 +1484,14 @@
       "en": "Cobalt Petrified Wood"
     },
     "aliases": {
-      "pt": ["madeira petrificada", "cobalto"],
-      "en": ["petrified wood", "cobalt"]
+      "pt": [
+        "madeira petrificada",
+        "cobalto"
+      ],
+      "en": [
+        "petrified wood",
+        "cobalt"
+      ]
     },
     "quality": "any",
     "deliveryType": "unique",
@@ -1182,8 +1507,14 @@
       "en": "Gold Earring"
     },
     "aliases": {
-      "pt": ["brinco ouro", "joia"],
-      "en": ["gold earrings", "jewelry"]
+      "pt": [
+        "brinco ouro",
+        "joia"
+      ],
+      "en": [
+        "gold earrings",
+        "jewelry"
+      ]
     },
     "quality": "any",
     "deliveryType": "unique",
@@ -1199,8 +1530,16 @@
       "en": "Old Brass Compass"
     },
     "aliases": {
-      "pt": ["bússola antiga", "francis sinclair", "entalhes em pedra"],
-      "en": ["brass compass", "rock carvings", "francis sinclair"]
+      "pt": [
+        "bússola antiga",
+        "francis sinclair",
+        "entalhes em pedra"
+      ],
+      "en": [
+        "brass compass",
+        "rock carvings",
+        "francis sinclair"
+      ]
     },
     "quality": "any",
     "deliveryType": "unique",
@@ -1216,12 +1555,20 @@
       "en": "Perfect Bear Pelt"
     },
     "animal": {
-      "pt": "Urso-Pardo",
+      "pt": "Urso-Cinzento",
       "en": "Grizzly Bear"
     },
     "aliases": {
-      "pt": ["urso pardo", "urso"],
-      "en": ["grizzly bear", "grizzly", "bear"]
+      "pt": [
+        "urso cinzento",
+        "urso pardo",
+        "urso"
+      ],
+      "en": [
+        "grizzly bear",
+        "grizzly",
+        "bear"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1234,7 +1581,7 @@
       "en": "Big Valley (west of Wallace Station) and Grizzlies East"
     },
     "notes": {
-      "pt": "Deve ser de Urso-Pardo (Grizzly). Peles de Urso-Negro contam como um material diferente no Armadilheiro.",
+      "pt": "Deve ser de Urso-Cinzento (Grizzly). Peles de Urso-Negro-Americano contam como um material diferente no Armadilheiro.",
       "en": "Must be from a Grizzly Bear. American Black Bear pelts count as a separate material at the Trapper."
     }
   },
@@ -1245,12 +1592,19 @@
       "en": "Perfect Bull Hide"
     },
     "animal": {
-      "pt": "Touro",
+      "pt": "Touro Angus / Touro Devon / Touro Hereford",
       "en": "Angus / Devon / Hereford Bull"
     },
     "aliases": {
-      "pt": ["touro", "gado"],
-      "en": ["bull", "angus bull", "hereford bull"]
+      "pt": [
+        "touro",
+        "gado"
+      ],
+      "en": [
+        "bull",
+        "angus bull",
+        "hereford bull"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1270,12 +1624,18 @@
       "en": "Perfect Ram Hide"
     },
     "animal": {
-      "pt": "Carneiro-Selvagem",
+      "pt": "Carneiro-Selvagem-da-Serra / Carneiro-Selvagem-da-Montanha",
       "en": "Sierra Nevada / Rocky Mountain Bighorn Ram"
     },
     "aliases": {
-      "pt": ["pele de carneiro", "carneiro selvagem"],
-      "en": ["bighorn ram hide", "ram pelt"]
+      "pt": [
+        "pele de carneiro",
+        "carneiro selvagem"
+      ],
+      "en": [
+        "bighorn ram hide",
+        "ram pelt"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1295,12 +1655,19 @@
       "en": "Perfect Moose Pelt"
     },
     "animal": {
-      "pt": "Alce",
+      "pt": "Alce-Ocidental",
       "en": "Western Moose"
     },
     "aliases": {
-      "pt": ["alce", "pele de alce"],
-      "en": ["moose", "bull moose", "cow moose"]
+      "pt": [
+        "alce",
+        "pele de alce"
+      ],
+      "en": [
+        "moose",
+        "bull moose",
+        "cow moose"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1320,12 +1687,18 @@
       "en": "Perfect Gila Monster Skin"
     },
     "animal": {
-      "pt": "Monstro-de-Gila",
+      "pt": "Monstro-de-Gila-Listrado",
       "en": "Banded Gila Monster"
     },
     "aliases": {
-      "pt": ["monstro de gila", "lagarto do deserto"],
-      "en": ["gila monster", "banded gila monster"]
+      "pt": [
+        "monstro de gila",
+        "lagarto do deserto"
+      ],
+      "en": [
+        "gila monster",
+        "banded gila monster"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1345,12 +1718,18 @@
       "en": "Pheasant Feather"
     },
     "animal": {
-      "pt": "Faisão",
+      "pt": "Faisão-Comum / Faisão-Chinês",
       "en": "Ring-Necked / Chinese Ring-Necked Pheasant"
     },
     "aliases": {
-      "pt": ["faisão", "pena"],
-      "en": ["pheasant", "feather"]
+      "pt": [
+        "faisão",
+        "pena"
+      ],
+      "en": [
+        "pheasant",
+        "feather"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -1370,12 +1749,21 @@
       "en": "Eagle Feather"
     },
     "animal": {
-      "pt": "Águia-Careca / Águia-Dourada",
+      "pt": "Águia-Careca / Águia-Real",
       "en": "Bald Eagle / Golden Eagle"
     },
     "aliases": {
-      "pt": ["águia", "pena de águia"],
-      "en": ["bald eagle", "golden eagle", "eagle"]
+      "pt": [
+        "águia",
+        "águia careca",
+        "águia real",
+        "pena de águia"
+      ],
+      "en": [
+        "bald eagle",
+        "golden eagle",
+        "eagle"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -1395,12 +1783,20 @@
       "en": "Legendary Bear Pelt"
     },
     "animal": {
-      "pt": "Urso Pardo Lendário Bharati",
+      "pt": "Urso-Cinzento Lendário Bharati",
       "en": "Legendary Bharati Grizzly Bear"
     },
     "aliases": {
-      "pt": ["urso lendário", "bharati"],
-      "en": ["legendary grizzly", "bharati bear"]
+      "pt": [
+        "urso lendário",
+        "urso cinzento lendário",
+        "urso pardo lendário",
+        "bharati"
+      ],
+      "en": [
+        "legendary grizzly",
+        "bharati bear"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1424,8 +1820,12 @@
       "en": "Legendary Bighorn Ram"
     },
     "aliases": {
-      "pt": ["carneiro lendário"],
-      "en": ["legendary bighorn ram"]
+      "pt": [
+        "carneiro lendário"
+      ],
+      "en": [
+        "legendary bighorn ram"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1449,8 +1849,14 @@
       "en": "Legendary White Bison"
     },
     "aliases": {
-      "pt": ["bisão branco", "bisão fantasma"],
-      "en": ["white bison", "ghost bison"]
+      "pt": [
+        "bisão branco",
+        "bisão fantasma"
+      ],
+      "en": [
+        "white bison",
+        "ghost bison"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1474,8 +1880,12 @@
       "en": "Legendary Beaver"
     },
     "aliases": {
-      "pt": ["castor lendário"],
-      "en": ["legendary beaver"]
+      "pt": [
+        "castor lendário"
+      ],
+      "en": [
+        "legendary beaver"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1499,8 +1909,12 @@
       "en": "Legendary Boar"
     },
     "aliases": {
-      "pt": ["javali lendário"],
-      "en": ["legendary boar"]
+      "pt": [
+        "javali lendário"
+      ],
+      "en": [
+        "legendary boar"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1520,8 +1934,13 @@
       "en": "Legendary Bullgator"
     },
     "aliases": {
-      "pt": ["jacaré lendário"],
-      "en": ["bullgator", "legendary alligator"]
+      "pt": [
+        "jacaré lendário"
+      ],
+      "en": [
+        "bullgator",
+        "legendary alligator"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1545,8 +1964,14 @@
       "en": "Legendary Giaguaro Panther"
     },
     "aliases": {
-      "pt": ["pantera lendária", "giaguaro"],
-      "en": ["giaguaro panther", "legendary panther"]
+      "pt": [
+        "pantera lendária",
+        "giaguaro"
+      ],
+      "en": [
+        "giaguaro panther",
+        "legendary panther"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1566,12 +1991,19 @@
       "en": "Perfect Armadillo Skin"
     },
     "animal": {
-      "pt": "Tatu-de-Nove-Bandas",
+      "pt": "Tatuetê",
       "en": "Nine-Banded Armadillo"
     },
     "aliases": {
-      "pt": ["tatu", "tatu-galinha"],
-      "en": ["armadillo", "nine-banded armadillo"]
+      "pt": [
+        "tatuetê",
+        "tatu",
+        "tatu-galinha"
+      ],
+      "en": [
+        "armadillo",
+        "nine-banded armadillo"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1595,8 +2027,14 @@
       "en": "American Black Bear"
     },
     "aliases": {
-      "pt": ["urso negro", "urso preto"],
-      "en": ["black bear", "american black bear"]
+      "pt": [
+        "urso negro",
+        "urso preto"
+      ],
+      "en": [
+        "black bear",
+        "american black bear"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1609,23 +2047,33 @@
       "en": "Big Valley (west of Wallace Station), Roanoke Ridge, and Bayou Nwa"
     },
     "notes": {
-      "pt": "Exclusivo de Urso-Negro. Peles de Urso-Pardo (Grizzly) contam como outro material no Armadilheiro.",
+      "pt": "Exclusivo de Urso-Negro-Americano. Peles de Urso-Cinzento (Grizzly) contam como outro material no Armadilheiro.",
       "en": "Must be from an American Black Bear. Grizzly Bear pelts count as a separate material at the Trapper."
     }
   },
   {
     "id": "perfect-collared-peccary-pig-pelt",
     "name": {
-      "pt": "Pele Perfeita de Cateto",
+      "pt": "Pele Perfeita de Caititu",
       "en": "Perfect Collared Peccary Pig Pelt"
     },
     "animal": {
-      "pt": "Cateto",
+      "pt": "Caititu",
       "en": "Collared Peccary Pig"
     },
     "aliases": {
-      "pt": ["cateto", "porco-do-mato", "queixada", "javelina"],
-      "en": ["collared peccary", "peccary pig", "javelina"]
+      "pt": [
+        "caititu",
+        "cateto",
+        "porco-do-mato",
+        "queixada",
+        "javelina"
+      ],
+      "en": [
+        "collared peccary",
+        "peccary pig",
+        "javelina"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1645,12 +2093,16 @@
       "en": "Perfect Coyote Pelt"
     },
     "animal": {
-      "pt": "Coiote-da-Califórnia",
+      "pt": "Coiote-do-Vale-da-Califórnia",
       "en": "California Valley Coyote"
     },
     "aliases": {
-      "pt": ["coiote"],
-      "en": ["coyote"]
+      "pt": [
+        "coiote"
+      ],
+      "en": [
+        "coyote"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1666,16 +2118,25 @@
   {
     "id": "perfect-opossum-pelt",
     "name": {
-      "pt": "Pele Perfeita de Gambá",
+      "pt": "Pele Perfeita de Gambá-Saruê",
       "en": "Perfect Opossum Pelt"
     },
     "animal": {
-      "pt": "Gambá-da-Virgínia",
+      "pt": "Gambá-Saruê-da-Virgínia",
       "en": "Virginia Opossum"
     },
     "aliases": {
-      "pt": ["gambá", "gambá da virgínia"],
-      "en": ["opossum", "possum", "virginia opossum"]
+      "pt": [
+        "gambá-saruê",
+        "gambá",
+        "gambá da virgínia",
+        "saruê"
+      ],
+      "en": [
+        "opossum",
+        "possum",
+        "virginia opossum"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1695,12 +2156,19 @@
       "en": "Perfect Pig Hide"
     },
     "animal": {
-      "pt": "Porco Doméstico",
+      "pt": "Porco Berkshire / Grande Porco da China / Porco Old Spot",
       "en": "Berkshire / Big China / Old Spot Pig"
     },
     "aliases": {
-      "pt": ["porco", "porco doméstico"],
-      "en": ["pig", "berkshire pig", "domestic pig"]
+      "pt": [
+        "porco",
+        "porco doméstico"
+      ],
+      "en": [
+        "pig",
+        "berkshire pig",
+        "domestic pig"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1720,12 +2188,19 @@
       "en": "Perfect Rat Pelt"
     },
     "animal": {
-      "pt": "Rato",
+      "pt": "Rato-Castanho / Rato-Preto",
       "en": "Brown Rat / Black Rat"
     },
     "aliases": {
-      "pt": ["rato", "ratazana"],
-      "en": ["rat", "brown rat", "black rat"]
+      "pt": [
+        "rato",
+        "ratazana"
+      ],
+      "en": [
+        "rat",
+        "brown rat",
+        "black rat"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1745,12 +2220,18 @@
       "en": "Perfect Sheep Hide"
     },
     "animal": {
-      "pt": "Ovelha Merino",
+      "pt": "Ovelha-Merino",
       "en": "Merino Sheep"
     },
     "aliases": {
-      "pt": ["ovelha", "carneiro doméstico"],
-      "en": ["sheep", "merino sheep"]
+      "pt": [
+        "ovelha",
+        "carneiro doméstico"
+      ],
+      "en": [
+        "sheep",
+        "merino sheep"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1766,16 +2247,24 @@
   {
     "id": "perfect-skunk-pelt",
     "name": {
-      "pt": "Pele Perfeita de Cangambá",
+      "pt": "Pele Perfeita de Gambá-Listrado",
       "en": "Perfect Skunk Pelt"
     },
     "animal": {
-      "pt": "Cangambá-Listrado",
+      "pt": "Gambá-Listrado",
       "en": "Striped Skunk"
     },
     "aliases": {
-      "pt": ["cangambá", "doninha fedorenta", "zorrilho"],
-      "en": ["skunk", "striped skunk"]
+      "pt": [
+        "gambá-listrado",
+        "cangambá",
+        "doninha fedorenta",
+        "zorrilho"
+      ],
+      "en": [
+        "skunk",
+        "striped skunk"
+      ]
     },
     "quality": "perfect",
     "deliveryType": "pelt",
@@ -1791,16 +2280,23 @@
   {
     "id": "legendary-buck-pelt",
     "name": {
-      "pt": "Pele de Gamo Lendário",
+      "pt": "Pele de Cariacu Lendário",
       "en": "Legendary Buck Pelt"
     },
     "animal": {
-      "pt": "Gamo Lendário",
+      "pt": "Cariacu Lendário",
       "en": "Legendary Buck"
     },
     "aliases": {
-      "pt": ["gamo lendário", "cervo lendário"],
-      "en": ["legendary buck", "legendary stag"]
+      "pt": [
+        "cariacu lendário",
+        "gamo lendário",
+        "veado lendário"
+      ],
+      "en": [
+        "legendary buck",
+        "legendary stag"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1824,8 +2320,12 @@
       "en": "Legendary Fox"
     },
     "aliases": {
-      "pt": ["raposa lendária"],
-      "en": ["legendary fox"]
+      "pt": [
+        "raposa lendária"
+      ],
+      "en": [
+        "legendary fox"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1849,8 +2349,14 @@
       "en": "Legendary Tatanka Bison"
     },
     "aliases": {
-      "pt": ["bisão tatanka", "tatanka"],
-      "en": ["tatanka bison", "legendary tatanka"]
+      "pt": [
+        "bisão tatanka",
+        "tatanka"
+      ],
+      "en": [
+        "tatanka bison",
+        "legendary tatanka"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1874,8 +2380,14 @@
       "en": "Legendary Cougar"
     },
     "aliases": {
-      "pt": ["suçuarana lendária", "puma lendário"],
-      "en": ["legendary cougar", "legendary puma"]
+      "pt": [
+        "suçuarana lendária",
+        "puma lendário"
+      ],
+      "en": [
+        "legendary cougar",
+        "legendary puma"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1899,8 +2411,12 @@
       "en": "Legendary Wolf"
     },
     "aliases": {
-      "pt": ["lobo lendário"],
-      "en": ["legendary wolf"]
+      "pt": [
+        "lobo lendário"
+      ],
+      "en": [
+        "legendary wolf"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1924,8 +2440,12 @@
       "en": "Legendary Coyote"
     },
     "aliases": {
-      "pt": ["coiote lendário"],
-      "en": ["legendary coyote"]
+      "pt": [
+        "coiote lendário"
+      ],
+      "en": [
+        "legendary coyote"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1949,8 +2469,14 @@
       "en": "Legendary Pronghorn"
     },
     "aliases": {
-      "pt": ["antilocapra lendária", "antílope lendário"],
-      "en": ["legendary pronghorn", "legendary antelope"]
+      "pt": [
+        "antilocapra lendária",
+        "antílope lendário"
+      ],
+      "en": [
+        "legendary pronghorn",
+        "legendary antelope"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1974,8 +2500,12 @@
       "en": "Legendary Moose"
     },
     "aliases": {
-      "pt": ["alce lendário"],
-      "en": ["legendary moose"]
+      "pt": [
+        "alce lendário"
+      ],
+      "en": [
+        "legendary moose"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -1999,8 +2529,12 @@
       "en": "Legendary Elk"
     },
     "aliases": {
-      "pt": ["uapiti lendário"],
-      "en": ["legendary elk"]
+      "pt": [
+        "uapiti lendário"
+      ],
+      "en": [
+        "legendary elk"
+      ]
     },
     "quality": "legendary",
     "deliveryType": "pelt",
@@ -2024,8 +2558,14 @@
       "en": "Blue Jay"
     },
     "aliases": {
-      "pt": ["gaio azul", "pássaro azul"],
-      "en": ["blue jay", "jay feather"]
+      "pt": [
+        "gaio azul",
+        "pássaro azul"
+      ],
+      "en": [
+        "blue jay",
+        "jay feather"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2041,16 +2581,22 @@
   {
     "id": "cardinal-feather",
     "name": {
-      "pt": "Pena de Cardeal",
+      "pt": "Pena de Cardinal",
       "en": "Cardinal Feather"
     },
     "animal": {
-      "pt": "Cardeal",
+      "pt": "Cardinal-do-Norte",
       "en": "Cardinal"
     },
     "aliases": {
-      "pt": ["cardeal", "pássaro vermelho"],
-      "en": ["cardinal"]
+      "pt": [
+        "cardinal",
+        "cardeal",
+        "pássaro vermelho"
+      ],
+      "en": [
+        "cardinal"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2066,16 +2612,23 @@
   {
     "id": "cedar-waxwing-feather",
     "name": {
-      "pt": "Pena de Picoteiro-de-Cedro",
+      "pt": "Pena de Picoteiro",
       "en": "Cedar Waxwing Feather"
     },
     "animal": {
-      "pt": "Picoteiro-de-Cedro",
+      "pt": "Picoteiro-Americano",
       "en": "Cedar Waxwing"
     },
     "aliases": {
-      "pt": ["picoteiro", "picoteiro de cedro"],
-      "en": ["cedar waxwing", "waxwing"]
+      "pt": [
+        "picoteiro",
+        "picoteiro americano",
+        "picoteiro de cedro"
+      ],
+      "en": [
+        "cedar waxwing",
+        "waxwing"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2095,12 +2648,17 @@
       "en": "Chicken Feather"
     },
     "animal": {
-      "pt": "Galinha",
-      "en": "Chicken"
+      "pt": "Galinha-Dominicana / Java-Negra / Galinha-Legorne",
+      "en": "Dominique / Java / Leghorn Chicken"
     },
     "aliases": {
-      "pt": ["galinha"],
-      "en": ["chicken", "hen"]
+      "pt": [
+        "galinha"
+      ],
+      "en": [
+        "chicken",
+        "hen"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2124,8 +2682,13 @@
       "en": "Californian Condor"
     },
     "aliases": {
-      "pt": ["condor"],
-      "en": ["condor", "californian condor"]
+      "pt": [
+        "condor"
+      ],
+      "en": [
+        "condor",
+        "californian condor"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2141,7 +2704,7 @@
   {
     "id": "crow-feather",
     "name": {
-      "pt": "Pena de Corvo-Americano",
+      "pt": "Pena de Corvo",
       "en": "Crow Feather"
     },
     "animal": {
@@ -2149,8 +2712,14 @@
       "en": "American Crow"
     },
     "aliases": {
-      "pt": ["corvo americano", "gralha"],
-      "en": ["american crow", "crow"]
+      "pt": [
+        "corvo americano",
+        "gralha"
+      ],
+      "en": [
+        "american crow",
+        "crow"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2170,12 +2739,19 @@
       "en": "Duck Feather"
     },
     "animal": {
-      "pt": "Pato",
+      "pt": "Pato-Real / Pato-de-Pequim",
       "en": "Mallard / Pekin Duck"
     },
     "aliases": {
-      "pt": ["pato", "marreco"],
-      "en": ["duck", "mallard", "pekin duck"]
+      "pt": [
+        "pato",
+        "marreco"
+      ],
+      "en": [
+        "duck",
+        "mallard",
+        "pekin duck"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2199,8 +2775,13 @@
       "en": "Canada Goose"
     },
     "aliases": {
-      "pt": ["ganso"],
-      "en": ["goose", "canada goose"]
+      "pt": [
+        "ganso"
+      ],
+      "en": [
+        "goose",
+        "canada goose"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2216,16 +2797,22 @@
   {
     "id": "hawk-feather",
     "name": {
-      "pt": "Pena de Falcão",
+      "pt": "Pena de Gavião",
       "en": "Hawk Feather"
     },
     "animal": {
-      "pt": "Falcão",
+      "pt": "Gavião-Ferrugem / Gavião-de-Cauda-Vermelha / Gavião-Patudo",
       "en": "Ferruginous / Red-Tailed / Rough-Legged Hawk"
     },
     "aliases": {
-      "pt": ["falcão", "gavião"],
-      "en": ["hawk", "red-tailed hawk"]
+      "pt": [
+        "gavião",
+        "falcão"
+      ],
+      "en": [
+        "hawk",
+        "red-tailed hawk"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2245,12 +2832,18 @@
       "en": "Loon Feather"
     },
     "animal": {
-      "pt": "Mobelha",
+      "pt": "Mobelha-Grande / Mobelha-do-Pacífico / Mobelha-de-Bico-Amarelo",
       "en": "Common / Western / Yellow-Billed Loon"
     },
     "aliases": {
-      "pt": ["mobelha", "mergulhão"],
-      "en": ["loon", "common loon"]
+      "pt": [
+        "mobelha",
+        "mergulhão"
+      ],
+      "en": [
+        "loon",
+        "common loon"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2270,12 +2863,19 @@
       "en": "Oriole Feather"
     },
     "animal": {
-      "pt": "Corrupião",
+      "pt": "Corrupião-de-Baltimore / Corrupião-de-Capuz",
       "en": "Baltimore / Hooded Oriole"
     },
     "aliases": {
-      "pt": ["corrupião", "oriole"],
-      "en": ["oriole", "baltimore oriole", "hooded oriole"]
+      "pt": [
+        "corrupião",
+        "oriole"
+      ],
+      "en": [
+        "oriole",
+        "baltimore oriole",
+        "hooded oriole"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2295,12 +2895,19 @@
       "en": "Owl Feather"
     },
     "animal": {
-      "pt": "Coruja",
+      "pt": "Mocho-Orelhudo / Corujão-Orelhudo",
       "en": "Californian / Coastal / Great Horned Owl"
     },
     "aliases": {
-      "pt": ["coruja"],
-      "en": ["owl", "horned owl"]
+      "pt": [
+        "coruja",
+        "mocho",
+        "corujão"
+      ],
+      "en": [
+        "owl",
+        "horned owl"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2320,12 +2927,18 @@
       "en": "Pigeon Feather"
     },
     "animal": {
-      "pt": "Pombo",
+      "pt": "Pomba-de-Coleira-Branca / Pombo-das-Rochas",
       "en": "Band-Tailed / Rock Pigeon"
     },
     "aliases": {
-      "pt": ["pombo", "pomba"],
-      "en": ["pigeon", "rock pigeon"]
+      "pt": [
+        "pombo",
+        "pomba"
+      ],
+      "en": [
+        "pigeon",
+        "rock pigeon"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2349,8 +2962,13 @@
       "en": "California Quail"
     },
     "aliases": {
-      "pt": ["codorna"],
-      "en": ["quail", "california quail"]
+      "pt": [
+        "codorna"
+      ],
+      "en": [
+        "quail",
+        "california quail"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2366,16 +2984,23 @@
   {
     "id": "raven-feather",
     "name": {
-      "pt": "Pena de Corvo-Comum",
+      "pt": "Pena de Gralha",
       "en": "Raven Feather"
     },
     "animal": {
-      "pt": "Corvo-Comum",
+      "pt": "Gralha-Comum",
       "en": "Western Raven"
     },
     "aliases": {
-      "pt": ["corvo", "corvo comum"],
-      "en": ["raven", "western raven"]
+      "pt": [
+        "gralha",
+        "gralha comum",
+        "corvo comum"
+      ],
+      "en": [
+        "raven",
+        "western raven"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2391,16 +3016,24 @@
   {
     "id": "robin-feather",
     "name": {
-      "pt": "Pena de Tordo-Americano",
+      "pt": "Pena de Tordo",
       "en": "Robin Feather"
     },
     "animal": {
-      "pt": "Tordo-Americano",
+      "pt": "Tordo-Norte-Americano",
       "en": "American Robin"
     },
     "aliases": {
-      "pt": ["tordo", "pisco", "robin"],
-      "en": ["robin", "american robin"]
+      "pt": [
+        "tordo",
+        "tordo norte americano",
+        "pisco",
+        "robin"
+      ],
+      "en": [
+        "robin",
+        "american robin"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2420,12 +3053,16 @@
       "en": "Rooster Feather"
     },
     "animal": {
-      "pt": "Galo",
+      "pt": "Galo-Dominicano / Java-Negra Macho / Galo-Legorne",
       "en": "Dominique / Java / Leghorn Rooster"
     },
     "aliases": {
-      "pt": ["galo"],
-      "en": ["rooster"]
+      "pt": [
+        "galo"
+      ],
+      "en": [
+        "rooster"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2445,12 +3082,17 @@
       "en": "Seagull Feather"
     },
     "animal": {
-      "pt": "Gaivota",
+      "pt": "Gaivota-Prateada / Gaivota-Alegre / Gaivota-de-Delaware",
       "en": "Herring / Laughing / Ring-Billed Gull"
     },
     "aliases": {
-      "pt": ["gaivota"],
-      "en": ["seagull", "gull"]
+      "pt": [
+        "gaivota"
+      ],
+      "en": [
+        "seagull",
+        "gull"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2466,16 +3108,23 @@
   {
     "id": "songbird-feather",
     "name": {
-      "pt": "Pena de Pássaro Canoro",
+      "pt": "Pena de Ave-Canora",
       "en": "Songbird Feather"
     },
     "animal": {
-      "pt": "Pássaro Canoro",
+      "pt": "Ave-Canora-Escarlate / Ave-Canora-Ocidental",
       "en": "Scarlet / Western Tanager Songbird"
     },
     "aliases": {
-      "pt": ["pássaro canoro", "sanhaço"],
-      "en": ["songbird", "tanager"]
+      "pt": [
+        "ave canora",
+        "pássaro canoro",
+        "sanhaço"
+      ],
+      "en": [
+        "songbird",
+        "tanager"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2495,12 +3144,16 @@
       "en": "Sparrow Feather"
     },
     "animal": {
-      "pt": "Pardal",
+      "pt": "Pardal-Montês / Pardal-Americano / Pardal-Coroa-Dourada",
       "en": "American Tree / Eurasian Tree / Golden-Crowned Sparrow"
     },
     "aliases": {
-      "pt": ["pardal"],
-      "en": ["sparrow"]
+      "pt": [
+        "pardal"
+      ],
+      "en": [
+        "sparrow"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2520,12 +3173,18 @@
       "en": "Turkey Feather"
     },
     "animal": {
-      "pt": "Peru-Selvagem",
+      "pt": "Peru-Selvagem-Oriental / Peru-Selvagem-do-Rio-Grande",
       "en": "Eastern / Rio Grande Wild Turkey"
     },
     "aliases": {
-      "pt": ["peru", "peru selvagem"],
-      "en": ["turkey", "wild turkey"]
+      "pt": [
+        "peru",
+        "peru selvagem"
+      ],
+      "en": [
+        "turkey",
+        "wild turkey"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2545,12 +3204,18 @@
       "en": "Vulture Feather"
     },
     "animal": {
-      "pt": "Abutre",
+      "pt": "Abutre-Careca-Oriental / Abutre-Careca-Ocidental",
       "en": "Eastern / Western Turkey Vulture"
     },
     "aliases": {
-      "pt": ["abutre", "urubu"],
-      "en": ["vulture", "turkey vulture"]
+      "pt": [
+        "abutre",
+        "urubu"
+      ],
+      "en": [
+        "vulture",
+        "turkey vulture"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",
@@ -2570,12 +3235,18 @@
       "en": "Woodpecker Feather"
     },
     "animal": {
-      "pt": "Pica-Pau",
+      "pt": "Pica-Pau-de-Barriga-Vermelha / Pica-Pau-Norte-Americano",
       "en": "Pileated / Red-Bellied Woodpecker"
     },
     "aliases": {
-      "pt": ["pica-pau", "pica pau"],
-      "en": ["woodpecker", "pileated woodpecker"]
+      "pt": [
+        "pica-pau",
+        "pica pau"
+      ],
+      "en": [
+        "woodpecker",
+        "pileated woodpecker"
+      ]
     },
     "quality": "any",
     "deliveryType": "part",

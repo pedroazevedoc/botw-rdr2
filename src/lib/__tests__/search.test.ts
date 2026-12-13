@@ -82,7 +82,24 @@ describe("bilingual cross-language search (Fuse.js)", () => {
     const deerMatches = searchMaterialIds(materialIndex, "veado");
     assert.deepEqual(
       deerMatches,
-      new Set(["perfect-deer-pelt", "perfect-buck-pelt"])
+      new Set([
+        "perfect-deer-pelt",
+        "perfect-buck-pelt",
+        "buck-antler",
+        "legendary-buck-antler",
+        "legendary-buck-pelt",
+      ])
+    );
+
+    const buckMatches = searchMaterialIds(materialIndex, "cariacu");
+    assert.deepEqual(
+      buckMatches,
+      new Set([
+        "perfect-buck-pelt",
+        "buck-antler",
+        "legendary-buck-antler",
+        "legendary-buck-pelt",
+      ])
     );
 
     const rabbitMatches = searchMaterialIds(materialIndex, "coelho");
