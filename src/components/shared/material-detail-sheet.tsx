@@ -1,8 +1,18 @@
 "use client";
 
 import { useMemo } from "react";
-import { Compass, Crosshair, MapPin, Minus, PawPrint, Plus } from "lucide-react";
+import {
+  Compass,
+  Crosshair,
+  ExternalLink,
+  Flag,
+  MapPin,
+  Minus,
+  PawPrint,
+  Plus,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { buildMaterialIssueUrl } from "@/config/site";
 import { MATERIALS_BY_ID, RECIPES } from "@/lib/game-data";
 import { useProgressStore } from "@/store/use-progress-store";
 import type { Locale, MaterialId, Recipe, VendorId } from "@/types/game";
@@ -205,10 +215,10 @@ export function MaterialDetailSheet({
 
                 {Array.from(pendingByVendor.entries()).map(
                   ([vendorId, entries]) => {
-                    const requiredTotal = entries.reduce(
-                      (sum, item) => sum + item.quantity,
-                      0
-                    );
+                    const requiredTotal =
+                      material.quality === "legendary"
+                        ? Math.max(...entries.map((item) => item.quantity))
+                        : entries.reduce((sum, item) => sum + item.quantity, 0);
                     const delivered =
                       materialProgress?.deliveredByVendor?.[vendorId] ?? 0;
 
@@ -269,6 +279,31 @@ export function MaterialDetailSheet({
                   </div>
                 )}
               </section>
+
+              <Separator />
+
+              <div className="flex justify-end">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  nativeButton={false}
+                  render={
+                    <a
+                      href={buildMaterialIssueUrl(
+                        material.id,
+                        material.name[locale],
+                        locale
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />
+                  }
+                >
+                  <Flag data-icon="inline-start" aria-hidden="true" />
+                  <span>{tSheet("reportError")}</span>
+                  <ExternalLink data-icon="inline-end" aria-hidden="true" />
+                </Button>
+              </div>
             </div>
           </>
         )}
