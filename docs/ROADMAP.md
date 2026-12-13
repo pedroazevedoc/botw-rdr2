@@ -168,22 +168,22 @@ Checklist detalhado e executável derivado de [docs/PRD.md](./PRD.md) e alinhado
 ## Fase 6 — Identidade Visual, SEO & Feedback
 
 ### 6.1. Identidade Visual e Rodapé Legal
-- [ ] Criar logotipo em SVG (`src/app/icon.svg`) alinhado à identidade visual *Wheeler, Rawson & Co.*
-- [ ] Criar imagem de compartilhamento social (`opengraph-image.png` ou rota `opengraph-image`) para pré-visualização em redes sociais e mensageiros
-- [ ] Atualizar `SiteFooter` com aviso legal *fan-made* (sem vínculo com a Rockstar Games) e créditos/copyright com link para GitHub ou portfólio do autor (via `next-intl`)
+- [x] Criar logotipo em SVG (`src/app/icon.svg`) alinhado à identidade visual *Wheeler, Rawson & Co.*
+- [x] Criar imagem de compartilhamento social (`opengraph-image.png` ou rota `opengraph-image`) para pré-visualização em redes sociais e mensageiros
+- [x] Atualizar `SiteFooter` com aviso legal *fan-made* (sem vínculo com a Rockstar Games) e créditos/copyright com link para GitHub ou portfólio do autor (via `next-intl`)
 
 ### 6.2. SEO Técnico no App Router
-- [ ] Implementar `generateMetadata` bilíngue (`pt-BR` / `en`) nas rotas de `[locale]` com `alternates` (`canonical` e `languages`), Open Graph e Twitter Cards
-- [ ] Criar `src/app/sitemap.ts` listando todas as rotas públicas em `pt` e `en`
-- [ ] Criar `src/app/robots.ts` definindo diretivas de rastreamento e URL do sitemap
+- [x] Implementar `generateMetadata` bilíngue (`pt-BR` / `en`) nas rotas de `[locale]` com `alternates` (`canonical` e `languages`), Open Graph e Twitter Cards
+- [x] Criar `src/app/sitemap.ts` listando todas as rotas públicas em `pt` e `en`
+- [x] Criar `src/app/robots.ts` definindo diretivas de rastreamento e URL do sitemap
 
 ### 6.3. Canal de Feedback Discreto
-- [ ] Adicionar link discreto de feedback no rodapé/cabeçalho (`footer.feedback`) direcionando para o canal de reporte escolhido (ex.: GitHub Issues ou formulário)
-- [ ] Adicionar botão discreto *"Reportar erro neste item"* no `MaterialDetailSheet` com contexto pré-preenchido do material (`id` e nome) para facilitar correções na base
+- [x] Adicionar link discreto de feedback no rodapé/cabeçalho (`footer.feedback`) direcionando para o canal de reporte escolhido (ex.: GitHub Issues ou formulário)
+- [x] Adicionar botão discreto *"Reportar erro neste item"* no `MaterialDetailSheet` com contexto pré-preenchido do material (`id` e nome) para facilitar correções na base
 
 ### 6.4. Critérios de Aceite da Fase 6
-- [ ] Metadados bilíngues, `icon.svg`, imagem Open Graph, `sitemap.xml` e `robots.txt` validados no build de produção
-- [ ] Rodapé legal e fluxo de feedback funcionando em `pt`/`en` e nos temas Claro/Escuro sem poluir a interface
+- [x] Metadados bilíngues, `icon.svg`, imagem Open Graph, `sitemap.xml` e `robots.txt` validados no build de produção
+- [x] Rodapé legal e fluxo de feedback funcionando em `pt`/`en` e nos temas Claro/Escuro sem poluir a interface
 
 ---
 
@@ -216,7 +216,7 @@ Checklist detalhado e executável derivado de [docs/PRD.md](./PRD.md) e alinhado
 
 ### 8.2. Evoluções Opcionais
 - [ ] Adicionar fotos próprias otimizadas (`.webp`) dos animais no `MaterialDetailSheet` com carregamento sob demanda e fallback limpo
-- [ ] Configurar suporte a PWA (`src/app/manifest.ts` e ícones) para instalação rápida no celular
+- [x] Configurar suporte a PWA (`src/app/manifest.ts` e ícones) para instalação rápida no celular
 - [ ] Avaliar e planejar novos módulos de progresso do Modo História (ex.: desafios, colecionáveis ou sincronização opcional em nuvem)
 
 ### 8.3. Critérios de Aceite da Fase 8
