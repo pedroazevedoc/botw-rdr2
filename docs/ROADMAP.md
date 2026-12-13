@@ -199,11 +199,11 @@ Checklist detalhado e executável derivado de [docs/PRD.md](./PRD.md) e alinhado
 - [ ] Atualizar `NEXT_PUBLIC_SITE_URL` para o domínio final e validar URLs canônicas, redirecionamentos e pré-visualização Open Graph
 
 ### 7.3. Apoio Voluntário Comunitário
-- [ ] Adicionar botão discreto de apoio voluntário (**Buy Me a Coffee**) no rodapé/seção sobre usando `footer.support`, sem interferir na usabilidade das telas principais
+- [x] Adicionar botão discreto de apoio voluntário (**Buy Me a Coffee**) no rodapé/seção sobre usando `footer.support`, sem interferir na usabilidade das telas principais
 
 ### 7.4. Critérios de Aceite da Fase 7
 - [ ] Site acessível no domínio próprio via HTTPS, indexado no Google Search Console e sem erros no console do navegador
-- [ ] Link de apoio voluntário traduzido (`pt`/`en`) e legível em ambos os temas
+- [x] Link de apoio voluntário traduzido (`pt`/`en`) e legível em ambos os temas
 
 ---
 
