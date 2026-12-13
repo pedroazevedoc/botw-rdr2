@@ -138,30 +138,30 @@ Checklist detalhado e executável derivado de [docs/PRD.md](./PRD.md) e alinhado
 ## Fase 5 — Validação de Dados & Conteúdo Explicativo
 
 ### 5.1. Script de Validação da Base de Dados (`scripts/validate-data.ts`)
-- [ ] Criar script CLI `scripts/validate-data.ts` (e comando `npm run validate:data` no `package.json`) reutilizando a função pura `validateGameData` de `src/lib/validate-game-data.ts`
-- [ ] Garantir checagem de IDs únicos em `kebab-case`, integridade referencial de `materialId` e `prerequisiteRecipeIds` entre `recipes.json` e `materials.json`, e preenchimento obrigatório de `{ pt, en }`
-- [ ] Adicionar checagens extras de higiene de dados (ex.: materiais órfãos sem uso em nenhuma receita e nomes duplicados por idioma)
+- [x] Criar script CLI `scripts/validate-data.ts` (e comando `npm run validate:data` no `package.json`) reutilizando a função pura `validateGameData` de `src/lib/validate-game-data.ts`
+- [x] Garantir checagem de IDs únicos em `kebab-case`, integridade referencial de `materialId` e `prerequisiteRecipeIds` entre `recipes.json` e `materials.json`, e preenchimento obrigatório de `{ pt, en }`
+- [x] Adicionar checagens extras de higiene de dados (ex.: materiais órfãos sem uso em nenhuma receita e nomes duplicados por idioma)
 
 ### 5.2. Auditoria Completa de Materiais, Receitas e Traduções
-- [ ] Revisar e validar todos os materiais, receitas, quantidades, pré-requisitos e traduções (`pt`/`en`) do **Pearson** (Bolsas e Melhorias do Acampamento)
-- [ ] Revisar e validar todos os materiais, receitas, categorias, `outfitSet`, preços e traduções (`pt`/`en`) do **Armadilheiro (Trapper)**
-- [ ] Revisar e validar todos os materiais lendários/únicos, receitas, preços e traduções (`pt`/`en`) do **Receptador (Fence)**
-- [ ] Validar 100% da base com `npm run validate:data` e `npm test`
+- [x] Revisar e validar todos os materiais, receitas, quantidades, pré-requisitos e traduções (`pt`/`en`) do **Pearson** (Bolsas e Melhorias do Acampamento)
+- [x] Revisar e validar todos os materiais, receitas, categorias, `outfitSet`, preços e traduções (`pt`/`en`) do **Armadilheiro (Trapper)**
+- [x] Revisar e validar todos os materiais lendários/únicos, receitas, preços e traduções (`pt`/`en`) do **Receptador (Fence)**
+- [x] Validar 100% da base com `npm run validate:data` e `npm test`
 
 ### 5.3. Banner Introdutório Recolhível (`IntroBanner`)
-- [ ] Criar componente cliente `IntroBanner` na página inicial usando as traduções de `home.intro` (`next-intl`, zero texto hardcoded)
-- [ ] Apresentar objetivo do site, foco no Modo História de RDR2, resumo dos 3 status de caça (`Falta caçar` → `No cavalo` → `Entregue`) e nota de salvamento local/backup
-- [ ] Persistir preferência de ocultar/exibir o banner no `localStorage` com hidratação segura (sem mismatch no SSR) e botão discreto para reabrir a introdução
+- [x] Criar componente cliente `IntroBanner` na página inicial usando as traduções de `home.intro` (`next-intl`, zero texto hardcoded)
+- [x] Apresentar objetivo do site, foco no Modo História de RDR2, resumo dos 3 status de caça (`Falta caçar` → `No cavalo` → `Entregue`) e nota de salvamento local/backup
+- [x] Persistir preferência de ocultar/exibir o banner no `localStorage` com hidratação segura (sem mismatch no SSR) e botão discreto para reabrir a introdução
 
 ### 5.4. Guia do Armadilheiro — "Locais e Como Funciona"
-- [ ] Adicionar botão e modal/accordion acessível (`Dialog`/`Sheet` do `shadcn/ui` com título acessível) na aba do **Armadilheiro** (`VendorCatalog`) consumindo `vendors.trapper.info`
-- [ ] Exibir regras de funcionamento (estoque independente do Pearson, venda para evitar perda ao morrer, estoque compartilhado entre bancas e envio automático de peles lendárias perdidas)
-- [ ] Exibir a lista das 5 bancas do Armadilheiro no mapa (Saint Denis, Roanoke Ridge, Riggs Station, Big Valley e Tall Trees)
+- [x] Adicionar botão e modal/accordion acessível (`Dialog`/`Sheet` do `shadcn/ui` com título acessível) na aba do **Armadilheiro** (`VendorCatalog`) consumindo `vendors.trapper.info`
+- [x] Exibir regras de funcionamento (estoque independente do Pearson, venda para evitar perda ao morrer, estoque compartilhado entre bancas e envio automático de peles lendárias perdidas)
+- [x] Exibir a lista das 5 bancas do Armadilheiro no mapa (Saint Denis, Roanoke Ridge, Riggs Station, Big Valley e Tall Trees)
 
 ### 5.5. Critérios de Aceite da Fase 5
-- [ ] `npm run validate:data`, `npm test`, `npx tsc --noEmit`, `npm run lint` e `npm run build` passando sem erros
-- [ ] `IntroBanner` recolhe/reabre e persiste preferência no `localStorage` sem avisos de hidratação, em `pt`/`en` e nos temas Claro/Escuro
-- [ ] Modal/accordion do Armadilheiro renderiza todas as regras e os 5 locais corretamente em `pt`/`en` no mobile e desktop
+- [x] `npm run validate:data`, `npm test`, `npx tsc --noEmit`, `npm run lint` e `npm run build` passando sem erros
+- [x] `IntroBanner` recolhe/reabre e persiste preferência no `localStorage` sem avisos de hidratação, em `pt`/`en` e nos temas Claro/Escuro
+- [x] Modal/accordion do Armadilheiro renderiza todas as regras e os 5 locais corretamente em `pt`/`en` no mobile e desktop
 
 ---
 
