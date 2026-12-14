@@ -48,7 +48,9 @@
         "cariacu",
         "gamo",
         "veado macho",
-        "cervo macho"
+        "cervo macho",
+        "cervo",
+        "pele de cervo"
       ],
       "en": [
         "whitetail buck",
@@ -65,6 +67,10 @@
     "region": {
       "pt": "Big Valley (West Elizabeth) e florestas de New Hanover",
       "en": "Big Valley (West Elizabeth) and New Hanover forests"
+    },
+    "notes": {
+      "pt": "O macho com galhada fornece \"Pele de cariacu\", mas dá nome a peças com \"Cervo\" no Armadilheiro (ex.: Luvas Equitação Cervo).",
+      "en": "Antlered whitetail males yield Whitetail Buck pelts used across Pearson and Trapper recipes."
     }
   },
   {
@@ -79,9 +85,7 @@
     },
     "aliases": {
       "pt": [
-        "alce americano",
-        "uapiti",
-        "cervo grande"
+        "uapiti"
       ],
       "en": [
         "bull elk",
@@ -127,6 +131,10 @@
     "region": {
       "pt": "Bolger Glade, Scarlett Meadows e Riggs Station (melhor à noite)",
       "en": "Bolger Glade, Scarlett Meadows, and Riggs Station (best at night)"
+    },
+    "notes": {
+      "pt": "É o material exigido na receita \"Luvas Fuzileiro Castor\" (erro de tradução do título no jogo, onde Badger foi traduzido como Castor).",
+      "en": "Required for the Badger Rifleman Gloves at the Trapper."
     }
   },
   {
@@ -518,8 +526,7 @@
     },
     "aliases": {
       "pt": [
-        "boi",
-        "gado"
+        "boi"
       ],
       "en": [
         "ox",
@@ -541,7 +548,7 @@
   {
     "id": "perfect-pronghorn-hide",
     "name": {
-      "pt": "Couro Perfeito de Antilocapra",
+      "pt": "Pele Perfeita de Antilocapra",
       "en": "Perfect Pronghorn Hide"
     },
     "animal": {
@@ -742,8 +749,7 @@
     },
     "aliases": {
       "pt": [
-        "vaca",
-        "gado"
+        "vaca"
       ],
       "en": [
         "cow",
@@ -764,7 +770,7 @@
   {
     "id": "perfect-goat-hide",
     "name": {
-      "pt": "Couro Perfeito de Cabra",
+      "pt": "Pele Perfeita de Cabra",
       "en": "Perfect Goat Hide"
     },
     "animal": {
@@ -774,7 +780,8 @@
     "aliases": {
       "pt": [
         "cabra",
-        "bode"
+        "bode",
+        "pele de cabra"
       ],
       "en": [
         "goat",
@@ -790,6 +797,10 @@
     "region": {
       "pt": "Fazenda Larned Sod (The Heartlands) e Emerald Ranch",
       "en": "Larned Sod (The Heartlands) and Emerald Ranch"
+    },
+    "notes": {
+      "pt": "É o material exigido para fabricar o \"Chapéu Mole Bode\" no Armadilheiro.",
+      "en": "Required to craft the Goat Flop Hat at the Trapper."
     }
   },
   {
@@ -1028,18 +1039,19 @@
   {
     "id": "legendary-buck-antler",
     "name": {
-      "pt": "Galhada de Cariacu Lendário",
+      "pt": "Galhada de Cervo Lendário",
       "en": "Legendary Buck Antler"
     },
     "animal": {
-      "pt": "Cariacu Lendário",
+      "pt": "Cervo Lendário",
       "en": "Legendary Buck"
     },
     "aliases": {
       "pt": [
         "cariacu lendário",
         "gamo lendário",
-        "veado lendário"
+        "veado lendário",
+        "cervo lendário"
       ],
       "en": [
         "legendary buck",
@@ -1370,8 +1382,7 @@
     },
     "aliases": {
       "pt": [
-        "pulseira de ouro",
-        "joia"
+        "pulseira de ouro"
       ],
       "en": [
         "gold bracelet",
@@ -1416,8 +1427,7 @@
     },
     "aliases": {
       "pt": [
-        "pulseira de prata",
-        "joia"
+        "pulseira de prata"
       ],
       "en": [
         "silver bracelet",
@@ -1462,8 +1472,7 @@
     },
     "aliases": {
       "pt": [
-        "brinco prata",
-        "joia"
+        "brinco prata"
       ],
       "en": [
         "silver earrings",
@@ -1508,8 +1517,7 @@
     },
     "aliases": {
       "pt": [
-        "brinco ouro",
-        "joia"
+        "brinco ouro"
       ],
       "en": [
         "gold earrings",
@@ -1597,8 +1605,7 @@
     },
     "aliases": {
       "pt": [
-        "touro",
-        "gado"
+        "touro"
       ],
       "en": [
         "bull",
@@ -1620,7 +1627,7 @@
   {
     "id": "perfect-ram-hide",
     "name": {
-      "pt": "Couro Perfeito de Carneiro",
+      "pt": "Pele Perfeita de Carneiro",
       "en": "Perfect Ram Hide"
     },
     "animal": {
@@ -2084,6 +2091,10 @@
     "region": {
       "pt": "Cholla Springs, Hennigan's Stead e Rio Bravo (New Austin — Epílogo)",
       "en": "Cholla Springs, Hennigan's Stead, and Rio Bravo (New Austin — Epilogue)"
+    },
+    "notes": {
+      "pt": "Ao esfolar o Caititu, o item recebido no inventário e exigido nas receitas do Armadilheiro (ex.: Perneira Porco-do-Mato) aparece como \"Pele de porco-do-mato\".",
+      "en": "Skinning a Collared Peccary yields a pelt listed as \"Collared Peccary Pig Pelt\" (in PT-BR menus it appears as \"Pele de porco-do-mato\")."
     }
   },
   {
@@ -2128,8 +2139,6 @@
     "aliases": {
       "pt": [
         "gambá-saruê",
-        "gambá",
-        "gambá da virgínia",
         "saruê"
       ],
       "en": [
@@ -2152,7 +2161,7 @@
   {
     "id": "perfect-pig-hide",
     "name": {
-      "pt": "Couro Perfeito de Porco",
+      "pt": "Pele Perfeita de Porco",
       "en": "Perfect Pig Hide"
     },
     "animal": {
@@ -2216,7 +2225,7 @@
   {
     "id": "perfect-sheep-hide",
     "name": {
-      "pt": "Couro Perfeito de Ovelha",
+      "pt": "Pele Perfeita de Ovelha",
       "en": "Perfect Sheep Hide"
     },
     "animal": {
@@ -2225,8 +2234,7 @@
     },
     "aliases": {
       "pt": [
-        "ovelha",
-        "carneiro doméstico"
+        "ovelha"
       ],
       "en": [
         "sheep",
@@ -2258,8 +2266,7 @@
       "pt": [
         "gambá-listrado",
         "cangambá",
-        "doninha fedorenta",
-        "zorrilho"
+        "gambá"
       ],
       "en": [
         "skunk",
@@ -2280,18 +2287,19 @@
   {
     "id": "legendary-buck-pelt",
     "name": {
-      "pt": "Pele de Cariacu Lendário",
+      "pt": "Pele de Cervo Lendário",
       "en": "Legendary Buck Pelt"
     },
     "animal": {
-      "pt": "Cariacu Lendário",
+      "pt": "Cervo Lendário",
       "en": "Legendary Buck"
     },
     "aliases": {
       "pt": [
         "cariacu lendário",
         "gamo lendário",
-        "veado lendário"
+        "veado lendário",
+        "cervo lendário"
       ],
       "en": [
         "legendary buck",
@@ -2713,8 +2721,7 @@
     },
     "aliases": {
       "pt": [
-        "corvo americano",
-        "gralha"
+        "corvo americano"
       ],
       "en": [
         "american crow",
@@ -2863,7 +2870,7 @@
       "en": "Oriole Feather"
     },
     "animal": {
-      "pt": "Corrupião-de-Baltimore / Corrupião-de-Capuz",
+      "pt": "Papa-Figos-de-Baltimore / Papa-Figos-de-Capuz",
       "en": "Baltimore / Hooded Oriole"
     },
     "aliases": {
@@ -2994,8 +3001,7 @@
     "aliases": {
       "pt": [
         "gralha",
-        "gralha comum",
-        "corvo comum"
+        "gralha comum"
       ],
       "en": [
         "raven",

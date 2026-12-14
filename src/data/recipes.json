@@ -194,7 +194,7 @@
   {
     "id": "arthur-bighorn-ram-skull",
     "name": {
-      "pt": "Crânio de Carneiro",
+      "pt": "Crânio de Carneiro-Selvagem",
       "en": "Big Horn Ram Skull"
     },
     "vendor": "pearson",
@@ -226,7 +226,7 @@
   {
     "id": "arthur-boar-skin-table-cover",
     "name": {
-      "pt": "Toalha de Mesa de Javali",
+      "pt": "Forro de Mesa em Pele de Javali",
       "en": "Boar Skin Table Cover"
     },
     "vendor": "pearson",
@@ -274,7 +274,7 @@
   {
     "id": "camp-pronghorn-table-tops",
     "name": {
-      "pt": "Tampos de Mesa de Antilocapra",
+      "pt": "Forro de Mesa em Couro de Antilocapra",
       "en": "Pronghorn Leather Table Tops"
     },
     "vendor": "pearson",
@@ -338,7 +338,7 @@
   {
     "id": "campfire-snake-skin-banjo",
     "name": {
-      "pt": "Banjo de Pele de Cobra",
+      "pt": "Banjo de Cabeça de Cobra",
       "en": "Snake Skin Banjo Head"
     },
     "vendor": "pearson",
@@ -354,7 +354,7 @@
   {
     "id": "campfire-seat-cover",
     "name": {
-      "pt": "Assento da Fogueira Principal",
+      "pt": "Manto de Assento à Fogueira",
       "en": "Campfire Seat Cover"
     },
     "vendor": "pearson",
@@ -378,7 +378,7 @@
   {
     "id": "campfire-log-seat-cover",
     "name": {
-      "pt": "Tronco da Fogueira Principal",
+      "pt": "Manto de Tronco à Fogueira",
       "en": "Campfire Log Seat Cover"
     },
     "vendor": "pearson",
@@ -394,7 +394,7 @@
   {
     "id": "campfire-cow-hide-ground-cover",
     "name": {
-      "pt": "Tapete de Couro de Vaca",
+      "pt": "Tapete à Fogueira",
       "en": "Lean-to Cow Hide Ground Cover"
     },
     "vendor": "pearson",
@@ -442,7 +442,7 @@
   {
     "id": "scout-fire-buck-antlers",
     "name": {
-      "pt": "Ossos Pendurados",
+      "pt": "Ossos Suspensos",
       "en": "Hanging Bones"
     },
     "vendor": "pearson",
@@ -458,7 +458,7 @@
   {
     "id": "alligator-tooth-talisman",
     "name": {
-      "pt": "Talismã de Dente de Jacaré",
+      "pt": "Talismã Dente de Jacaré",
       "en": "Alligator Tooth Talisman"
     },
     "vendor": "fence",
@@ -482,7 +482,7 @@
   {
     "id": "bear-claw-talisman",
     "name": {
-      "pt": "Talismã de Garra de Urso",
+      "pt": "Talismã Garra de Urso",
       "en": "Bear Claw Talisman"
     },
     "vendor": "fence",
@@ -506,7 +506,7 @@
   {
     "id": "bison-horn-talisman",
     "name": {
-      "pt": "Talismã de Chifre de Bisão",
+      "pt": "Talismã Chifre de Bisão",
       "en": "Bison Horn Talisman"
     },
     "vendor": "fence",
@@ -530,7 +530,7 @@
   {
     "id": "boar-tusk-talisman",
     "name": {
-      "pt": "Talismã de Presa de Javali",
+      "pt": "Talismã Presa de Javali",
       "en": "Boar Tusk Talisman"
     },
     "vendor": "fence",
@@ -554,7 +554,7 @@
   {
     "id": "raven-claw-talisman",
     "name": {
-      "pt": "Talismã de Garra de Corvo",
+      "pt": "Talismã Garra de Corvo",
       "en": "Raven Claw Talisman"
     },
     "vendor": "fence",
@@ -570,7 +570,7 @@
   {
     "id": "beaver-tooth-trinket",
     "name": {
-      "pt": "Amuleto de Dente de Castor",
+      "pt": "Amuleto Dente de Castor",
       "en": "Beaver Tooth Trinket"
     },
     "vendor": "fence",
@@ -586,7 +586,7 @@
   {
     "id": "buck-antler-trinket",
     "name": {
-      "pt": "Amuleto de Galhada de Cariacu",
+      "pt": "Amuleto Chifre de Cervo",
       "en": "Buck Antler Trinket"
     },
     "vendor": "fence",
@@ -602,7 +602,7 @@
   {
     "id": "cougar-fang-trinket",
     "name": {
-      "pt": "Amuleto de Presa de Suçuarana",
+      "pt": "Amuleto Presa de Suçuarana",
       "en": "Cougar Fang Trinket"
     },
     "vendor": "fence",
@@ -618,7 +618,7 @@
   {
     "id": "coyote-fang-trinket",
     "name": {
-      "pt": "Amuleto de Presa de Coiote",
+      "pt": "Amuleto Presa de Coiote",
       "en": "Coyote Fang Trinket"
     },
     "vendor": "fence",
@@ -634,7 +634,7 @@
   {
     "id": "elk-antler-trinket",
     "name": {
-      "pt": "Amuleto de Galhada de Uapiti",
+      "pt": "Amuleto Galhada de Uapiti",
       "en": "Elk Antler Trinket"
     },
     "vendor": "fence",
@@ -650,7 +650,7 @@
   {
     "id": "fox-claw-trinket",
     "name": {
-      "pt": "Amuleto de Garra de Raposa",
+      "pt": "Amuleto Garra de Raposa",
       "en": "Fox Claw Trinket"
     },
     "vendor": "fence",
@@ -666,7 +666,7 @@
   {
     "id": "lions-paw-trinket",
     "name": {
-      "pt": "Amuleto de Pata de Leão",
+      "pt": "Amuleto Pata de Leão",
       "en": "Lion's Paw Trinket"
     },
     "vendor": "fence",
@@ -682,7 +682,7 @@
   {
     "id": "moose-antler-trinket",
     "name": {
-      "pt": "Amuleto de Galhada de Alce",
+      "pt": "Amuleto Galhada de Alce",
       "en": "Moose Antler Trinket"
     },
     "vendor": "fence",
@@ -698,7 +698,7 @@
   {
     "id": "panthers-eye-trinket",
     "name": {
-      "pt": "Amuleto de Olho de Pantera",
+      "pt": "Amuleto Olho de Pantera",
       "en": "Panther's Eye Trinket"
     },
     "vendor": "fence",
@@ -714,7 +714,7 @@
   {
     "id": "pronghorn-horn-trinket",
     "name": {
-      "pt": "Amuleto de Chifre de Antilocapra",
+      "pt": "Amuleto Chifre de Antilocapra",
       "en": "Pronghorn Horn Trinket"
     },
     "vendor": "fence",
@@ -730,7 +730,7 @@
   {
     "id": "ram-horn-trinket",
     "name": {
-      "pt": "Amuleto de Chifre de Carneiro",
+      "pt": "Amuleto Chifre de Carneiro",
       "en": "Ram Horn Trinket"
     },
     "vendor": "fence",
@@ -746,7 +746,7 @@
   {
     "id": "tatanka-bison-horn-trinket",
     "name": {
-      "pt": "Amuleto de Chifre de Bisão Tatanka",
+      "pt": "Amuleto Chifre de Bisão Tatanka",
       "en": "Tatanka Bison Horn Trinket"
     },
     "vendor": "fence",
@@ -762,7 +762,7 @@
   {
     "id": "wolf-heart-trinket",
     "name": {
-      "pt": "Amuleto de Coração de Lobo",
+      "pt": "Amuleto Coração de Lobo",
       "en": "Wolf Heart Trinket"
     },
     "vendor": "fence",
@@ -778,7 +778,7 @@
   {
     "id": "rattlesnake-vaquero-saddle",
     "name": {
-      "pt": "Sela Vaquero de Cascavel",
+      "pt": "Vaquero de Cascavel",
       "en": "Rattlesnake Vaquero Saddle"
     },
     "vendor": "trapper",
@@ -794,7 +794,7 @@
   {
     "id": "cougar-mcclelland-saddle",
     "name": {
-      "pt": "Sela McClelland de Suçuarana",
+      "pt": "McClelland de Suçuarana",
       "en": "Cougar McClelland Saddle"
     },
     "vendor": "trapper",
@@ -810,7 +810,7 @@
   {
     "id": "boar-mother-hubbard-saddle",
     "name": {
-      "pt": "Sela Mother Hubbard de Javali",
+      "pt": "Mother Hubbard de Javali",
       "en": "Boar Mother Hubbard Saddle"
     },
     "vendor": "trapper",
@@ -826,7 +826,7 @@
   {
     "id": "alligator-ranch-cutter-saddle",
     "name": {
-      "pt": "Sela de Fazenda de Jacaré",
+      "pt": "Ranch Cutter de Jacaré",
       "en": "Alligator Ranch Cutter Saddle"
     },
     "vendor": "trapper",
@@ -842,7 +842,7 @@
   {
     "id": "bear-dakota-saddle",
     "name": {
-      "pt": "Sela Dakota de Urso",
+      "pt": "Dakota de Urso",
       "en": "Bear Dakota Saddle"
     },
     "vendor": "trapper",
@@ -858,7 +858,7 @@
   {
     "id": "beaver-roping-saddle",
     "name": {
-      "pt": "Sela de Laço de Castor",
+      "pt": "Roping de Castor",
       "en": "Beaver Roping Saddle"
     },
     "vendor": "trapper",
@@ -874,7 +874,7 @@
   {
     "id": "panther-trail-saddle",
     "name": {
-      "pt": "Sela de Trilha de Pantera",
+      "pt": "Trilha de Pantera",
       "en": "Panther Trail Saddle"
     },
     "vendor": "trapper",
@@ -890,13 +890,13 @@
   {
     "id": "legendary-bear-head-hat",
     "name": {
-      "pt": "Chapéu de Cabeça de Urso Lendário",
+      "pt": "Chapéu Cabeça Urso Lendário",
       "en": "Legendary Bear Head Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Caçador de Ursos",
+      "pt": "Caçador de Urso",
       "en": "The Bear Hunter"
     },
     "price": 40,
@@ -910,13 +910,13 @@
   {
     "id": "legendary-bear-coat",
     "name": {
-      "pt": "Casaco de Urso Lendário",
+      "pt": "Casaco Urso Lendário",
       "en": "Legendary Bear Coat"
     },
     "vendor": "trapper",
     "category": "coat",
     "outfitSet": {
-      "pt": "O Caçador de Ursos",
+      "pt": "Caçador de Urso",
       "en": "The Bear Hunter"
     },
     "price": 28,
@@ -934,13 +934,13 @@
   {
     "id": "legendary-bear-roper",
     "name": {
-      "pt": "Botas Roper de Urso Lendário",
+      "pt": "Roper Urso Lendário",
       "en": "Legendary Bear Roper"
     },
     "vendor": "trapper",
     "category": "boots",
     "outfitSet": {
-      "pt": "O Caçador de Ursos",
+      "pt": "Caçador de Urso",
       "en": "The Bear Hunter"
     },
     "price": 34,
@@ -958,13 +958,13 @@
   {
     "id": "boar-riding-gloves",
     "name": {
-      "pt": "Luvas de Montaria de Javali",
+      "pt": "Luvas Equitação Javali",
       "en": "Boar Riding Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Caçador de Ursos",
+      "pt": "Caçador de Urso",
       "en": "The Bear Hunter"
     },
     "price": 15,
@@ -982,13 +982,13 @@
   {
     "id": "raccoon-mountain-hat",
     "name": {
-      "pt": "Chapéu de Montanha de Guaxinim",
+      "pt": "Chapéu Montanha Guaxinim",
       "en": "Raccoon Mountain Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Cariacu Troféu",
+      "pt": "Pompa de Cervo",
       "en": "The Trophy Buck"
     },
     "price": 21,
@@ -1010,13 +1010,13 @@
   {
     "id": "legendary-buck-vest",
     "name": {
-      "pt": "Colete de Cariacu Lendário",
+      "pt": "Colete Cervo Lendário",
       "en": "Legendary Buck Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "O Cariacu Troféu",
+      "pt": "Pompa de Cervo",
       "en": "The Trophy Buck"
     },
     "price": 26,
@@ -1034,13 +1034,13 @@
   {
     "id": "legendary-fox-moccasins",
     "name": {
-      "pt": "Mocassins de Raposa Lendária",
+      "pt": "Mocassins Raposa Lendária",
       "en": "Legendary Fox Moccasins"
     },
     "vendor": "trapper",
     "category": "boots",
     "outfitSet": {
-      "pt": "O Cariacu Troféu",
+      "pt": "Pompa de Cervo",
       "en": "The Trophy Buck"
     },
     "price": 40,
@@ -1058,13 +1058,13 @@
   {
     "id": "legendary-buck-and-fox-range-gloves",
     "name": {
-      "pt": "Luvas de Campo de Cariacu e Raposa Lendários",
+      "pt": "Luvas Campo Cervo e Raposa Lendários",
       "en": "Legendary Buck & Fox Range Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Cariacu Troféu",
+      "pt": "Pompa de Cervo",
       "en": "The Trophy Buck"
     },
     "price": 28,
@@ -1082,13 +1082,13 @@
   {
     "id": "legendary-beaver-flop-hat",
     "name": {
-      "pt": "Chapéu Flexível de Castor Lendário",
+      "pt": "Chapéu Mole Castor Lendário",
       "en": "Legendary Beaver Flop Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Apanhador de Sonhos",
+      "pt": "Apanhador de Sonhos",
       "en": "The Dreamcatcher"
     },
     "price": 22,
@@ -1110,13 +1110,13 @@
   {
     "id": "legendary-bison-vest",
     "name": {
-      "pt": "Colete de Bisão Lendário",
+      "pt": "Colete Bisão Lendário",
       "en": "Legendary Bison Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "O Apanhador de Sonhos",
+      "pt": "Apanhador de Sonhos",
       "en": "The Dreamcatcher"
     },
     "price": 30,
@@ -1130,13 +1130,13 @@
   {
     "id": "legendary-bison-batwing-chaps",
     "name": {
-      "pt": "Perneiras Batwing de Bisão Lendário",
+      "pt": "Asas-de-Morcego Bisão Lendário",
       "en": "Legendary Bison Batwing Chaps"
     },
     "vendor": "trapper",
     "category": "chaps",
     "outfitSet": {
-      "pt": "O Apanhador de Sonhos",
+      "pt": "Apanhador de Sonhos",
       "en": "The Dreamcatcher"
     },
     "price": 32,
@@ -1150,13 +1150,13 @@
   {
     "id": "legendary-boar-and-bison-fowlers",
     "name": {
-      "pt": "Botas Fowlers de Javali e Bisão Lendários",
+      "pt": "Fowler Javali e Bisão Lendários",
       "en": "Legendary Boar & Bison Fowlers"
     },
     "vendor": "trapper",
     "category": "boots",
     "outfitSet": {
-      "pt": "O Apanhador de Sonhos",
+      "pt": "Apanhador de Sonhos",
       "en": "The Dreamcatcher"
     },
     "price": 37,
@@ -1174,13 +1174,13 @@
   {
     "id": "legendary-beaver-cavalry-gloves",
     "name": {
-      "pt": "Luvas de Cavalaria de Castor Lendário",
+      "pt": "Luvas Cavalaria Castor Lendário",
       "en": "Legendary Beaver Cavalry Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Apanhador de Sonhos",
+      "pt": "Apanhador de Sonhos",
       "en": "The Dreamcatcher"
     },
     "price": 18,
@@ -1194,13 +1194,13 @@
   {
     "id": "legendary-cougar-flop-hat",
     "name": {
-      "pt": "Chapéu Flexível de Suçuarana Lendária",
+      "pt": "Chapéu Mole Suçuarana Lendária",
       "en": "Legendary Cougar Flop Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "A Fera de Rapina",
+      "pt": "Fera Caçadora",
       "en": "The Beast of Prey"
     },
     "price": 19,
@@ -1218,13 +1218,13 @@
   {
     "id": "legendary-cougar-and-wolf-vest",
     "name": {
-      "pt": "Colete de Suçuarana e Lobo Lendários",
+      "pt": "Colete Lobo e Suçuarana Lendários",
       "en": "Legendary Cougar & Wolf Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "A Fera de Rapina",
+      "pt": "Fera Caçadora",
       "en": "The Beast of Prey"
     },
     "price": 42,
@@ -1242,13 +1242,13 @@
   {
     "id": "legendary-wolf-batwing-chaps",
     "name": {
-      "pt": "Perneiras Batwing de Lobo Lendário",
+      "pt": "Asas-de-Morcego Lobo Lendário",
       "en": "Legendary Wolf Batwing Chaps"
     },
     "vendor": "trapper",
     "category": "chaps",
     "outfitSet": {
-      "pt": "A Fera de Rapina",
+      "pt": "Fera Caçadora",
       "en": "The Beast of Prey"
     },
     "price": 34,
@@ -1266,13 +1266,13 @@
   {
     "id": "bull-fowler-boots",
     "name": {
-      "pt": "Botas Fowler de Touro",
+      "pt": "Fowler Touro",
       "en": "Bull Fowler Boots"
     },
     "vendor": "trapper",
     "category": "boots",
     "outfitSet": {
-      "pt": "A Fera de Rapina",
+      "pt": "Fera Caçadora",
       "en": "The Beast of Prey"
     },
     "price": 29,
@@ -1290,13 +1290,13 @@
   {
     "id": "legendary-cougar-riding-gloves",
     "name": {
-      "pt": "Luvas de Montaria de Suçuarana Lendária",
+      "pt": "Luvas Equitação Suçuarana Lendária",
       "en": "Legendary Cougar Riding Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "A Fera de Rapina",
+      "pt": "Fera Caçadora",
       "en": "The Beast of Prey"
     },
     "price": 20,
@@ -1314,13 +1314,13 @@
   {
     "id": "legendary-coyote-mountain-hat",
     "name": {
-      "pt": "Chapéu de Montanha de Coiote Lendário",
+      "pt": "Chapéu Montanha Coiote Lendário",
       "en": "Legendary Coyote Mountain Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Caçador",
+      "pt": "Caçador",
       "en": "The Huntsman"
     },
     "price": 23,
@@ -1338,13 +1338,13 @@
   {
     "id": "legendary-pronghorn-coat",
     "name": {
-      "pt": "Casaco de Antilocapra Lendária",
+      "pt": "Casaco Antilocapra Lendário",
       "en": "Legendary Pronghorn Coat"
     },
     "vendor": "trapper",
     "category": "coat",
     "outfitSet": {
-      "pt": "O Caçador",
+      "pt": "Caçador",
       "en": "The Huntsman"
     },
     "price": 35,
@@ -1362,13 +1362,13 @@
   {
     "id": "legendary-coyote-half-chaps",
     "name": {
-      "pt": "Meias-Perneiras de Coiote Lendário",
+      "pt": "Perneira Coiote Lendário",
       "en": "Legendary Coyote Half Chaps"
     },
     "vendor": "trapper",
     "category": "chaps",
     "outfitSet": {
-      "pt": "O Caçador",
+      "pt": "Caçador",
       "en": "The Huntsman"
     },
     "price": 20,
@@ -1392,7 +1392,7 @@
     "vendor": "trapper",
     "category": "boots",
     "outfitSet": {
-      "pt": "O Caçador",
+      "pt": "Caçador",
       "en": "The Huntsman"
     },
     "price": 28,
@@ -1410,13 +1410,13 @@
   {
     "id": "legendary-pronghorn-range-gloves",
     "name": {
-      "pt": "Luvas de Campo de Antilocapra Lendária",
+      "pt": "Luvas Campo Antilocapra Lendária",
       "en": "Legendary Pronghorn Range Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Caçador",
+      "pt": "Caçador",
       "en": "The Huntsman"
     },
     "price": 17,
@@ -1434,13 +1434,13 @@
   {
     "id": "legendary-alligator-gamblers-hat",
     "name": {
-      "pt": "Chapéu de Apostador de Jacaré Lendário",
+      "pt": "Chapéu Apostador Jacaré Lendário",
       "en": "Legendary Alligator Gambler's Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Giro da Morte",
+      "pt": "Funesto",
       "en": "The Death Roll"
     },
     "price": 22,
@@ -1458,13 +1458,13 @@
   {
     "id": "legendary-panther-cloak",
     "name": {
-      "pt": "Manto de Pantera Lendária",
+      "pt": "Capa Pantera Lendária",
       "en": "Legendary Panther Cloak"
     },
     "vendor": "trapper",
     "category": "coat",
     "outfitSet": {
-      "pt": "O Giro da Morte",
+      "pt": "Funesto",
       "en": "The Death Roll"
     },
     "price": 45,
@@ -1478,13 +1478,13 @@
   {
     "id": "legendary-alligator-vest",
     "name": {
-      "pt": "Colete de Jacaré Lendário",
+      "pt": "Colete Jacaré Lendário",
       "en": "Legendary Alligator Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "O Giro da Morte",
+      "pt": "Funesto",
       "en": "The Death Roll"
     },
     "price": 35,
@@ -1498,13 +1498,13 @@
   {
     "id": "legendary-alligator-fowlers",
     "name": {
-      "pt": "Botas Fowlers de Jacaré Lendário",
+      "pt": "Fowler Jacaré Lendário",
       "en": "Legendary Alligator Fowlers"
     },
     "vendor": "trapper",
     "category": "boots",
     "outfitSet": {
-      "pt": "O Giro da Morte",
+      "pt": "Funesto",
       "en": "The Death Roll"
     },
     "price": 35,
@@ -1518,13 +1518,13 @@
   {
     "id": "legendary-panther-range-gloves",
     "name": {
-      "pt": "Luvas de Campo de Pantera Lendária",
+      "pt": "Luvas Campo Pantera Lendária",
       "en": "Legendary Panther Range Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Giro da Morte",
+      "pt": "Funesto",
       "en": "The Death Roll"
     },
     "price": 30,
@@ -1542,13 +1542,13 @@
   {
     "id": "legendary-ram-hat",
     "name": {
-      "pt": "Chapéu de Carneiro Lendário",
+      "pt": "Chapéu Carneiro Lendário",
       "en": "Legendary Ram Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Espreitador",
+      "pt": "Espreitador",
       "en": "The Stalker"
     },
     "price": 17,
@@ -1562,13 +1562,13 @@
   {
     "id": "legendary-moose-hunting-jacket",
     "name": {
-      "pt": "Jaqueta de Caça de Alce Lendário",
+      "pt": "Jaqueta Caça Alce Lendário",
       "en": "Legendary Moose Hunting Jacket"
     },
     "vendor": "trapper",
     "category": "coat",
     "outfitSet": {
-      "pt": "O Espreitador",
+      "pt": "Espreitador",
       "en": "The Stalker"
     },
     "price": 24,
@@ -1586,13 +1586,13 @@
   {
     "id": "legendary-ram-batwing-chaps",
     "name": {
-      "pt": "Perneiras Batwing de Carneiro Lendário",
+      "pt": "Asas-de-Morcego Carneiro Lendário",
       "en": "Legendary Ram Batwing Chaps"
     },
     "vendor": "trapper",
     "category": "chaps",
     "outfitSet": {
-      "pt": "O Espreitador",
+      "pt": "Espreitador",
       "en": "The Stalker"
     },
     "price": 33,
@@ -1606,13 +1606,13 @@
   {
     "id": "legendary-moose-moccasins",
     "name": {
-      "pt": "Mocassins de Alce Lendário",
+      "pt": "Mocassins Alce Lendário",
       "en": "Legendary Moose Moccasins"
     },
     "vendor": "trapper",
     "category": "boots",
     "outfitSet": {
-      "pt": "O Espreitador",
+      "pt": "Espreitador",
       "en": "The Stalker"
     },
     "price": 22,
@@ -1630,13 +1630,13 @@
   {
     "id": "legendary-ram-rifleman-gloves",
     "name": {
-      "pt": "Luvas de Atirador de Carneiro Lendário",
+      "pt": "Luvas Atirador Carneiro Lendário",
       "en": "Legendary Ram Rifleman Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Espreitador",
+      "pt": "Espreitador",
       "en": "The Stalker"
     },
     "price": 12,
@@ -1654,13 +1654,13 @@
   {
     "id": "legendary-white-bison-hat",
     "name": {
-      "pt": "Chapéu de Bisão Branco Lendário",
+      "pt": "Chapéu Bisão Branco Lendário",
       "en": "Legendary White Bison Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Bisão Fantasma",
+      "pt": "Bisão Fantasma",
       "en": "The Ghost Bison"
     },
     "price": 45,
@@ -1674,13 +1674,13 @@
   {
     "id": "legendary-white-bison-coat",
     "name": {
-      "pt": "Casaco de Bisão Branco Lendário",
+      "pt": "Casaco Bisão Branco Lendário",
       "en": "Legendary White Bison Coat"
     },
     "vendor": "trapper",
     "category": "coat",
     "outfitSet": {
-      "pt": "O Bisão Fantasma",
+      "pt": "Bisão Fantasma",
       "en": "The Ghost Bison"
     },
     "price": 29,
@@ -1694,13 +1694,13 @@
   {
     "id": "legendary-elk-half-chaps",
     "name": {
-      "pt": "Meias-Perneiras de Uapiti Lendário",
+      "pt": "Perneira Uapiti Lendário",
       "en": "Legendary Elk Half Chaps"
     },
     "vendor": "trapper",
     "category": "chaps",
     "outfitSet": {
-      "pt": "O Bisão Fantasma",
+      "pt": "Bisão Fantasma",
       "en": "The Ghost Bison"
     },
     "price": 16,
@@ -1718,13 +1718,13 @@
   {
     "id": "legendary-elk-moccasins",
     "name": {
-      "pt": "Mocassins de Uapiti Lendário",
+      "pt": "Mocassins Uapiti Lendário",
       "en": "Legendary Elk Moccasins"
     },
     "vendor": "trapper",
     "category": "boots",
     "outfitSet": {
-      "pt": "O Bisão Fantasma",
+      "pt": "Bisão Fantasma",
       "en": "The Ghost Bison"
     },
     "price": 30,
@@ -1742,13 +1742,13 @@
   {
     "id": "legendary-elk-range-gloves",
     "name": {
-      "pt": "Luvas de Campo de Uapiti Lendário",
+      "pt": "Luvas Campo Uapiti Lendário",
       "en": "Legendary Elk Range Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Bisão Fantasma",
+      "pt": "Bisão Fantasma",
       "en": "The Ghost Bison"
     },
     "price": 13,
@@ -1762,13 +1762,13 @@
   {
     "id": "ram-sombrero",
     "name": {
-      "pt": "Sombreiro de Carneiro",
+      "pt": "Sombreiro Carneiro",
       "en": "Ram Sombrero"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "A Cascavel",
+      "pt": "Cascavel",
       "en": "The Rattler"
     },
     "price": 10,
@@ -1782,13 +1782,13 @@
   {
     "id": "outdoorsmen-vest",
     "name": {
-      "pt": "Colete do Desbravador",
+      "pt": "Colete Aventureiro",
       "en": "Outdoorsmen Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "A Cascavel",
+      "pt": "Cascavel",
       "en": "The Rattler"
     },
     "price": 22,
@@ -1802,13 +1802,13 @@
   {
     "id": "javelina-half-chaps",
     "name": {
-      "pt": "Meias-Perneiras de Caititu",
+      "pt": "Perneira Porco-do-Mato",
       "en": "Javelina Half Chaps"
     },
     "vendor": "trapper",
     "category": "chaps",
     "outfitSet": {
-      "pt": "A Cascavel",
+      "pt": "Cascavel",
       "en": "The Rattler"
     },
     "price": 18,
@@ -1826,13 +1826,13 @@
   {
     "id": "iguana-range-gloves",
     "name": {
-      "pt": "Luvas de Campo de Iguana",
+      "pt": "Luvas Campo Iguana",
       "en": "Iguana Range Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "A Cascavel",
+      "pt": "Cascavel",
       "en": "The Rattler"
     },
     "price": 27,
@@ -1850,13 +1850,13 @@
   {
     "id": "goat-flop-hat",
     "name": {
-      "pt": "Chapéu Flexível de Cabra",
+      "pt": "Chapéu Mole Bode",
       "en": "Goat Flop Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Peão",
+      "pt": "Domador",
       "en": "The Wrangler"
     },
     "price": 12,
@@ -1874,13 +1874,13 @@
   {
     "id": "trappers-cloak",
     "name": {
-      "pt": "Manto do Armadilheiro",
+      "pt": "Capa Armadilheiro",
       "en": "Trapper's Cloak"
     },
     "vendor": "trapper",
     "category": "coat",
     "outfitSet": {
-      "pt": "O Peão",
+      "pt": "Domador",
       "en": "The Wrangler"
     },
     "price": 32,
@@ -1894,13 +1894,13 @@
   {
     "id": "no-mans-vest",
     "name": {
-      "pt": "Colete Terra de Ninguém",
+      "pt": "Colete de Ninguém",
       "en": "No-Man's Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "O Peão",
+      "pt": "Domador",
       "en": "The Wrangler"
     },
     "price": 27,
@@ -1918,13 +1918,13 @@
   {
     "id": "two-toned-moccasins",
     "name": {
-      "pt": "Mocassins Bicolores",
+      "pt": "Mocassins Dois-Tons",
       "en": "Two Toned Moccasins"
     },
     "vendor": "trapper",
     "category": "boots",
     "outfitSet": {
-      "pt": "O Peão",
+      "pt": "Domador",
       "en": "The Wrangler"
     },
     "price": 15,
@@ -1938,13 +1938,13 @@
   {
     "id": "moose-range-gloves",
     "name": {
-      "pt": "Luvas de Campo de Alce",
+      "pt": "Luvas Campo Alce",
       "en": "Moose Range Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Peão",
+      "pt": "Domador",
       "en": "The Wrangler"
     },
     "price": 22,
@@ -1958,13 +1958,13 @@
   {
     "id": "elk-flop-hat",
     "name": {
-      "pt": "Chapéu Flexível de Uapiti",
+      "pt": "Chapéu Mole Uapiti",
       "en": "Elk Flop Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Domador",
+      "pt": "Amansador Bronco",
       "en": "The Bronco Buster"
     },
     "price": 12,
@@ -1978,13 +1978,13 @@
   {
     "id": "coyote-scout-jacket",
     "name": {
-      "pt": "Jaqueta de Batedor de Coiote",
+      "pt": "Jaqueta Batedor Coiote",
       "en": "Coyote Scout Jacket"
     },
     "vendor": "trapper",
     "category": "coat",
     "outfitSet": {
-      "pt": "O Domador",
+      "pt": "Amansador Bronco",
       "en": "The Bronco Buster"
     },
     "price": 20,
@@ -2002,13 +2002,13 @@
   {
     "id": "huntsman-vest",
     "name": {
-      "pt": "Colete do Caçador",
+      "pt": "Colete Caçador",
       "en": "Huntsman Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "O Domador",
+      "pt": "Amansador Bronco",
       "en": "The Bronco Buster"
     },
     "price": 25,
@@ -2026,13 +2026,13 @@
   {
     "id": "boar-fringed-shotgun-chaps",
     "name": {
-      "pt": "Perneiras Franjadas de Javali",
+      "pt": "Escopeteiro Franjada Javali",
       "en": "Boar Fringed Shotgun Chaps"
     },
     "vendor": "trapper",
     "category": "chaps",
     "outfitSet": {
-      "pt": "O Domador",
+      "pt": "Amansador Bronco",
       "en": "The Bronco Buster"
     },
     "price": 25,
@@ -2046,13 +2046,13 @@
   {
     "id": "pigskin-rifleman-gloves",
     "name": {
-      "pt": "Luvas de Atirador de Couro de Porco",
+      "pt": "Luvas Fuzileiro Couro de Porco",
       "en": "Pigskin Rifleman Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Domador",
+      "pt": "Amansador Bronco",
       "en": "The Bronco Buster"
     },
     "price": 8,
@@ -2066,13 +2066,13 @@
   {
     "id": "muskrat-cavalry-hat",
     "name": {
-      "pt": "Chapéu de Cavalaria de Rato-Almiscarado",
+      "pt": "Chapéu Cavalaria Rato-Almiscarado",
       "en": "Muskrat Cavalry Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Saqueador",
+      "pt": "Saqueador",
       "en": "The Marauder"
     },
     "price": 15,
@@ -2090,13 +2090,13 @@
   {
     "id": "principal-vest",
     "name": {
-      "pt": "Colete Principal",
+      "pt": "Colete Diretor",
       "en": "Principal Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "O Saqueador",
+      "pt": "Saqueador",
       "en": "The Marauder"
     },
     "price": 18,
@@ -2114,13 +2114,13 @@
   {
     "id": "bull-fringed-shotgun-chaps",
     "name": {
-      "pt": "Perneiras Franjadas de Touro",
+      "pt": "Escopeteiro Franjado Touro",
       "en": "Bull Fringed Shotgun Chaps"
     },
     "vendor": "trapper",
     "category": "chaps",
     "outfitSet": {
-      "pt": "O Saqueador",
+      "pt": "Saqueador",
       "en": "The Marauder"
     },
     "price": 18,
@@ -2134,13 +2134,13 @@
   {
     "id": "snake-skin-cavalry-gloves",
     "name": {
-      "pt": "Luvas de Cavalaria de Pele de Cobra",
+      "pt": "Luvas Cavalaria Pele de Cobra",
       "en": "Snake Skin Cavalry Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Saqueador",
+      "pt": "Saqueador",
       "en": "The Marauder"
     },
     "price": 26,
@@ -2158,13 +2158,13 @@
   {
     "id": "plantation-slouch-hat",
     "name": {
-      "pt": "Chapéu de Fazenda",
+      "pt": "Chapéu Chambergo Lavoura",
       "en": "Plantation Slouch Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Caçador de Recompensas",
+      "pt": "Caçador de Recompensas",
       "en": "The Bounty Hunter"
     },
     "price": 15,
@@ -2178,13 +2178,13 @@
   {
     "id": "beaver-hunting-jacket",
     "name": {
-      "pt": "Jaqueta de Caça de Castor",
+      "pt": "Jaqueta Caça Castor",
       "en": "Beaver Hunting Jacket"
     },
     "vendor": "trapper",
     "category": "coat",
     "outfitSet": {
-      "pt": "O Caçador de Recompensas",
+      "pt": "Caçador de Recompensas",
       "en": "The Bounty Hunter"
     },
     "price": 21,
@@ -2202,13 +2202,13 @@
   {
     "id": "sheepskin-vest",
     "name": {
-      "pt": "Colete de Pele de Ovelha",
+      "pt": "Colete Pelego",
       "en": "Sheepskin Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "O Caçador de Recompensas",
+      "pt": "Caçador de Recompensas",
       "en": "The Bounty Hunter"
     },
     "price": 20,
@@ -2222,13 +2222,13 @@
   {
     "id": "pronghorn-half-chaps",
     "name": {
-      "pt": "Meias-Perneiras de Antilocapra",
+      "pt": "Perneira Antilocapra",
       "en": "Pronghorn Half Chaps"
     },
     "vendor": "trapper",
     "category": "chaps",
     "outfitSet": {
-      "pt": "O Caçador de Recompensas",
+      "pt": "Caçador de Recompensas",
       "en": "The Bounty Hunter"
     },
     "price": 7,
@@ -2242,13 +2242,13 @@
   {
     "id": "buck-riding-gloves",
     "name": {
-      "pt": "Luvas de Montaria de Cariacu",
+      "pt": "Luvas Equitação Cervo",
       "en": "Buck Riding Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Caçador de Recompensas",
+      "pt": "Caçador de Recompensas",
       "en": "The Bounty Hunter"
     },
     "price": 5,
@@ -2262,13 +2262,13 @@
   {
     "id": "beaver-drifter-hat",
     "name": {
-      "pt": "Chapéu de Andarilho de Castor",
+      "pt": "Chapéu Errante Castor",
       "en": "Beaver Drifter Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Desperado",
+      "pt": "Desperado",
       "en": "The Desperado"
     },
     "price": 20,
@@ -2282,13 +2282,13 @@
   {
     "id": "wolf-coat",
     "name": {
-      "pt": "Casaco de Lobo",
+      "pt": "Casaco Lobo",
       "en": "Wolf Coat"
     },
     "vendor": "trapper",
     "category": "coat",
     "outfitSet": {
-      "pt": "O Desperado",
+      "pt": "Desperado",
       "en": "The Desperado"
     },
     "price": 25,
@@ -2306,13 +2306,13 @@
   {
     "id": "billy-vest",
     "name": {
-      "pt": "Colete Billy",
+      "pt": "Colete do Billy",
       "en": "Billy Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "O Desperado",
+      "pt": "Desperado",
       "en": "The Desperado"
     },
     "price": 32,
@@ -2330,13 +2330,13 @@
   {
     "id": "boar-and-bull-fowler-boots",
     "name": {
-      "pt": "Botas Fowler de Javali e Touro",
+      "pt": "Fowler Javali e Touro",
       "en": "Boar & Bull Fowler Boots"
     },
     "vendor": "trapper",
     "category": "boots",
     "outfitSet": {
-      "pt": "O Desperado",
+      "pt": "Desperado",
       "en": "The Desperado"
     },
     "price": 31,
@@ -2354,13 +2354,13 @@
   {
     "id": "winter-cavalry-gloves",
     "name": {
-      "pt": "Luvas de Cavalaria de Inverno",
+      "pt": "Luvas Cavalaria Invernal",
       "en": "Winter Cavalry Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Desperado",
+      "pt": "Desperado",
       "en": "The Desperado"
     },
     "price": 25,
@@ -2378,13 +2378,13 @@
   {
     "id": "coyote-gamblers-hat",
     "name": {
-      "pt": "Chapéu de Apostador de Coiote",
+      "pt": "Chapéu Apostador Coiote",
       "en": "Coyote Gambler's Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Peão Noturno",
+      "pt": "Domador Noturno",
       "en": "The Night Wrangler"
     },
     "price": 16,
@@ -2398,13 +2398,13 @@
   {
     "id": "cougar-cutaway-coat",
     "name": {
-      "pt": "Casaco Cutaway de Suçuarana",
+      "pt": "Fraque Suçuarana",
       "en": "Cougar Cutaway Coat"
     },
     "vendor": "trapper",
     "category": "coat",
     "outfitSet": {
-      "pt": "O Peão Noturno",
+      "pt": "Domador Noturno",
       "en": "The Night Wrangler"
     },
     "price": 39,
@@ -2422,13 +2422,13 @@
   {
     "id": "wilderness-vest",
     "name": {
-      "pt": "Colete Selvagem",
+      "pt": "Colete Natureza",
       "en": "Wilderness Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "O Peão Noturno",
+      "pt": "Domador Noturno",
       "en": "The Night Wrangler"
     },
     "price": 28,
@@ -2446,13 +2446,13 @@
   {
     "id": "moose-half-chaps",
     "name": {
-      "pt": "Meias-Perneiras de Alce",
+      "pt": "Perneira Alce",
       "en": "Moose Half Chaps"
     },
     "vendor": "trapper",
     "category": "chaps",
     "outfitSet": {
-      "pt": "O Peão Noturno",
+      "pt": "Domador Noturno",
       "en": "The Night Wrangler"
     },
     "price": 10,
@@ -2466,13 +2466,13 @@
   {
     "id": "badger-rifleman-gloves",
     "name": {
-      "pt": "Luvas de Atirador de Texugo",
+      "pt": "Luvas Fuzileiro Castor",
       "en": "Badger Rifleman Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Peão Noturno",
+      "pt": "Domador Noturno",
       "en": "The Night Wrangler"
     },
     "price": 10,
@@ -2486,13 +2486,13 @@
   {
     "id": "grenadier-hat",
     "name": {
-      "pt": "Chapéu de Granadeiro",
+      "pt": "Chapéu Granadeiro",
       "en": "Grenadier Hat"
     },
     "vendor": "trapper",
     "category": "hat",
     "outfitSet": {
-      "pt": "O Homem da Montanha",
+      "pt": "Montanhês",
       "en": "The Mountain Man"
     },
     "price": 24,
@@ -2510,13 +2510,13 @@
   {
     "id": "ram-shotgun-coat",
     "name": {
-      "pt": "Casaco Shotgun de Carneiro",
+      "pt": "Casaco Escopeteiro Carneiro",
       "en": "Ram Shotgun Coat"
     },
     "vendor": "trapper",
     "category": "coat",
     "outfitSet": {
-      "pt": "O Homem da Montanha",
+      "pt": "Montanhês",
       "en": "The Mountain Man"
     },
     "price": 45,
@@ -2530,13 +2530,13 @@
   {
     "id": "country-vest",
     "name": {
-      "pt": "Colete Campestre",
+      "pt": "Colete Rural",
       "en": "Country Vest"
     },
     "vendor": "trapper",
     "category": "vest",
     "outfitSet": {
-      "pt": "O Homem da Montanha",
+      "pt": "Montanhês",
       "en": "The Mountain Man"
     },
     "price": 25,
@@ -2554,13 +2554,13 @@
   {
     "id": "elk-riding-gloves",
     "name": {
-      "pt": "Luvas de Montaria de Uapiti",
+      "pt": "Luvas Equitação Uapiti",
       "en": "Elk Riding Gloves"
     },
     "vendor": "trapper",
     "category": "gloves",
     "outfitSet": {
-      "pt": "O Homem da Montanha",
+      "pt": "Montanhês",
       "en": "The Mountain Man"
     },
     "price": 12,
@@ -2574,7 +2574,7 @@
   {
     "id": "badger-mountain-hat",
     "name": {
-      "pt": "Chapéu de Montanha de Texugo",
+      "pt": "Chapéu Montanha Texugo",
       "en": "Badger Mountain Hat"
     },
     "vendor": "trapper",
@@ -2590,7 +2590,7 @@
   {
     "id": "beaver-mountain-hat",
     "name": {
-      "pt": "Chapéu de Montanha de Castor",
+      "pt": "Chapéu Montanha Castor",
       "en": "Beaver Mountain Hat"
     },
     "vendor": "trapper",
@@ -2606,7 +2606,7 @@
   {
     "id": "fox-mountain-hat",
     "name": {
-      "pt": "Chapéu de Montanha de Raposa",
+      "pt": "Chapéu Montanha Raposa",
       "en": "Fox Mountain Hat"
     },
     "vendor": "trapper",
@@ -2622,7 +2622,7 @@
   {
     "id": "skunk-mountain-hat",
     "name": {
-      "pt": "Chapéu de Montanha de Cangambá",
+      "pt": "Chapéu Montanha Gambá",
       "en": "Skunk Mountain Hat"
     },
     "vendor": "trapper",
@@ -2638,7 +2638,7 @@
   {
     "id": "bear-grenadier-hat",
     "name": {
-      "pt": "Chapéu de Granadeiro de Urso",
+      "pt": "Chapéu Granadeiro Urso",
       "en": "Bear Grenadier Hat"
     },
     "vendor": "trapper",
@@ -2654,7 +2654,7 @@
   {
     "id": "squirrel-flat-cap",
     "name": {
-      "pt": "Boina de Esquilo",
+      "pt": "Boina Chata Esquilo",
       "en": "Squirrel Flat Cap"
     },
     "vendor": "trapper",
@@ -2670,7 +2670,7 @@
   {
     "id": "rat-flat-cap",
     "name": {
-      "pt": "Boina de Rato",
+      "pt": "Boina Chata Rato",
       "en": "Rat Flat Cap"
     },
     "vendor": "trapper",
@@ -2686,7 +2686,7 @@
   {
     "id": "snake-bulldogger-cap",
     "name": {
-      "pt": "Chapéu Bulldogger de Cobra",
+      "pt": "Chapéu Bulldogger Cobra",
       "en": "Snake Bulldogger Cap"
     },
     "vendor": "trapper",
@@ -2706,7 +2706,7 @@
   {
     "id": "iguana-big-valley-hat",
     "name": {
-      "pt": "Chapéu Big Valley de Iguana",
+      "pt": "Chapéu Big Valley Iguana",
       "en": "Iguana Big Valley Hat"
     },
     "vendor": "trapper",
@@ -2726,7 +2726,7 @@
   {
     "id": "gila-monster-gamblers-hat",
     "name": {
-      "pt": "Chapéu de Apostador de Monstro-de-Gila",
+      "pt": "Chapéu Apostador Monstro-de-Gila",
       "en": "Gila Monster Gambler's Hat"
     },
     "vendor": "trapper",
@@ -2746,7 +2746,7 @@
   {
     "id": "pronghorn-flop-hat",
     "name": {
-      "pt": "Chapéu Flexível de Antilocapra",
+      "pt": "Chapéu Mole Antilocapra",
       "en": "Pronghorn Flop Hat"
     },
     "vendor": "trapper",
@@ -2766,7 +2766,7 @@
   {
     "id": "deer-cavalry-hat",
     "name": {
-      "pt": "Chapéu de Cavalaria de Veado",
+      "pt": "Chapéu Cavalaria Veado",
       "en": "Deer Cavalry Hat"
     },
     "vendor": "trapper",
@@ -2786,7 +2786,7 @@
   {
     "id": "bison-gamblers-hat",
     "name": {
-      "pt": "Chapéu de Apostador de Bisão",
+      "pt": "Chapéu Apostador Bisão",
       "en": "Bison Gambler's Hat"
     },
     "vendor": "trapper",
@@ -2810,7 +2810,7 @@
   {
     "id": "rat-infantry-hardee-hat",
     "name": {
-      "pt": "Chapéu Hardee de Infantaria de Rato",
+      "pt": "Chapéu Hardee Infantaria Rato",
       "en": "Rat Infantry Hardee Hat"
     },
     "vendor": "trapper",
@@ -2830,7 +2830,7 @@
   {
     "id": "stalker-accessory",
     "name": {
-      "pt": "Acessório de Espreitador",
+      "pt": "Acessório Espreitador",
       "en": "Stalker Accessory"
     },
     "vendor": "trapper",
@@ -2854,7 +2854,7 @@
   {
     "id": "scavenger-accessory",
     "name": {
-      "pt": "Acessório de Carniceiro",
+      "pt": "Acessório Saqueador",
       "en": "Scavenger Accessory"
     },
     "vendor": "trapper",
@@ -2898,7 +2898,7 @@
   {
     "id": "pilgrim-accessory",
     "name": {
-      "pt": "Acessório de Peregrino",
+      "pt": "Acessório Peregrino",
       "en": "Pilgrim Accessory"
     },
     "vendor": "trapper",
@@ -2922,7 +2922,7 @@
   {
     "id": "huntsman-accessory",
     "name": {
-      "pt": "Acessório de Caçador",
+      "pt": "Acessório Caçador",
       "en": "Huntsman Accessory"
     },
     "vendor": "trapper",
@@ -2946,7 +2946,7 @@
   {
     "id": "pioneer-accessory",
     "name": {
-      "pt": "Acessório de Pioneiro",
+      "pt": "Acessório Pioneiro",
       "en": "Pioneer Accessory"
     },
     "vendor": "trapper",
@@ -3010,7 +3010,7 @@
   {
     "id": "pursuer-accessory",
     "name": {
-      "pt": "Acessório de Perseguidor",
+      "pt": "Acessório Perseguidor",
       "en": "Pursuer Accessory"
     },
     "vendor": "trapper",
@@ -3054,7 +3054,7 @@
   {
     "id": "homestead-accessory",
     "name": {
-      "pt": "Acessório da Propriedade",
+      "pt": "Acessório Proprietário",
       "en": "Homestead Accessory"
     },
     "vendor": "trapper",
@@ -3074,7 +3074,7 @@
   {
     "id": "judicious-accessory",
     "name": {
-      "pt": "Acessório Criterioso",
+      "pt": "Acessório Judicioso",
       "en": "Judicious Accessory"
     },
     "vendor": "trapper",
@@ -3094,7 +3094,7 @@
   {
     "id": "rugged-wrangler-vest",
     "name": {
-      "pt": "Colete de Peão Rústico",
+      "pt": "Colete Domador Áspero",
       "en": "Rugged Wrangler Vest"
     },
     "vendor": "trapper",
@@ -3110,7 +3110,7 @@
   {
     "id": "hinterland-vest",
     "name": {
-      "pt": "Colete do Sertão",
+      "pt": "Colete Hinterland",
       "en": "Hinterland Vest"
     },
     "vendor": "trapper",
@@ -3142,7 +3142,7 @@
   {
     "id": "bear-batwing-chaps",
     "name": {
-      "pt": "Perneiras Batwing de Urso",
+      "pt": "Asas-de-Morcego Urso",
       "en": "Bear Batwing Chaps"
     },
     "vendor": "trapper",
@@ -3158,7 +3158,7 @@
   {
     "id": "ox-fringed-shotgun-chaps",
     "name": {
-      "pt": "Perneiras Franjadas de Boi",
+      "pt": "Escopeteiro Franjada Boi",
       "en": "Ox Fringed Shotgun Chaps"
     },
     "vendor": "trapper",
@@ -3174,7 +3174,7 @@
   {
     "id": "elk-fringed-shotgun-chaps",
     "name": {
-      "pt": "Perneiras Franjadas de Uapiti",
+      "pt": "Escopeteiro Franjada Uapiti",
       "en": "Elk Fringed Shotgun Chaps"
     },
     "vendor": "trapper",
@@ -3190,7 +3190,7 @@
   {
     "id": "moose-batwing-chaps",
     "name": {
-      "pt": "Perneiras Batwing de Alce",
+      "pt": "Asas-de-Morcego Alce",
       "en": "Moose Batwing Chaps"
     },
     "vendor": "trapper",
@@ -3206,7 +3206,7 @@
   {
     "id": "batwing-chaps",
     "name": {
-      "pt": "Perneiras Batwing de Veado",
+      "pt": "Asas-de-Morcego",
       "en": "Batwing Chaps"
     },
     "vendor": "trapper",
@@ -3222,7 +3222,7 @@
   {
     "id": "bear-fringed-shotgun-chaps",
     "name": {
-      "pt": "Perneiras Franjadas de Urso",
+      "pt": "Escopeteiro Franjada Urso",
       "en": "Bear Fringed Shotgun Chaps"
     },
     "vendor": "trapper",
@@ -3238,7 +3238,7 @@
   {
     "id": "sheep-batwing-chaps",
     "name": {
-      "pt": "Perneiras Batwing de Ovelha",
+      "pt": "Asas-de-Morcego Ovelha",
       "en": "Sheep Batwing Chaps"
     },
     "vendor": "trapper",
@@ -3254,7 +3254,7 @@
   {
     "id": "muskrat-half-chaps",
     "name": {
-      "pt": "Meias-Perneiras de Rato-Almiscarado",
+      "pt": "Perneira Rato-Almiscarado",
       "en": "Muskrat Half Chaps"
     },
     "vendor": "trapper",
@@ -3270,7 +3270,7 @@
   {
     "id": "deer-pelt-half-chaps",
     "name": {
-      "pt": "Meias-Perneiras de Pele de Veado",
+      "pt": "Perneira Pele de Veado",
       "en": "Deer Pelt Half Chaps"
     },
     "vendor": "trapper",
@@ -3286,7 +3286,7 @@
   {
     "id": "javelina-moccasins",
     "name": {
-      "pt": "Mocassins de Caititu",
+      "pt": "Mocassins Porco-do-Mato",
       "en": "Javelina Moccasins"
     },
     "vendor": "trapper",
@@ -3302,7 +3302,7 @@
   {
     "id": "skunk-trapper-boots",
     "name": {
-      "pt": "Botas de Armadilheiro de Cangambá",
+      "pt": "Botas Armadilheiro Gambá",
       "en": "Skunk Trapper Boots"
     },
     "vendor": "trapper",
@@ -3318,7 +3318,7 @@
   {
     "id": "moccasins",
     "name": {
-      "pt": "Mocassins de Cariacu",
+      "pt": "Mocassins",
       "en": "Moccasins"
     },
     "vendor": "trapper",
