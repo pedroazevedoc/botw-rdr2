@@ -181,6 +181,13 @@ export function HuntingMaterialCard({
             />
           ))}
         </div>
+
+        {material.notes?.[locale] && (
+          <p className="flex items-start gap-1.5 rounded-md bg-muted/50 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+            <Info className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
+            <span>{material.notes[locale]}</span>
+          </p>
+        )}
       </CardContent>
     </Card>
   );
