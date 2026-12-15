@@ -58,7 +58,7 @@ Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamen
     ├── config/            # Configuração de navegação, links do projeto e URL pública (navigation.ts, site.ts)
     ├── data/              # Dados estáticos bilíngues (vendors.json, materials.json, recipes.json)
     ├── i18n/              # Roteamento, navegação e request config do next-intl
-    ├── lib/               # Utilitários, validação, Visão Reversa, busca bilíngue, filtros, backup, metadados e testes unitários
+    ├── lib/               # Utilitários, validação, Visão Reversa, sincronização rápida, busca bilíngue, filtros, backup, metadados e testes unitários
     ├── store/             # Store Zustand persistido em localStorage (use-progress-store.ts)
     ├── types/             # Tipagem central de domínio e estado (game.ts)
     └── proxy.ts           # Proxy de detecção e redirecionamento de locale
