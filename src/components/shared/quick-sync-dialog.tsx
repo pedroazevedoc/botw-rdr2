@@ -37,15 +37,25 @@ const TOTAL_STEPS = 3;
 
 interface QuickSyncDialogProps {
   trigger?: React.ReactElement;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  hideTrigger?: boolean;
 }
 
-export function QuickSyncDialog({ trigger }: QuickSyncDialogProps) {
+export function QuickSyncDialog({
+  trigger,
+  open: controlledOpen,
+  onOpenChange: controlledOnOpenChange,
+  hideTrigger = false,
+}: QuickSyncDialogProps) {
   const locale = useLocale() as Locale;
   const t = useTranslations("quickSync");
   const tCategories = useTranslations("categories");
   const tToast = useTranslations("toast");
 
-  const [open, setOpen] = React.useState(false);
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false);
+  const open = controlledOpen ?? uncontrolledOpen;
+  const setOpen = controlledOnOpenChange ?? setUncontrolledOpen;
   const [step, setStep] = React.useState<WizardStep>(0);
   const [selectedRecipeIds, setSelectedRecipeIds] = React.useState<
     Set<RecipeId>
@@ -157,21 +167,23 @@ export function QuickSyncDialog({ trigger }: QuickSyncDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger
-        render={
-          trigger ?? (
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              aria-label={t("openButtonAria")}
-              title={t("openButtonTooltip")}
-            >
-              <ListChecks aria-hidden="true" />
-            </Button>
-          )
-        }
-      />
+      {!hideTrigger && (
+        <DialogTrigger
+          render={
+            trigger ?? (
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label={t("openButtonAria")}
+                title={t("openButtonTooltip")}
+              >
+                <ListChecks aria-hidden="true" />
+              </Button>
+            )
+          }
+        />
+      )}
 
       <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
