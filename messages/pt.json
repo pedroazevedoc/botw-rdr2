@@ -28,9 +28,13 @@
     "huntingList": "Lista de Caça",
     "openMenu": "Abrir menu de navegação",
     "closeMenu": "Fechar menu de navegação",
-    "primaryLabel": "Navegação principal"
+    "primaryLabel": "Navegação principal",
+    "sectionNavigation": "Navegação",
+    "sectionProgress": "Progresso",
+    "sectionPreferences": "Preferências"
   },
   "theme": {
+    "label": "Tema",
     "toggle": "Alternar tema",
     "light": "Catálogo (Claro)",
     "dark": "Noturno (Escuro)",

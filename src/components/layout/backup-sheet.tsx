@@ -32,12 +32,24 @@ interface PendingImport {
   stats: BackupParseStats;
 }
 
-export function BackupSheet() {
+interface BackupSheetProps {
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  hideTrigger?: boolean;
+}
+
+export function BackupSheet({
+  open: controlledOpen,
+  onOpenChange: controlledOnOpenChange,
+  hideTrigger = false,
+}: BackupSheetProps = {}) {
   const t = useTranslations("backup");
   const tToast = useTranslations("toast");
   const fileInputRef = React.useRef<HTMLInputElement>(null);
 
-  const [open, setOpen] = React.useState(false);
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false);
+  const open = controlledOpen ?? uncontrolledOpen;
+  const setOpen = controlledOnOpenChange ?? setUncontrolledOpen;
   const [pendingImport, setPendingImport] =
     React.useState<PendingImport | null>(null);
   const [confirmingReset, setConfirmingReset] = React.useState(false);
@@ -161,19 +173,21 @@ export function BackupSheet() {
 
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>
-      <SheetTrigger
-        render={
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            aria-label={t("openButtonAria")}
-            title={t("sheetTitle")}
-          />
-        }
-      >
-        <Database aria-hidden="true" />
-      </SheetTrigger>
+      {!hideTrigger && (
+        <SheetTrigger
+          render={
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label={t("openButtonAria")}
+              title={t("sheetTitle")}
+            />
+          }
+        >
+          <Database aria-hidden="true" />
+        </SheetTrigger>
+      )}
 
       <SheetContent
         side="right"

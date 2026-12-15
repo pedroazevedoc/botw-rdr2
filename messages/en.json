@@ -28,9 +28,13 @@
     "huntingList": "Hunting List",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
-    "primaryLabel": "Primary navigation"
+    "primaryLabel": "Primary navigation",
+    "sectionNavigation": "Navigation",
+    "sectionProgress": "Progress",
+    "sectionPreferences": "Preferences"
   },
   "theme": {
+    "label": "Theme",
     "toggle": "Toggle theme",
     "light": "Catalogue (Light)",
     "dark": "Night (Dark)",
