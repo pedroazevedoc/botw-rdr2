@@ -38,6 +38,38 @@ function clampNonNegative(value: number | undefined): number {
 }
 
 /**
+ * Calcula entregas implícitas de materiais lendários a partir de receitas já fabricadas.
+ * No RDR2, animais lendários são únicos: se o jogador já fabricou ao menos uma receita
+ * que exige uma pele/parte lendária em um vendedor, esse material lendário já foi caçado
+ * e entregue àquele vendedor, cobrindo todas as demais receitas pendentes que o utilizam.
+ */
+export function getImpliedLegendaryDeliveries(
+  recipes: readonly Recipe[],
+  completedSet: ReadonlySet<RecipeId>,
+  materialsById?: ReadonlyMap<MaterialId, Material>
+): Map<MaterialId, Partial<Record<VendorId, number>>> {
+  const implied = new Map<MaterialId, Partial<Record<VendorId, number>>>();
+  if (!materialsById || completedSet.size === 0) return implied;
+
+  for (const recipe of recipes) {
+    if (!completedSet.has(recipe.id)) continue;
+
+    for (const ingredient of recipe.ingredients) {
+      if (materialsById.get(ingredient.materialId)?.quality !== "legendary") {
+        continue;
+      }
+
+      const byVendor = implied.get(ingredient.materialId) ?? {};
+      const previous = byVendor[recipe.vendor] ?? 0;
+      byVendor[recipe.vendor] = Math.max(previous, ingredient.quantity);
+      implied.set(ingredient.materialId, byVendor);
+    }
+  }
+
+  return implied;
+}
+
+/**
  * Calcula a Lista de Caça Consolidada (Visão Reversa) a partir de receitas
  * pendentes e do progresso salvo do usuário.
  *
@@ -48,8 +80,9 @@ function clampNonNegative(value: number | undefined): number {
  * - `inInventory` (no inventário/cavalo) abate do total ainda não entregue
  *   (`remainingToDeliver`) para indicar quanto ainda falta caçar (`remainingToHunt`).
  * - Materiais lendários (`quality === "legendary"`) vêm de animais únicos que só podem
- *   ser caçados uma vez; vender a única pele lendária ao vendedor cobre todas as
- *   receitas pendentes que a utilizam (demanda não acumulativa por vendedor).
+ *   ser caçados uma vez; vender a única pele lendária ao vendedor (ou já ter fabricado
+ *   qualquer receita que a utilize naquele vendedor) cobre todas as receitas pendentes
+ *   que a utilizam (demanda não acumulativa por vendedor).
  */
 export function calculateHuntingList(
   recipes: readonly Recipe[],
@@ -57,6 +90,11 @@ export function calculateHuntingList(
   materialsById?: ReadonlyMap<MaterialId, Material>
 ): ConsolidatedMaterialNeed[] {
   const completedSet = new Set<RecipeId>(progress.completedRecipeIds);
+  const impliedLegendary = getImpliedLegendaryDeliveries(
+    recipes,
+    completedSet,
+    materialsById
+  );
   const accumulators = new Map<MaterialId, MaterialAccumulator>();
 
   for (const recipe of recipes) {
@@ -97,9 +135,13 @@ export function calculateHuntingList(
     for (const [vendorKey, required] of Object.entries(
       entry.requiredByVendor
     ) as Array<[VendorId, number]>) {
-      const delivered = clampNonNegative(
+      const explicitDelivered = clampNonNegative(
         materialProgress?.deliveredByVendor?.[vendorKey]
       );
+      const impliedDelivered = clampNonNegative(
+        impliedLegendary.get(materialId)?.[vendorKey]
+      );
+      const delivered = Math.max(explicitDelivered, impliedDelivered);
       const remaining = Math.max(0, required - delivered);
 
       byVendor[vendorKey] = { required, delivered, remaining };
@@ -188,7 +230,11 @@ export interface RecipeProgressInfo {
  */
 export function getRecipeProgress(
   recipe: Recipe,
-  progress: Pick<PersistedProgressState, "completedRecipeIds" | "materials">
+  progress: Pick<PersistedProgressState, "completedRecipeIds" | "materials">,
+  impliedLegendaryDeliveries?: ReadonlyMap<
+    MaterialId,
+    Partial<Record<VendorId, number>>
+  >
 ): RecipeProgressInfo {
   const completedSet = new Set<RecipeId>(progress.completedRecipeIds);
   const isCompleted = completedSet.has(recipe.id);
@@ -198,11 +244,15 @@ export function getRecipeProgress(
   let satisfiedIngredientsCount = 0;
 
   for (const ingredient of recipe.ingredients) {
-    const delivered = clampNonNegative(
+    const explicitDelivered = clampNonNegative(
       progress.materials[ingredient.materialId]?.deliveredByVendor?.[
         recipe.vendor
       ]
     );
+    const impliedDelivered = clampNonNegative(
+      impliedLegendaryDeliveries?.get(ingredient.materialId)?.[recipe.vendor]
+    );
+    const delivered = Math.max(explicitDelivered, impliedDelivered);
     if (delivered >= ingredient.quantity) {
       satisfiedIngredientsCount += 1;
     }

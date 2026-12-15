@@ -11,6 +11,7 @@ import type {
   MaterialProgress,
   Recipe,
   RecipeId,
+  VendorId,
 } from "@/types/game";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,10 @@ interface RecipeCardProps {
   recipe: Recipe;
   completedRecipeIds: readonly RecipeId[];
   materialsProgress: Record<string, MaterialProgress>;
+  impliedLegendaryDeliveries?: ReadonlyMap<
+    MaterialId,
+    Partial<Record<VendorId, number>>
+  >;
   onToggleCompleted: (recipeId: RecipeId) => void;
   onInspectMaterial: (materialId: MaterialId) => void;
 }
@@ -42,6 +47,7 @@ export function RecipeCard({
   recipe,
   completedRecipeIds,
   materialsProgress,
+  impliedLegendaryDeliveries,
   onToggleCompleted,
   onInspectMaterial,
 }: RecipeCardProps) {
@@ -50,10 +56,14 @@ export function RecipeCard({
   const tStatus = useTranslations("status");
   const tSheet = useTranslations("materialSheet");
 
-  const progressInfo = getRecipeProgress(recipe, {
-    completedRecipeIds: completedRecipeIds as RecipeId[],
-    materials: materialsProgress,
-  });
+  const progressInfo = getRecipeProgress(
+    recipe,
+    {
+      completedRecipeIds: completedRecipeIds as RecipeId[],
+      materials: materialsProgress,
+    },
+    impliedLegendaryDeliveries
+  );
 
   return (
     <Card
@@ -124,8 +134,13 @@ export function RecipeCard({
           {recipe.ingredients.map((ingredient) => {
             const material = MATERIALS_BY_ID.get(ingredient.materialId);
             const matProgress = materialsProgress[ingredient.materialId];
-            const delivered =
+            const explicitDelivered =
               matProgress?.deliveredByVendor?.[recipe.vendor] ?? 0;
+            const impliedDelivered =
+              impliedLegendaryDeliveries?.get(ingredient.materialId)?.[
+                recipe.vendor
+              ] ?? 0;
+            const delivered = Math.max(explicitDelivered, impliedDelivered);
             const inInventory = matProgress?.inInventory ?? 0;
             const isSatisfied =
               progressInfo.isCompleted || delivered >= ingredient.quantity;
