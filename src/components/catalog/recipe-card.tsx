@@ -129,6 +129,9 @@ export function RecipeCard({
             const inInventory = matProgress?.inInventory ?? 0;
             const isSatisfied =
               progressInfo.isCompleted || delivered >= ingredient.quantity;
+            const displayedCount = progressInfo.isCompleted
+              ? ingredient.quantity
+              : Math.min(delivered, ingredient.quantity);
             const materialName = material
               ? material.name[locale]
               : ingredient.materialId;
@@ -181,8 +184,7 @@ export function RecipeCard({
                         : "text-muted-foreground"
                     )}
                   >
-                    {Math.min(delivered, ingredient.quantity)}/
-                    {ingredient.quantity}
+                    {displayedCount}/{ingredient.quantity}
                   </span>
                   <Info
                     className="size-3 text-muted-foreground/60 opacity-0 transition-opacity group-hover/item:opacity-100"

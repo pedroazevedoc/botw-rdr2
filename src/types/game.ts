@@ -140,6 +140,7 @@ export interface ProgressActions {
   setHasHydrated: (hydrated: boolean) => void;
   toggleRecipeCompleted: (recipeId: RecipeId) => void;
   setRecipeCompleted: (recipeId: RecipeId, completed: boolean) => void;
+  setRecipesCompletedBatch: (recipeIds: RecipeId[], completed: boolean) => void;
   incrementInInventory: (materialId: MaterialId, amount?: number) => void;
   decrementInInventory: (materialId: MaterialId, amount?: number) => void;
   incrementDelivered: (
