@@ -1,7 +1,14 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { BookOpenCheck, Compass, HardDrive, Info, X } from "lucide-react";
+import {
+  BookOpenCheck,
+  Compass,
+  HardDrive,
+  Info,
+  ListChecks,
+  X,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,6 +23,7 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
+import { QuickSyncDialog } from "@/components/shared/quick-sync-dialog";
 
 const INTRO_STORAGE_KEY = "botw-rdr2-intro-dismissed";
 const INTRO_CHANGE_EVENT = "botw-rdr2-intro-change";
@@ -149,6 +157,25 @@ export function IntroBanner() {
               {tIntro("step3")}
             </li>
           </ol>
+        </div>
+
+        <div className="flex flex-col gap-3 rounded-md border border-primary/25 bg-primary/5 p-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-0.5">
+            <p className="text-sm font-semibold text-foreground">
+              {tIntro("existingProgressTitle")}
+            </p>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              {tIntro("existingProgressHint")}
+            </p>
+          </div>
+          <QuickSyncDialog
+            trigger={
+              <Button type="button" size="sm" className="shrink-0">
+                <ListChecks data-icon="inline-start" aria-hidden="true" />
+                <span>{tIntro("existingProgressCta")}</span>
+              </Button>
+            }
+          />
         </div>
       </CardContent>
 

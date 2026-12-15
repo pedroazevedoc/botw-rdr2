@@ -140,13 +140,16 @@
       "step2": "2. Track each material across 3 states: To Hunt → On Horse → Delivered.",
       "step3": "3. Search in English or Portuguese anytime (e.g., \"Cougar\" or \"Suçuarana\").",
       "storageNote": "Your progress is saved automatically in this browser. Use Export/Import JSON to back up or move your save across devices.",
+      "existingProgressTitle": "Already have progress in-game?",
+      "existingProgressHint": "You don't need to log materials first — simply mark already-crafted recipes directly in the Catalogue (or use the quick wizard) and their ingredients will be deducted automatically from the Hunting List.",
+      "existingProgressCta": "Sync in 3 steps",
       "dismissButton": "Got it, hide intro",
       "showIntroTooltip": "About & how to use"
     }
   },
   "catalogPage": {
     "title": "Vendor Catalogue",
-    "description": "Filter recipes and track required materials across Pearson, the Trapper, and the Fence.",
+    "description": "Filter recipes across Pearson, the Trapper, and the Fence. Already crafted in-game? Mark recipes directly as crafted to automatically deduct them from the Hunting List.",
     "progressSummary": "{completed} of {total} crafted",
     "markCrafted": "Mark crafted",
     "unmarkCrafted": "Unmark crafted",

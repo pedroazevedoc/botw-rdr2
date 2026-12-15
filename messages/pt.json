@@ -140,13 +140,16 @@
       "step2": "2. Controle o status de cada material: Falta caçar → No cavalo → Entregue.",
       "step3": "3. Pesquise em português ou inglês a qualquer momento (ex.: \"Cougar\" ou \"Suçuarana\").",
       "storageNote": "Seu progresso fica salvo automaticamente neste navegador. Use Exportar/Importar JSON para fazer backup ou transferir entre dispositivos.",
+      "existingProgressTitle": "Já tem progresso no jogo?",
+      "existingProgressHint": "Você não precisa registrar os materiais antes — basta marcar direto o que já fabricou no Catálogo (ou usar o assistente rápido) que os ingredientes são abatidos automaticamente da Lista de Caça.",
+      "existingProgressCta": "Sincronizar em 3 passos",
       "dismissButton": "Entendi, ocultar introdução",
       "showIntroTooltip": "Sobre o site e como usar"
     }
   },
   "catalogPage": {
     "title": "Catálogo por Vendedor",
-    "description": "Filtre receitas e acompanhe ingredientes necessários para o Pearson, Armadilheiro e Receptador.",
+    "description": "Filtre receitas do Pearson, Armadilheiro e Receptador. Já fabricou no jogo? Marque direto como fabricado para abater automaticamente da Lista de Caça.",
     "progressSummary": "{completed} de {total} fabricados",
     "markCrafted": "Marcar fabricado",
     "unmarkCrafted": "Desmarcar fabricado",
