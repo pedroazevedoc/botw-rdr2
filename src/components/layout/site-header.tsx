@@ -20,6 +20,7 @@ import {
 import { BackupSheet } from "@/components/layout/backup-sheet";
 import { LocaleSwitcher } from "@/components/layout/locale-switcher";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { QuickSyncDialog } from "@/components/shared/quick-sync-dialog";
 import { BrandMark } from "@/components/shared/brand-mark";
 
 const ROUTE_ICONS: Record<
@@ -86,6 +87,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <LocaleSwitcher />
+          <QuickSyncDialog />
           <BackupSheet />
           <ThemeToggle />
 
