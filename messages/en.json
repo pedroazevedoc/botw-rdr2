@@ -155,7 +155,9 @@
     "groupByCategory": "By Category",
     "groupByOutfitSet": "By Garment Set",
     "standaloneClothingTitle": "Non-Set Piece Clothing",
-    "saddlesSectionTitle": "Saddles"
+    "saddlesSectionTitle": "Saddles",
+    "markSectionAll": "Mark all",
+    "unmarkSectionAll": "Unmark all"
   },
   "huntingListPage": {
     "title": "Consolidated Hunting List",
@@ -258,6 +260,9 @@
   },
   "toast": {
     "undo": "Undo",
-    "recipeCrafted": "{name} marked as crafted"
+    "recipeCrafted": "{name} marked as crafted",
+    "recipeCraftedWithPrereqs": "{name} (+{count} prerequisites) marked as crafted",
+    "sectionMarked": "{section}: {count} recipes marked as crafted",
+    "sectionUnmarked": "{section}: {count} recipes unmarked"
   }
 }

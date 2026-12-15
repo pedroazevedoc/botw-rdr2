@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { LayoutGrid, Layers, RotateCcw, SearchX } from "lucide-react";
+import { CheckCheck, LayoutGrid, Layers, RotateCcw, SearchX } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   getRecipesByVendor,
@@ -16,6 +16,11 @@ import {
   type CatalogFilterState,
   type CatalogRecipeStatusFilter,
 } from "@/lib/filters";
+import {
+  collectRecipesWithPrerequisites,
+  collectRecipeWithPrerequisites,
+  getSectionBatchState,
+} from "@/lib/quick-sync";
 import { createRecipeSearchIndex, searchRecipeIds } from "@/lib/search";
 import { useProgressStore } from "@/store/use-progress-store";
 import type {
@@ -211,33 +216,116 @@ export function VendorCatalog() {
     (state) => state.completedRecipeIds
   );
   const materialsProgress = useProgressStore((state) => state.materials);
-  const toggleRecipeCompleted = useProgressStore(
-    (state) => state.toggleRecipeCompleted
-  );
   const setRecipeCompleted = useProgressStore(
     (state) => state.setRecipeCompleted
   );
+  const setRecipesCompletedBatch = useProgressStore(
+    (state) => state.setRecipesCompletedBatch
+  );
+
+  const completedRecipeSet = useMemo(
+    () => new Set(completedRecipeIds),
+    [completedRecipeIds]
+  );
 
   const handleToggleRecipe = (recipeId: RecipeId) => {
-    const wasCompleted = completedRecipeIds.includes(recipeId);
-    toggleRecipeCompleted(recipeId);
+    const wasCompleted = completedRecipeSet.has(recipeId);
 
-    if (!wasCompleted) {
-      const recipe = RECIPES_BY_ID.get(recipeId);
-      if (!recipe) return;
+    if (wasCompleted) {
+      setRecipeCompleted(recipeId, false);
+      return;
+    }
+
+    const idsToComplete = collectRecipeWithPrerequisites(
+      recipeId,
+      RECIPES_BY_ID
+    );
+    const newlyCompletedIds = idsToComplete.filter(
+      (id) => !completedRecipeSet.has(id)
+    );
+
+    if (newlyCompletedIds.length === 0) return;
+
+    setRecipesCompletedBatch(newlyCompletedIds, true);
+
+    const recipe = RECIPES_BY_ID.get(recipeId);
+    if (!recipe) return;
+
+    const autoPrereqCount = newlyCompletedIds.length - 1;
+    const title =
+      autoPrereqCount > 0
+        ? tToast("recipeCraftedWithPrereqs", {
+            name: recipe.name[locale],
+            count: autoPrereqCount,
+          })
+        : tToast("recipeCrafted", { name: recipe.name[locale] });
+
+    const id = toast.add({
+      type: "success",
+      title,
+      actionProps: {
+        children: tToast("undo"),
+        onClick: () => {
+          setRecipesCompletedBatch(newlyCompletedIds, false);
+          toast.close(id);
+        },
+      },
+    });
+  };
+
+  const handleToggleSection = (title: string, items: readonly Recipe[]) => {
+    const { allCompleted } = getSectionBatchState(items, completedRecipeSet);
+
+    if (allCompleted) {
+      const idsToUnmark = items
+        .map((r) => r.id)
+        .filter((id) => completedRecipeSet.has(id));
+      if (idsToUnmark.length === 0) return;
+
+      setRecipesCompletedBatch(idsToUnmark, false);
 
       const id = toast.add({
-        type: "success",
-        title: tToast("recipeCrafted", { name: recipe.name[locale] }),
+        type: "info",
+        title: tToast("sectionUnmarked", {
+          section: title,
+          count: idsToUnmark.length,
+        }),
         actionProps: {
           children: tToast("undo"),
           onClick: () => {
-            setRecipeCompleted(recipeId, false);
+            setRecipesCompletedBatch(idsToUnmark, true);
             toast.close(id);
           },
         },
       });
+      return;
     }
+
+    const idsToComplete = collectRecipesWithPrerequisites(
+      items.map((r) => r.id),
+      RECIPES_BY_ID
+    );
+    const newlyCompletedIds = idsToComplete.filter(
+      (id) => !completedRecipeSet.has(id)
+    );
+    if (newlyCompletedIds.length === 0) return;
+
+    setRecipesCompletedBatch(newlyCompletedIds, true);
+
+    const id = toast.add({
+      type: "success",
+      title: tToast("sectionMarked", {
+        section: title,
+        count: newlyCompletedIds.length,
+      }),
+      actionProps: {
+        children: tToast("undo"),
+        onClick: () => {
+          setRecipesCompletedBatch(newlyCompletedIds, false);
+          toast.close(id);
+        },
+      },
+    });
   };
 
   const activeVendorRecipes = RECIPES_BY_VENDOR[activeVendor];
@@ -457,30 +545,66 @@ export function VendorCatalog() {
             </Empty>
           ) : (
             <div className="flex flex-col gap-8">
-              {recipeGroups.map(({ key, title, items }, index) => (
-                <section key={key} className="flex flex-col gap-4">
-                  {index > 0 && <Separator />}
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-xl font-bold text-foreground">
-                      {title}
-                    </h2>
-                    <Badge variant="secondary">{items.length}</Badge>
-                  </div>
+              {recipeGroups.map(({ key, title, items }, index) => {
+                const sectionState = getSectionBatchState(
+                  items,
+                  completedRecipeSet
+                );
 
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {items.map((recipe) => (
-                      <RecipeCard
-                        key={recipe.id}
-                        recipe={recipe}
-                        completedRecipeIds={completedRecipeIds}
-                        materialsProgress={materialsProgress}
-                        onToggleCompleted={handleToggleRecipe}
-                        onInspectMaterial={setSelectedMaterialId}
-                      />
-                    ))}
-                  </div>
-                </section>
-              ))}
+                return (
+                  <section key={key} className="flex flex-col gap-4">
+                    {index > 0 && <Separator />}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <h2 className="text-xl font-bold text-foreground">
+                          {title}
+                        </h2>
+                        <Badge variant="secondary" className="tabular-nums">
+                          {sectionState.completedCount}/{sectionState.totalCount}
+                        </Badge>
+                      </div>
+
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="xs"
+                        onClick={() => handleToggleSection(title, items)}
+                      >
+                        {sectionState.allCompleted ? (
+                          <>
+                            <RotateCcw
+                              data-icon="inline-start"
+                              aria-hidden="true"
+                            />
+                            <span>{tCatalog("unmarkSectionAll")}</span>
+                          </>
+                        ) : (
+                          <>
+                            <CheckCheck
+                              data-icon="inline-start"
+                              aria-hidden="true"
+                            />
+                            <span>{tCatalog("markSectionAll")}</span>
+                          </>
+                        )}
+                      </Button>
+                    </div>
+
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {items.map((recipe) => (
+                        <RecipeCard
+                          key={recipe.id}
+                          recipe={recipe}
+                          completedRecipeIds={completedRecipeIds}
+                          materialsProgress={materialsProgress}
+                          onToggleCompleted={handleToggleRecipe}
+                          onInspectMaterial={setSelectedMaterialId}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
             </div>
           )}
         </TabsContent>

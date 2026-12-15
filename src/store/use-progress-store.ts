@@ -118,6 +118,28 @@ export const useProgressStore = create<ProgressStore>()(
           return state;
         }),
 
+      setRecipesCompletedBatch: (recipeIds: RecipeId[], completed: boolean) => {
+        if (recipeIds.length === 0) return;
+
+        set((state) => {
+          const nextSet = new Set(state.completedRecipeIds);
+          let changed = false;
+
+          for (const id of recipeIds) {
+            if (completed && !nextSet.has(id)) {
+              nextSet.add(id);
+              changed = true;
+            } else if (!completed && nextSet.has(id)) {
+              nextSet.delete(id);
+              changed = true;
+            }
+          }
+
+          if (!changed) return state;
+          return { completedRecipeIds: Array.from(nextSet) };
+        });
+      },
+
       incrementInInventory: (materialId: MaterialId, amount = 1) => {
         const delta = sanitizeCount(amount);
         if (delta === 0) return;

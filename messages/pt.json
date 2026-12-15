@@ -155,7 +155,9 @@
     "groupByCategory": "Por Categoria",
     "groupByOutfitSet": "Por Conjunto",
     "standaloneClothingTitle": "Peças Avulsas",
-    "saddlesSectionTitle": "Selas"
+    "saddlesSectionTitle": "Selas",
+    "markSectionAll": "Marcar tudo",
+    "unmarkSectionAll": "Desmarcar tudo"
   },
   "huntingListPage": {
     "title": "Lista de Caça Consolidada",
@@ -258,6 +260,9 @@
   },
   "toast": {
     "undo": "Desfazer",
-    "recipeCrafted": "{name} marcada como fabricada"
+    "recipeCrafted": "{name} marcada como fabricada",
+    "recipeCraftedWithPrereqs": "{name} (+{count} pré-requisitos) marcada como fabricada",
+    "sectionMarked": "{section}: {count} receitas marcadas como fabricadas",
+    "sectionUnmarked": "{section}: {count} receitas desmarcadas"
   }
 }
