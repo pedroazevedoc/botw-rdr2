@@ -538,7 +538,7 @@ export function VendorCatalog() {
                 <EmptyMedia variant="icon">
                   <SearchX aria-hidden="true" />
                 </EmptyMedia>
-                <EmptyTitle className="font-serif text-lg">
+                <EmptyTitle className="text-lg">
                   {tFilters("emptyTitle")}
                 </EmptyTitle>
                 <EmptyDescription>

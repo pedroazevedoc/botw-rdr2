@@ -76,7 +76,7 @@ export function RecipeCard({
         <div className="flex items-start justify-between gap-2">
           <CardTitle
             className={cn(
-              "font-serif text-base leading-snug",
+              "text-base leading-snug",
               progressInfo.isCompleted && "line-through text-muted-foreground"
             )}
           >

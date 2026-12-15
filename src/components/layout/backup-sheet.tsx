@@ -194,7 +194,7 @@ export function BackupSheet({
         className="w-full overflow-y-auto sm:max-w-sm"
       >
         <SheetHeader className="border-b border-border pb-4">
-          <SheetTitle className="font-serif text-lg">
+          <SheetTitle className="text-lg">
             {t("sheetTitle")}
           </SheetTitle>
           <SheetDescription>{t("sheetDescription")}</SheetDescription>
@@ -213,11 +213,12 @@ export function BackupSheet({
             </p>
           </div>
 
+          {/* Export Section */}
           <section className="flex flex-col gap-2">
-            <h3 className="font-serif text-sm font-semibold text-foreground">
+            <h3 className="text-sm font-semibold text-foreground">
               {t("exportTitle")}
             </h3>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               {t("exportDescription")}
             </p>
             <Button
@@ -233,11 +234,12 @@ export function BackupSheet({
 
           <Separator />
 
+          {/* Import Section */}
           <section className="flex flex-col gap-2">
-            <h3 className="font-serif text-sm font-semibold text-foreground">
+            <h3 className="text-sm font-semibold text-foreground">
               {t("importTitle")}
             </h3>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               {t("importDescription")}
             </p>
 
@@ -259,12 +261,13 @@ export function BackupSheet({
               <span>{t("selectFileButton")}</span>
             </Button>
 
+            {/* Preview Section */}
             {pendingImport && (
               <div className="mt-1 flex flex-col gap-2.5 rounded-md border border-border bg-card p-3">
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                   {t("previewTitle")}
                 </p>
-                <p className="text-xs text-foreground tabular-nums">
+                <p className="text-sm text-foreground tabular-nums">
                   {t("previewStats", {
                     recipes: pendingImport.stats.completedRecipesCount,
                     materials: pendingImport.stats.trackedMaterialsCount,
@@ -301,11 +304,12 @@ export function BackupSheet({
 
           <Separator />
 
+          {/* Reset Section */}
           <section className="flex flex-col gap-2">
-            <h3 className="font-serif text-sm font-semibold text-foreground">
+            <h3 className="text-sm font-semibold text-foreground">
               {t("resetTitle")}
             </h3>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               {t("resetDescription")}
             </p>
 

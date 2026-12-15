@@ -129,7 +129,7 @@ export function IntroBanner() {
           </Button>
         </CardAction>
 
-        <CardTitle className="font-serif text-lg sm:text-xl">
+        <CardTitle className="text-lg sm:text-xl">
           {tIntro("subtitle")}
         </CardTitle>
         <CardDescription className="max-w-3xl text-sm leading-relaxed">

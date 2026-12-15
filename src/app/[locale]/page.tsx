@@ -38,11 +38,11 @@ export default async function HomePage() {
             <Badge variant="outline">{tHome("eyebrow")}</Badge>
             <Badge variant="secondary">{tHome("phaseBadge")}</Badge>
           </div>
-          <h1 className="max-w-3xl text-3xl font-bold leading-tight text-foreground sm:text-4xl">
+          <h1 className="max-w-3xl text-2xl font-bold leading-tight text-foreground sm:text-3xl">
             {tHome("headline")}
           </h1>
           <CardDescription className="max-w-2xl text-base leading-relaxed sm:text-lg">
-            {tHome("lead")}
+            {tHome("lead")} 
           </CardDescription>
         </CardHeader>
 
@@ -88,7 +88,7 @@ export default async function HomePage() {
             <Card key={id}>
               <CardHeader className="gap-2">
                 <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="font-serif text-xl">
+                  <CardTitle className="text-xl">
                     {tVendors(`${id}.name`)}
                   </CardTitle>
                   <span className="flex size-8 items-center justify-center rounded-sm border border-border bg-secondary text-primary">
