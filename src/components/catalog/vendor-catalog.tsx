@@ -6,9 +6,11 @@ import { useLocale, useTranslations } from "next-intl";
 import {
   getRecipesByVendor,
   MATERIALS_BY_ID,
+  RECIPES,
   RECIPES_BY_ID,
   VENDORS,
 } from "@/lib/game-data";
+import { getImpliedLegendaryDeliveries } from "@/lib/hunting-list";
 import {
   DEFAULT_CATALOG_FILTERS,
   filterVendorRecipes,
@@ -228,6 +230,16 @@ export function VendorCatalog() {
     [completedRecipeIds]
   );
 
+  const impliedLegendaryDeliveries = useMemo(
+    () =>
+      getImpliedLegendaryDeliveries(
+        RECIPES,
+        completedRecipeSet,
+        MATERIALS_BY_ID
+      ),
+    [completedRecipeSet]
+  );
+
   const handleToggleRecipe = (recipeId: RecipeId) => {
     const wasCompleted = completedRecipeSet.has(recipeId);
 
@@ -351,7 +363,8 @@ export function VendorCatalog() {
         activeVendorRecipes,
         { completedRecipeIds, materials: materialsProgress },
         filters,
-        matchingRecipeIds
+        matchingRecipeIds,
+        impliedLegendaryDeliveries
       ),
     [
       activeVendorRecipes,
@@ -359,6 +372,7 @@ export function VendorCatalog() {
       materialsProgress,
       filters,
       matchingRecipeIds,
+      impliedLegendaryDeliveries,
     ]
   );
 
@@ -597,6 +611,9 @@ export function VendorCatalog() {
                           recipe={recipe}
                           completedRecipeIds={completedRecipeIds}
                           materialsProgress={materialsProgress}
+                          impliedLegendaryDeliveries={
+                            impliedLegendaryDeliveries
+                          }
                           onToggleCompleted={handleToggleRecipe}
                           onInspectMaterial={setSelectedMaterialId}
                         />

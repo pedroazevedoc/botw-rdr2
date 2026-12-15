@@ -108,7 +108,11 @@ export function filterVendorRecipes(
   recipes: readonly Recipe[],
   progress: Pick<PersistedProgressState, "completedRecipeIds" | "materials">,
   filters: CatalogFilterState,
-  matchingRecipeIds: ReadonlySet<RecipeId> | null
+  matchingRecipeIds: ReadonlySet<RecipeId> | null,
+  impliedLegendaryDeliveries?: ReadonlyMap<
+    MaterialId,
+    Partial<Record<VendorId, number>>
+  >
 ): Recipe[] {
   return recipes.filter((recipe) => {
     if (matchingRecipeIds && !matchingRecipeIds.has(recipe.id)) {
@@ -120,7 +124,11 @@ export function filterVendorRecipes(
     }
 
     if (filters.status !== "all") {
-      const info = getRecipeProgress(recipe, progress);
+      const info = getRecipeProgress(
+        recipe,
+        progress,
+        impliedLegendaryDeliveries
+      );
       if (filters.status === "completed" && !info.isCompleted) return false;
       if (filters.status === "pending" && info.isCompleted) return false;
       if (filters.status === "ready" && !info.readyToCraft) return false;

@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   calculateHuntingList,
   getHuntingListSummary,
+  getImpliedLegendaryDeliveries,
   getRecipeProgress,
 } from "../hunting-list.ts";
 import type {
@@ -282,5 +283,42 @@ describe("calculateHuntingList", () => {
     assert.equal(deliveredNeeds[0].remainingToHunt, 0);
     assert.equal(deliveredNeeds[0].remainingToDeliver, 0);
     assert.equal(deliveredNeeds[0].status, "delivered");
+
+    // Marcar 1 receita lendária como fabricada (sem entrega manual) implica
+    // que a pele lendária única já foi caçada e entregue ao vendedor.
+    const craftedOneProgress: PersistedProgressState = {
+      version: 1,
+      completedRecipeIds: ["legendary-alligator-gamblers-hat"],
+      materials: {},
+    };
+
+    const impliedNeeds = calculateHuntingList(
+      legendaryRecipes,
+      craftedOneProgress,
+      legendaryMaterials
+    );
+    assert.equal(impliedNeeds.length, 1);
+    assert.equal(impliedNeeds[0].pendingRecipeIds.length, 2);
+    assert.equal(impliedNeeds[0].remainingToHunt, 0);
+    assert.equal(impliedNeeds[0].remainingToDeliver, 0);
+    assert.equal(impliedNeeds[0].status, "delivered");
+    assert.deepEqual(impliedNeeds[0].byVendor.trapper, {
+      required: 1,
+      delivered: 1,
+      remaining: 0,
+    });
+
+    const impliedMap = getImpliedLegendaryDeliveries(
+      legendaryRecipes,
+      new Set(craftedOneProgress.completedRecipeIds),
+      legendaryMaterials
+    );
+    const vestProgress = getRecipeProgress(
+      legendaryRecipes[1],
+      craftedOneProgress,
+      impliedMap
+    );
+    assert.equal(vestProgress.satisfiedIngredientsCount, 1);
+    assert.equal(vestProgress.readyToCraft, true);
   });
 });
