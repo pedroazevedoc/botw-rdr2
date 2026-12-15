@@ -263,6 +263,32 @@
     "recipeCrafted": "{name} marcada como fabricada",
     "recipeCraftedWithPrereqs": "{name} (+{count} pré-requisitos) marcada como fabricada",
     "sectionMarked": "{section}: {count} receitas marcadas como fabricadas",
-    "sectionUnmarked": "{section}: {count} receitas desmarcadas"
+    "sectionUnmarked": "{section}: {count} receitas desmarcadas",
+    "quickSyncApplied": "Progresso sincronizado ({recipes} receitas · {materials} entregas lendárias)"
+  },
+  "quickSync": {
+    "openButtonAria": "Sincronizar progresso existente no jogo",
+    "openButtonTooltip": "Sincronizar progresso existente",
+    "dialogTitle": "Sincronizar progresso existente",
+    "dialogDescription": "Marque rapidamente o que você já concluiu no RDR2 em 3 passos simples. Você pode desfazer depois.",
+    "stepCounter": "Passo {current} de {total}",
+    "stepPearson": "1. Pearson",
+    "stepLegendaries": "2. Lendários",
+    "stepTrapper": "3. Armadilheiro",
+    "pearsonSatchelsTitle": "Já tenho a Bolsa Lenda do Leste",
+    "pearsonSatchelsDescription": "Marca todas as 7 bolsas do Pearson como fabricadas de uma vez.",
+    "pearsonCampTitle": "Melhorias do Acampamento concluídas",
+    "legendariesOptionLabel": "Também marcar o Amuleto / Talismã correspondente no Receptador como fabricado",
+    "legendariesTitle": "Animais Lendários já caçados",
+    "legendariesDescription": "Marca automaticamente a pele lendária como entregue ao Armadilheiro (e o Amuleto/Talismã, se marcado acima).",
+    "selectAll": "Marcar todos",
+    "clearSelection": "Limpar",
+    "trapperOutfitsTitle": "Conjuntos completos do Armadilheiro já comprados",
+    "trapperSaddlesTitle": "Selas já fabricadas",
+    "itemsCount": "{count, plural, =1 {1 item} other {# itens}}",
+    "selectionSummary": "{recipes} receitas · {legendaries} lendários",
+    "back": "Voltar",
+    "next": "Próximo",
+    "apply": "Aplicar progresso"
   }
 }

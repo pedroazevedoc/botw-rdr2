@@ -135,12 +135,24 @@ export interface PersistedProgressState {
   materials: Record<MaterialId, MaterialProgress>;
 }
 
+export interface BulkDeliveredUpdate {
+  materialId: MaterialId;
+  vendor: VendorId;
+  minDelivered: number;
+}
+
+export interface BulkSyncPayload {
+  completedRecipeIdsToAdd: RecipeId[];
+  deliveredUpdates: BulkDeliveredUpdate[];
+}
+
 /** Ações expostas pelo store Zustand de progresso. */
 export interface ProgressActions {
   setHasHydrated: (hydrated: boolean) => void;
   toggleRecipeCompleted: (recipeId: RecipeId) => void;
   setRecipeCompleted: (recipeId: RecipeId, completed: boolean) => void;
   setRecipesCompletedBatch: (recipeIds: RecipeId[], completed: boolean) => void;
+  applyBulkSync: (payload: BulkSyncPayload) => void;
   incrementInInventory: (materialId: MaterialId, amount?: number) => void;
   decrementInInventory: (materialId: MaterialId, amount?: number) => void;
   incrementDelivered: (

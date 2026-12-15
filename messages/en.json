@@ -263,6 +263,32 @@
     "recipeCrafted": "{name} marked as crafted",
     "recipeCraftedWithPrereqs": "{name} (+{count} prerequisites) marked as crafted",
     "sectionMarked": "{section}: {count} recipes marked as crafted",
-    "sectionUnmarked": "{section}: {count} recipes unmarked"
+    "sectionUnmarked": "{section}: {count} recipes unmarked",
+    "quickSyncApplied": "Progress synced ({recipes} recipes · {materials} legendary deliveries)"
+  },
+  "quickSync": {
+    "openButtonAria": "Sync existing in-game progress",
+    "openButtonTooltip": "Sync existing progress",
+    "dialogTitle": "Sync existing progress",
+    "dialogDescription": "Quickly check off what you already finished in RDR2 in 3 fast steps. You can undo right after.",
+    "stepCounter": "Step {current} of {total}",
+    "stepPearson": "1. Pearson",
+    "stepLegendaries": "2. Legendaries",
+    "stepTrapper": "3. Trapper",
+    "pearsonSatchelsTitle": "I already have the Legend of the East Satchel",
+    "pearsonSatchelsDescription": "Marks all 7 Pearson satchels as crafted at once.",
+    "pearsonCampTitle": "Completed Camp Upgrades",
+    "legendariesOptionLabel": "Also mark the matching Fence Trinket / Talisman as crafted",
+    "legendariesTitle": "Legendary Animals already hunted",
+    "legendariesDescription": "Automatically marks the legendary pelt as delivered to the Trapper (plus the Trinket/Talisman if checked above).",
+    "selectAll": "Select all",
+    "clearSelection": "Clear",
+    "trapperOutfitsTitle": "Completed Trapper Garment Sets",
+    "trapperSaddlesTitle": "Crafted Saddles",
+    "itemsCount": "{count, plural, =1 {1 item} other {# items}}",
+    "selectionSummary": "{recipes} recipes · {legendaries} legendaries",
+    "back": "Back",
+    "next": "Next",
+    "apply": "Apply progress"
   }
 }

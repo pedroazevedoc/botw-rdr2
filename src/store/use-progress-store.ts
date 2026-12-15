@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type {
+  BulkSyncPayload,
   MaterialId,
   MaterialProgress,
   PersistedProgressState,
@@ -137,6 +138,48 @@ export const useProgressStore = create<ProgressStore>()(
 
           if (!changed) return state;
           return { completedRecipeIds: Array.from(nextSet) };
+        });
+      },
+
+      applyBulkSync: (payload: BulkSyncPayload) => {
+        if (
+          payload.completedRecipeIdsToAdd.length === 0 &&
+          payload.deliveredUpdates.length === 0
+        ) {
+          return;
+        }
+
+        set((state) => {
+          const nextCompleted = new Set(state.completedRecipeIds);
+          for (const recipeId of payload.completedRecipeIdsToAdd) {
+            nextCompleted.add(recipeId);
+          }
+
+          let nextMaterials = state.materials;
+          for (const update of payload.deliveredUpdates) {
+            const minCount = sanitizeCount(update.minDelivered);
+            if (minCount === 0) continue;
+
+            nextMaterials = updateMaterialRecord(
+              nextMaterials,
+              update.materialId,
+              (current) => ({
+                ...current,
+                deliveredByVendor: {
+                  ...current.deliveredByVendor,
+                  [update.vendor]: Math.max(
+                    current.deliveredByVendor[update.vendor] ?? 0,
+                    minCount
+                  ),
+                },
+              })
+            );
+          }
+
+          return {
+            completedRecipeIds: Array.from(nextCompleted),
+            materials: nextMaterials,
+          };
         });
       },
 
