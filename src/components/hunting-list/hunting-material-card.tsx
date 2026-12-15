@@ -85,7 +85,7 @@ export function HuntingMaterialCard({
                 onClick={() => onInspectMaterial(need.materialId)}
                 className="rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <CardTitle className="font-serif text-lg leading-snug underline-offset-4 hover:text-primary hover:underline">
+                <CardTitle className="text-lg leading-snug underline-offset-4 hover:text-primary hover:underline">
                   {materialName}
                 </CardTitle>
               </button>
@@ -125,7 +125,7 @@ export function HuntingMaterialCard({
             </span>
             <span
               className={cn(
-                "font-serif text-2xl font-bold tabular-nums",
+                "text-2xl font-bold tabular-nums",
                 need.remainingToHunt > 0
                   ? "text-status-missing"
                   : "text-status-delivered"

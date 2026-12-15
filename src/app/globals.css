@@ -9,7 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
   --font-serif: var(--font-editorial);
-  --font-heading: var(--font-editorial);
+  --font-heading: var(--font-body);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-card: var(--card);
@@ -126,6 +126,6 @@
   h2,
   h3,
   h4 {
-    @apply font-serif tracking-tight;
+    @apply font-sans tracking-tight;
   }
 }

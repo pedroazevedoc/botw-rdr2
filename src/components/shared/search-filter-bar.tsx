@@ -80,7 +80,7 @@ export function SearchFilterBar({
               className="w-full overflow-y-auto sm:max-w-sm"
             >
               <SheetHeader className="border-b border-border pb-4">
-                <SheetTitle className="font-serif text-lg">
+                <SheetTitle className="text-lg">
                   {sheetTitle}
                 </SheetTitle>
                 <SheetDescription>{sheetDescription}</SheetDescription>

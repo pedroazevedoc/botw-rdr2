@@ -109,7 +109,7 @@ export function MaterialDetailSheet({
         {material && (
           <>
             <SheetHeader className="gap-2 border-b border-border pb-4">
-              <SheetTitle className="pr-8 font-serif text-xl leading-snug">
+              <SheetTitle className="pr-8 text-xl leading-snug">
                 {material.name[locale]}
               </SheetTitle>
               <SheetDescription>{material.name[altLocale]}</SheetDescription>
@@ -123,7 +123,7 @@ export function MaterialDetailSheet({
 
             <div className="flex flex-col gap-5 p-4">
               <section className="flex flex-col gap-3">
-                <h3 className="flex items-center gap-1.5 font-serif text-sm font-semibold uppercase tracking-wider text-primary">
+                <h3 className="flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-primary">
                   <Compass className="size-4" aria-hidden="true" />
                   <span>{tSheet("guideTitle")}</span>
                 </h3>
@@ -179,7 +179,7 @@ export function MaterialDetailSheet({
               <Separator />
 
               <section className="flex flex-col gap-3">
-                <h3 className="font-serif text-sm font-semibold uppercase tracking-wider text-primary">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-primary">
                   {tSheet("progressTitle")}
                 </h3>
 
@@ -242,7 +242,7 @@ export function MaterialDetailSheet({
               <Separator />
 
               <section className="flex flex-col gap-3">
-                <h3 className="font-serif text-sm font-semibold uppercase tracking-wider text-primary">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-primary">
                   {tSheet("pendingRecipesTitle")}
                 </h3>
 

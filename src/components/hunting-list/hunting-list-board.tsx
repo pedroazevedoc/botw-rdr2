@@ -205,7 +205,7 @@ export function HuntingListBoard() {
         <Card>
           <CardHeader className="gap-1">
             <CardDescription>{tPage("summaryToHunt")}</CardDescription>
-            <CardTitle className="font-serif text-3xl text-status-missing tabular-nums">
+            <CardTitle className="text-3xl text-status-missing tabular-nums">
               {summary.totalUnitsToHunt}
             </CardTitle>
           </CardHeader>
@@ -214,7 +214,7 @@ export function HuntingListBoard() {
         <Card>
           <CardHeader className="gap-1">
             <CardDescription>{tPage("summaryInInventory")}</CardDescription>
-            <CardTitle className="font-serif text-3xl text-status-inventory tabular-nums">
+            <CardTitle className="text-3xl text-status-inventory tabular-nums">
               {summary.totalUnitsInInventory}
             </CardTitle>
           </CardHeader>
@@ -223,7 +223,7 @@ export function HuntingListBoard() {
         <Card>
           <CardHeader className="gap-1">
             <CardDescription>{tPage("summaryReadyDelivered")}</CardDescription>
-            <CardTitle className="font-serif text-3xl text-status-delivered tabular-nums">
+            <CardTitle className="text-3xl text-status-delivered tabular-nums">
               {summary.deliveredCount}/{summary.totalMaterials}
             </CardTitle>
           </CardHeader>
@@ -286,7 +286,7 @@ export function HuntingListBoard() {
                 aria-hidden="true"
               />
             </EmptyMedia>
-            <EmptyTitle className="font-serif text-lg">
+            <EmptyTitle className="text-lg">
               {tPage("allDoneTitle")}
             </EmptyTitle>
             <EmptyDescription>{tPage("allDoneDescription")}</EmptyDescription>
@@ -298,7 +298,7 @@ export function HuntingListBoard() {
             <EmptyMedia variant="icon">
               <SearchX aria-hidden="true" />
             </EmptyMedia>
-            <EmptyTitle className="font-serif text-lg">
+            <EmptyTitle className="text-lg">
               {tFilters("emptyTitle")}
             </EmptyTitle>
             <EmptyDescription>{tFilters("emptyDescription")}</EmptyDescription>

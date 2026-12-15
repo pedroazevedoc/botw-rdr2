@@ -188,7 +188,7 @@ export function QuickSyncDialog({
       <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
           <div className="flex items-center justify-between gap-2 pr-8">
-            <DialogTitle className="font-serif text-xl">
+            <DialogTitle className="text-xl">
               {t("dialogTitle")}
             </DialogTitle>
             <Badge variant="outline" className="tabular-nums">

@@ -55,12 +55,13 @@ export function TrapperInfoSheet() {
         className="w-full overflow-y-auto sm:max-w-md"
       >
         <SheetHeader className="gap-1.5 pb-0">
-          <SheetTitle className="font-serif text-xl">
+          <SheetTitle className="text-xl">
             {tInfo("title")}
           </SheetTitle>
           <SheetDescription>{tTrapper("description")}</SheetDescription>
         </SheetHeader>
 
+        {/* How it works */}
         <div className="flex flex-col gap-5 px-4 pb-6">
           <Separator />
 
@@ -87,12 +88,13 @@ export function TrapperInfoSheet() {
 
           <Separator />
 
+          {/* Locations */}
           <section className="flex flex-col gap-3">
             <div className="flex flex-col gap-1">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-primary">
                 {tInfo("locationsTitle")}
               </h3>
-              <p className="text-xs leading-relaxed text-muted-foreground">
+              <p className="text-sm leading-relaxed text-muted-foreground">
                 {tInfo("locationsNote")}
               </p>
             </div>
