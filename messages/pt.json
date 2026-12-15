@@ -31,7 +31,8 @@
     "primaryLabel": "Navegação principal",
     "sectionNavigation": "Navegação",
     "sectionProgress": "Progresso",
-    "sectionPreferences": "Preferências"
+    "sectionPreferences": "Preferências",
+    "backToTop": "Voltar ao topo"
   },
   "theme": {
     "label": "Tema",

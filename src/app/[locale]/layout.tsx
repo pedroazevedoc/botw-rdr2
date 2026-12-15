@@ -8,7 +8,9 @@ import { buildBaseMetadata } from "@/lib/metadata";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { ScrollToTopButton } from "@/components/layout/scroll-to-top-button";
 import { Toaster } from "@/components/ui/toast";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import "../globals.css";
@@ -90,12 +92,15 @@ export default async function LocaleLayout({
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <ThemeProvider {...THEME_CONFIG}>
           <NextIntlClientProvider>
-            <SiteHeader />
-            <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6 sm:px-6 sm:py-8">
-              {children}
-            </main>
-            <SiteFooter />
-            <Toaster />
+            <TooltipProvider>
+              <SiteHeader />
+              <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6 sm:px-6 sm:py-8">
+                {children}
+              </main>
+              <SiteFooter />
+              <ScrollToTopButton />
+              <Toaster />
+            </TooltipProvider>
             <Analytics />
             <SpeedInsights />
           </NextIntlClientProvider>
