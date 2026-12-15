@@ -131,6 +131,7 @@ export function SearchInput({
         onKeyDown={handleInputKeyDown}
         placeholder={placeholder}
         aria-keyshortcuts={enableShortcut ? "/ Control+k Meta+k" : undefined}
+        className="[&::-webkit-search-cancel-button]:appearance-none"
       />
       {value.length > 0 ? (
         <InputGroupAddon align="inline-end">
