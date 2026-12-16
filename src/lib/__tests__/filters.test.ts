@@ -82,6 +82,45 @@ describe("filterHuntingList and filterVendorRecipes", () => {
     assert.ok(fenceUniqueItems.length >= 9);
   });
 
+  it("includes materials with partial horse inventory (inInventory > 0 and remainingToHunt > 0) when filtering by in-inventory", () => {
+    const progress: PersistedProgressState = {
+      version: 1,
+      completedRecipeIds: [],
+      materials: {
+        // Exige várias peles de cervo no total; 1 no cavalo deixa remainingToHunt > 0
+        "perfect-deer-pelt": {
+          inInventory: 1,
+          deliveredByVendor: {},
+        },
+        // Exige apenas 1 carcaça de carneiro; 1 no cavalo deixa remainingToHunt === 0
+        "perfect-ram-carcass": {
+          inInventory: 1,
+          deliveredByVendor: {},
+        },
+      },
+    };
+
+    const needs = calculateHuntingList(recipes, progress, materialsById);
+    const inInventoryItems = filterHuntingList(
+      needs,
+      materialsById,
+      { ...DEFAULT_HUNTING_FILTERS, status: "in-inventory" },
+      null
+    );
+
+    const ids = inInventoryItems.map((item) => item.materialId);
+    assert.ok(ids.includes("perfect-deer-pelt"));
+    assert.ok(ids.includes("perfect-ram-carcass"));
+    assert.equal(inInventoryItems.length, 2);
+
+    const deer = inInventoryItems.find(
+      (item) => item.materialId === "perfect-deer-pelt"
+    );
+    assert.ok(deer);
+    assert.ok(deer.remainingToHunt > 0);
+    assert.equal(deer.status, "missing");
+  });
+
   it("filters catalog recipes by category and completion status", () => {
     const progress: PersistedProgressState = {
       version: 1,
