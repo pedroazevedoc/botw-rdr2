@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
   Card,
+  CardAction,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -36,21 +37,23 @@ export function MetricCard({
   infoAriaLabel,
 }: MetricCardProps) {
   return (
-    <Card>
+    <Card className="[--card-spacing:--spacing(3)] sm:[--card-spacing:--spacing(4)]">
       <CardHeader className="gap-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-1.5">
-            <Icon
-              className={cn(
-                "size-4 shrink-0 text-muted-foreground",
-                toneClassName
-              )}
-              aria-hidden="true"
-            />
-            <CardDescription className="truncate">{label}</CardDescription>
-          </div>
+        <div className="flex min-w-0 items-start gap-1.5 sm:items-center sm:gap-2">
+          <Icon
+            className={cn(
+              "mt-0.5 size-4 shrink-0 text-muted-foreground sm:mt-0 sm:size-5",
+              toneClassName
+            )}
+            aria-hidden="true"
+          />
+          <CardDescription className="min-w-0 text-xs leading-snug sm:text-sm">
+            {label}
+          </CardDescription>
+        </div>
 
-          {description && (
+        {description && (
+          <CardAction>
             <Popover>
               <PopoverTrigger
                 render={
@@ -58,7 +61,7 @@ export function MetricCard({
                     type="button"
                     variant="ghost"
                     size="icon-xs"
-                    className="shrink-0 text-muted-foreground hover:text-foreground"
+                    className="text-muted-foreground hover:text-foreground"
                     aria-label={infoAriaLabel ?? label}
                   />
                 }
@@ -74,8 +77,9 @@ export function MetricCard({
                 </PopoverHeader>
               </PopoverContent>
             </Popover>
-          )}
-        </div>
+          </CardAction>
+        )}
+
         <CardTitle
           className={cn("text-2xl tabular-nums sm:text-3xl", toneClassName)}
         >
