@@ -52,8 +52,12 @@ export function filterHuntingList(
       return false;
     }
 
-    if (filters.status !== "all" && need.status !== filters.status) {
-      return false;
+    if (filters.status !== "all") {
+      if (filters.status === "in-inventory") {
+        if (need.inInventory === 0) return false;
+      } else if (need.status !== filters.status) {
+        return false;
+      }
     }
 
     if (filters.vendor !== "all" && !need.byVendor[filters.vendor]) {
