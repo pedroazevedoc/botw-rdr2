@@ -14,7 +14,10 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { buildMaterialIssueUrl } from "@/config/site";
 import { MATERIALS_BY_ID, RECIPES } from "@/lib/game-data";
-import { getImpliedLegendaryDeliveries } from "@/lib/hunting-list";
+import {
+  getImpliedLegendaryDeliveries,
+  getMaterialMaxUnits,
+} from "@/lib/hunting-list";
 import { useProgressStore } from "@/store/use-progress-store";
 import type { Locale, MaterialId, Recipe, VendorId } from "@/types/game";
 import { Badge } from "@/components/ui/badge";
@@ -109,6 +112,20 @@ export function MaterialDetailSheet({
   }, [completedRecipeIds, material?.quality]);
 
   const inInventory = materialProgress?.inInventory ?? 0;
+  const maxUnits = getMaterialMaxUnits(material);
+  const totalDelivered = useMemo(() => {
+    if (!material) return 0;
+    let sum = 0;
+    for (const vendorId of pendingByVendor.keys()) {
+      const explicit = materialProgress?.deliveredByVendor?.[vendorId] ?? 0;
+      const implied =
+        impliedLegendaryDeliveries?.get(material.id)?.[vendorId] ?? 0;
+      sum += Math.max(explicit, implied);
+    }
+    return sum;
+  }, [material, pendingByVendor, materialProgress, impliedLegendaryDeliveries]);
+  const isInventoryAtMax =
+    maxUnits !== undefined && inInventory + totalDelivered >= maxUnits;
 
   return (
     <Sheet open={Boolean(material)} onOpenChange={onOpenChange}>
@@ -215,7 +232,10 @@ export function MaterialDetailSheet({
                       type="button"
                       variant="outline"
                       size="icon-xs"
-                      onClick={() => incrementInInventory(material.id)}
+                      disabled={isInventoryAtMax}
+                      onClick={() =>
+                        incrementInInventory(material.id, 1, maxUnits)
+                      }
                       aria-label={tHunting("increaseInventoryAria")}
                     >
                       <Plus aria-hidden="true" />
@@ -248,9 +268,14 @@ export function MaterialDetailSheet({
                         delivered={delivered}
                         required={requiredTotal}
                         inInventory={inInventory}
-                        onDeliverFromInventory={deliverFromInventory}
+                        maxDelivered={maxUnits}
+                        onDeliverFromInventory={(id, v) =>
+                          deliverFromInventory(id, v, 1, maxUnits)
+                        }
                         onDecrementDelivered={decrementDelivered}
-                        onIncrementDelivered={incrementDelivered}
+                        onIncrementDelivered={(id, v) =>
+                          incrementDelivered(id, v, 1, maxUnits)
+                        }
                       />
                     );
                   }

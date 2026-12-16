@@ -17,6 +17,18 @@ interface MaterialAccumulator {
   requiredByVendor: Partial<Record<VendorId, number>>;
 }
 
+export const LEGENDARY_MAX_UNITS = 1;
+
+/**
+ * Retorna o limite máximo de unidades que um jogador pode possuir/entregar de um material.
+ * No RDR2, animais lendários são únicos e só podem ser caçados uma única vez (máximo 1).
+ */
+export function getMaterialMaxUnits(
+  material?: Pick<Material, "quality">
+): number | undefined {
+  return material?.quality === "legendary" ? LEGENDARY_MAX_UNITS : undefined;
+}
+
 /**
  * Resolve o status de caça de um material com base na quantidade restante a entregar
  * e na quantidade restante a caçar.
