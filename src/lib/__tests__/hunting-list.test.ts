@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  calculateCraftedMaterials,
   calculateCraftMaterialConsumption,
   calculateHuntingList,
   getHuntingListSummary,
@@ -477,5 +478,43 @@ describe("calculateCraftMaterialConsumption", () => {
     assert.equal(getMaterialMaxUnits({ quality: "perfect" }), undefined);
     assert.equal(getMaterialMaxUnits({ quality: "any" }), undefined);
     assert.equal(getMaterialMaxUnits(undefined), undefined);
+  });
+
+  it("returns only materials with 100% of their recipes crafted in calculateCraftedMaterials", () => {
+    // Apenas 1 das 2 receitas de porco fabricada -> não entra em craftedMaterials
+    const partial = calculateCraftedMaterials(
+      [pigGloves, wranglerVest, gatorHat],
+      { completedRecipeIds: [pigGloves.id] },
+      materialsById
+    );
+    assert.deepEqual(partial, []);
+
+    // Ambas receitas de porco + receita lendária fabricadas -> entram com totais corretos
+    const fullyCrafted = calculateCraftedMaterials(
+      [pigGloves, wranglerVest, gatorHat],
+      { completedRecipeIds: [pigGloves.id, wranglerVest.id, gatorHat.id] },
+      materialsById
+    );
+    assert.equal(fullyCrafted.length, 2);
+
+    const craftedPig = fullyCrafted.find(
+      (item) => item.materialId === "perfect-pig-hide"
+    );
+    assert.deepEqual(craftedPig, {
+      materialId: "perfect-pig-hide",
+      totalUnitsUsed: 2,
+      completedRecipeIds: [pigGloves.id, wranglerVest.id],
+      vendors: ["trapper"],
+    });
+
+    const craftedGator = fullyCrafted.find(
+      (item) => item.materialId === "legendary-alligator-skin"
+    );
+    assert.deepEqual(craftedGator, {
+      materialId: "legendary-alligator-skin",
+      totalUnitsUsed: 1,
+      completedRecipeIds: [gatorHat.id],
+      vendors: ["trapper"],
+    });
   });
 });

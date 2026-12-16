@@ -173,6 +173,7 @@
     "summaryToHunt": "Units left to hunt",
     "summaryInInventory": "In inventory / horse",
     "summaryReadyDelivered": "Materials delivered",
+    "summaryCraftedMaterials": "Crafted materials",
     "remainingToHuntLabel": "Left to hunt",
     "inInventoryLabel": "On horse",
     "deliveredLabel": "Delivered",
@@ -183,6 +184,7 @@
     "increaseDeliveredAria": "Add 1 delivered to {vendor}",
     "decreaseDeliveredAria": "Remove 1 delivered to {vendor}",
     "usedInRecipes": "{count, plural, =1 {1 pending recipe} other {# pending recipes}}",
+    "craftedRecipesSummary": "{recipes, plural, =1 {1 crafted recipe} other {# crafted recipes}} · {units, plural, =1 {1 unit} other {# units}}",
     "allDoneTitle": "No pending materials",
     "allDoneDescription": "All currently listed recipes have been marked as crafted."
   },

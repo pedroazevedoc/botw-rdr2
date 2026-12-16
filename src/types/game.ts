@@ -240,6 +240,15 @@ export interface ConsolidatedMaterialNeed {
   byVendor: Partial<Record<VendorId, VendorMaterialNeed>>;
 }
 
+/** Resumo de um material cujas receitas já foram 100% fabricadas. */
+export interface CraftedMaterialSummary {
+  materialId: MaterialId;
+  /** Total de unidades utilizadas (para lendários, consolidado como 1 por vendedor). */
+  totalUnitsUsed: number;
+  completedRecipeIds: RecipeId[];
+  vendors: VendorId[];
+}
+
 // ---------------------------------------------------------------------------
 // Backup Local (Exportar / Importar .json)
 // ---------------------------------------------------------------------------

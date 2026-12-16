@@ -1,8 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { sortCatalogRecipes, sortHuntingList } from "../sorting.ts";
+import {
+  sortCatalogRecipes,
+  sortCraftedMaterials,
+  sortHuntingList,
+} from "../sorting.ts";
 import type {
   ConsolidatedMaterialNeed,
+  CraftedMaterialSummary,
   Material,
   PersistedProgressState,
   Recipe,
@@ -274,5 +279,51 @@ describe("sortCatalogRecipes", () => {
       "pt"
     ).map((r) => r.id);
     assert.deepEqual(byPriceDesc, ["zeta-vest", "beta-hat", "alpha-gloves"]);
+  });
+});
+
+describe("sortCraftedMaterials", () => {
+  const crafted: CraftedMaterialSummary[] = [
+    {
+      materialId: "perfect-pig-hide",
+      totalUnitsUsed: 2,
+      completedRecipeIds: ["r1", "r2"],
+      vendors: ["trapper"],
+    },
+    {
+      materialId: "perfect-deer-pelt",
+      totalUnitsUsed: 5,
+      completedRecipeIds: ["r3", "r4"],
+      vendors: ["pearson"],
+    },
+    {
+      materialId: "perfect-beaver-pelt",
+      totalUnitsUsed: 1,
+      completedRecipeIds: ["r5"],
+      vendors: ["trapper"],
+    },
+  ];
+
+  it("sorts crafted materials by total units or alphabetically", () => {
+    assert.deepEqual(
+      sortCraftedMaterials(crafted, MATERIALS_BY_ID, "total-desc", "pt").map(
+        (c) => c.materialId
+      ),
+      ["perfect-deer-pelt", "perfect-pig-hide", "perfect-beaver-pelt"]
+    );
+
+    assert.deepEqual(
+      sortCraftedMaterials(crafted, MATERIALS_BY_ID, "total-asc", "pt").map(
+        (c) => c.materialId
+      ),
+      ["perfect-beaver-pelt", "perfect-pig-hide", "perfect-deer-pelt"]
+    );
+
+    assert.deepEqual(
+      sortCraftedMaterials(crafted, MATERIALS_BY_ID, "name-asc", "pt").map(
+        (c) => c.materialId
+      ),
+      ["perfect-beaver-pelt", "perfect-deer-pelt", "perfect-pig-hide"]
+    );
   });
 });

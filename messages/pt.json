@@ -173,6 +173,7 @@
     "summaryToHunt": "Unidades para caçar",
     "summaryInInventory": "No inventário / cavalo",
     "summaryReadyDelivered": "Materiais entregues",
+    "summaryCraftedMaterials": "Materiais fabricados",
     "remainingToHuntLabel": "Falta caçar",
     "inInventoryLabel": "No cavalo",
     "deliveredLabel": "Entregue",
@@ -183,6 +184,7 @@
     "increaseDeliveredAria": "Adicionar 1 entregue para {vendor}",
     "decreaseDeliveredAria": "Remover 1 entregue para {vendor}",
     "usedInRecipes": "{count, plural, =1 {1 receita pendente} other {# receitas pendentes}}",
+    "craftedRecipesSummary": "{recipes, plural, =1 {1 receita fabricada} other {# receitas fabricadas}} · {units, plural, =1 {1 unidade} other {# unidades}}",
     "allDoneTitle": "Nenhum material pendente",
     "allDoneDescription": "Todas as receitas cadastradas já foram marcadas como fabricadas."
   },

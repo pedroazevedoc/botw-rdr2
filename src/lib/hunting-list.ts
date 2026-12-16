@@ -1,5 +1,6 @@
 import type {
   ConsolidatedMaterialNeed,
+  CraftedMaterialSummary,
   DeliveredStockAdjustment,
   Material,
   MaterialHuntingStatus,
@@ -188,6 +189,78 @@ export function calculateHuntingList(
 
     return a.materialId.localeCompare(b.materialId);
   });
+}
+
+/**
+ * Retorna os materiais cujas receitas já foram 100% fabricadas (possuem ao menos
+ * uma receita concluída e nenhuma receita pendente).
+ */
+export function calculateCraftedMaterials(
+  recipes: readonly Recipe[],
+  progress: Pick<PersistedProgressState, "completedRecipeIds">,
+  materialsById?: ReadonlyMap<MaterialId, Material>
+): CraftedMaterialSummary[] {
+  const completedSet = new Set<RecipeId>(progress.completedRecipeIds);
+  if (completedSet.size === 0) return [];
+
+  const pendingMaterialIds = new Set<MaterialId>();
+  const completedAccumulators = new Map<
+    MaterialId,
+    {
+      completedRecipeIds: RecipeId[];
+      usedByVendor: Partial<Record<VendorId, number>>;
+    }
+  >();
+
+  for (const recipe of recipes) {
+    const isCompleted = completedSet.has(recipe.id);
+
+    for (const ingredient of recipe.ingredients) {
+      if (!isCompleted) {
+        pendingMaterialIds.add(ingredient.materialId);
+        continue;
+      }
+
+      let entry = completedAccumulators.get(ingredient.materialId);
+      if (!entry) {
+        entry = { completedRecipeIds: [], usedByVendor: {} };
+        completedAccumulators.set(ingredient.materialId, entry);
+      }
+
+      if (!entry.completedRecipeIds.includes(recipe.id)) {
+        entry.completedRecipeIds.push(recipe.id);
+      }
+
+      const previous = entry.usedByVendor[recipe.vendor] ?? 0;
+      const isLegendary =
+        materialsById?.get(ingredient.materialId)?.quality === "legendary";
+
+      entry.usedByVendor[recipe.vendor] = isLegendary
+        ? Math.max(previous, ingredient.quantity)
+        : previous + ingredient.quantity;
+    }
+  }
+
+  const results: CraftedMaterialSummary[] = [];
+
+  for (const [materialId, entry] of completedAccumulators.entries()) {
+    if (pendingMaterialIds.has(materialId)) continue;
+
+    const vendors = Object.keys(entry.usedByVendor) as VendorId[];
+    const totalUnitsUsed = vendors.reduce(
+      (sum, vendor) => sum + (entry.usedByVendor[vendor] ?? 0),
+      0
+    );
+
+    results.push({
+      materialId,
+      totalUnitsUsed,
+      completedRecipeIds: entry.completedRecipeIds,
+      vendors,
+    });
+  }
+
+  return results.sort((a, b) => a.materialId.localeCompare(b.materialId));
 }
 
 export interface HuntingListSummary {

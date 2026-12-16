@@ -1,6 +1,7 @@
 import { getRecipeProgress } from "./hunting-list.ts";
 import type {
   ConsolidatedMaterialNeed,
+  CraftedMaterialSummary,
   Locale,
   Material,
   MaterialId,
@@ -89,6 +90,38 @@ export function sortHuntingList(
           materialsById,
           locale
         );
+    }
+
+    if (diff !== 0) return diff;
+    return compareMaterialNames(
+      a.materialId,
+      b.materialId,
+      materialsById,
+      locale
+    );
+  });
+
+  return sorted;
+}
+
+/**
+ * Ordena materiais 100% fabricados respeitando o critério ativo da Lista de Caça.
+ */
+export function sortCraftedMaterials(
+  crafted: readonly CraftedMaterialSummary[],
+  materialsById: ReadonlyMap<MaterialId, Material>,
+  sortBy: HuntingListSortOption,
+  locale: Locale
+): CraftedMaterialSummary[] {
+  const sorted = [...crafted];
+
+  sorted.sort((a, b) => {
+    let diff = 0;
+
+    if (sortBy === "total-desc" || sortBy === "delivered-desc") {
+      diff = b.totalUnitsUsed - a.totalUnitsUsed;
+    } else if (sortBy === "total-asc") {
+      diff = a.totalUnitsUsed - b.totalUnitsUsed;
     }
 
     if (diff !== 0) return diff;
