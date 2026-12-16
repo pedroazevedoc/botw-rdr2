@@ -32,6 +32,7 @@ interface SearchFilterBarProps {
   activeFilters: readonly ActiveFilterBadge[];
   hasAnyFilter: boolean;
   onClearAll: () => void;
+  sortControl?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -45,6 +46,7 @@ export function SearchFilterBar({
   activeFilters,
   hasAnyFilter,
   onClearAll,
+  sortControl,
   children,
 }: SearchFilterBarProps) {
   const tFilters = useTranslations("filters");
@@ -61,59 +63,63 @@ export function SearchFilterBar({
           />
         </div>
 
-        <div className="flex items-center justify-between gap-2 sm:justify-end">
-          <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-            <SheetTrigger
-              render={<Button type="button" variant="outline" size="default" />}
-            >
-              <SlidersHorizontal data-icon="inline-start" aria-hidden="true" />
-              <span>{tFilters("openButton")}</span>
-              {activeFilters.length > 0 && (
-                <Badge variant="secondary" className="ml-0.5 tabular-nums">
-                  {activeFilters.length}
-                </Badge>
-              )}
-            </SheetTrigger>
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
+          <div className="flex flex-wrap items-center gap-2">
+            {sortControl}
 
-            <SheetContent
-              side="right"
-              className="w-full overflow-y-auto sm:max-w-sm"
-            >
-              <SheetHeader className="border-b border-border pb-4">
-                <SheetTitle className="text-lg">
-                  {sheetTitle}
-                </SheetTitle>
-                <SheetDescription>{sheetDescription}</SheetDescription>
-              </SheetHeader>
+            <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
+              <SheetTrigger
+                render={<Button type="button" variant="outline" size="default" />}
+              >
+                <SlidersHorizontal data-icon="inline-start" aria-hidden="true" />
+                <span>{tFilters("openButton")}</span>
+                {activeFilters.length > 0 && (
+                  <Badge variant="secondary" className="ml-0.5 tabular-nums">
+                    {activeFilters.length}
+                  </Badge>
+                )}
+              </SheetTrigger>
 
-              <div className="flex flex-col gap-5 p-4">{children}</div>
+              <SheetContent
+                side="right"
+                className="w-full overflow-y-auto sm:max-w-sm"
+              >
+                <SheetHeader className="border-b border-border pb-4">
+                  <SheetTitle className="text-lg">
+                    {sheetTitle}
+                  </SheetTitle>
+                  <SheetDescription>{sheetDescription}</SheetDescription>
+                </SheetHeader>
 
-              <SheetFooter className="border-t border-border">
-                <div className="flex items-center gap-2">
-                  {hasAnyFilter && (
+                <div className="flex flex-col gap-5 p-4">{children}</div>
+
+                <SheetFooter className="border-t border-border">
+                  <div className="flex items-center gap-2">
+                    {hasAnyFilter && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="flex-1"
+                        onClick={onClearAll}
+                      >
+                        <RotateCcw data-icon="inline-start" aria-hidden="true" />
+                        <span>{tFilters("clear")}</span>
+                      </Button>
+                    )}
                     <Button
                       type="button"
-                      variant="outline"
                       size="sm"
                       className="flex-1"
-                      onClick={onClearAll}
+                      onClick={() => setSheetOpen(false)}
                     >
-                      <RotateCcw data-icon="inline-start" aria-hidden="true" />
-                      <span>{tFilters("clear")}</span>
+                      {tFilters("applyAndClose")}
                     </Button>
-                  )}
-                  <Button
-                    type="button"
-                    size="sm"
-                    className="flex-1"
-                    onClick={() => setSheetOpen(false)}
-                  >
-                    {tFilters("applyAndClose")}
-                  </Button>
-                </div>
-              </SheetFooter>
-            </SheetContent>
-          </Sheet>
+                  </div>
+                </SheetFooter>
+              </SheetContent>
+            </Sheet>
+          </div>
 
           <Badge variant="outline" className="tabular-nums">
             {resultsLabel}
