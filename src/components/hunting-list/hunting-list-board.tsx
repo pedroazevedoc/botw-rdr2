@@ -13,6 +13,7 @@ import {
 import {
   calculateHuntingList,
   getHuntingListSummary,
+  getMaterialMaxUnits,
 } from "@/lib/hunting-list";
 import { createMaterialSearchIndex, searchMaterialIds } from "@/lib/search";
 import { useProgressStore } from "@/store/use-progress-store";
@@ -320,6 +321,7 @@ export function HuntingListBoard() {
           {filteredNeeds.map((need) => {
             const material = MATERIALS_BY_ID.get(need.materialId);
             if (!material) return null;
+            const maxUnits = getMaterialMaxUnits(material);
 
             return (
               <HuntingMaterialCard
@@ -327,11 +329,17 @@ export function HuntingListBoard() {
                 need={need}
                 material={material}
                 onInspectMaterial={setSelectedMaterialId}
-                onIncrementInventory={incrementInInventory}
+                onIncrementInventory={(id) =>
+                  incrementInInventory(id, 1, maxUnits)
+                }
                 onDecrementInventory={decrementInInventory}
-                onIncrementDelivered={incrementDelivered}
+                onIncrementDelivered={(id, vendor) =>
+                  incrementDelivered(id, vendor, 1, maxUnits)
+                }
                 onDecrementDelivered={decrementDelivered}
-                onDeliverFromInventory={deliverFromInventory}
+                onDeliverFromInventory={(id, vendor) =>
+                  deliverFromInventory(id, vendor, 1, maxUnits)
+                }
               />
             );
           })}

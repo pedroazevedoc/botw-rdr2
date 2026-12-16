@@ -2,6 +2,7 @@
 
 import { Info, Minus, Plus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { getMaterialMaxUnits } from "@/lib/hunting-list";
 import { cn } from "@/lib/utils";
 import type {
   ConsolidatedMaterialNeed,
@@ -68,6 +69,9 @@ export function HuntingMaterialCard({
   >;
 
   const materialName = material.name[locale];
+  const maxUnits = getMaterialMaxUnits(material);
+  const isInventoryAtMax =
+    maxUnits !== undefined && need.inInventory + need.totalDelivered >= maxUnits;
 
   return (
     <Card
@@ -157,6 +161,7 @@ export function HuntingMaterialCard({
                 type="button"
                 variant="outline"
                 size="icon-sm"
+                disabled={isInventoryAtMax}
                 onClick={() => onIncrementInventory(need.materialId)}
                 aria-label={tPage("increaseInventoryAria")}
               >
@@ -175,6 +180,7 @@ export function HuntingMaterialCard({
               delivered={vendorNeed.delivered}
               required={vendorNeed.required}
               inInventory={need.inInventory}
+              maxDelivered={maxUnits}
               onDeliverFromInventory={onDeliverFromInventory}
               onDecrementDelivered={onDecrementDelivered}
               onIncrementDelivered={onIncrementDelivered}

@@ -12,6 +12,7 @@ interface VendorDeliveryControlsProps {
   delivered: number;
   required: number;
   inInventory: number;
+  maxDelivered?: number;
   onDeliverFromInventory: (materialId: MaterialId, vendor: VendorId) => void;
   onDecrementDelivered: (materialId: MaterialId, vendor: VendorId) => void;
   onIncrementDelivered: (materialId: MaterialId, vendor: VendorId) => void;
@@ -23,6 +24,7 @@ export function VendorDeliveryControls({
   delivered,
   required,
   inInventory,
+  maxDelivered,
   onDeliverFromInventory,
   onDecrementDelivered,
   onIncrementDelivered,
@@ -31,6 +33,8 @@ export function VendorDeliveryControls({
   const tVendors = useTranslations("vendors");
 
   const vendorName = tVendors(`${vendorId}.name`);
+  const isAtMaxDelivered =
+    maxDelivered !== undefined && delivered >= maxDelivered;
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border/80 px-3 py-2 text-sm">
@@ -46,7 +50,7 @@ export function VendorDeliveryControls({
           type="button"
           variant="outline"
           size="xs"
-          disabled={inInventory === 0}
+          disabled={inInventory === 0 || isAtMaxDelivered}
           onClick={() => onDeliverFromInventory(materialId, vendorId)}
           aria-label={tPage("deliverFromHorseAria", { vendor: vendorName })}
         >
@@ -69,6 +73,7 @@ export function VendorDeliveryControls({
           type="button"
           variant="outline"
           size="icon-xs"
+          disabled={isAtMaxDelivered}
           onClick={() => onIncrementDelivered(materialId, vendorId)}
           aria-label={tPage("increaseDeliveredAria", { vendor: vendorName })}
         >

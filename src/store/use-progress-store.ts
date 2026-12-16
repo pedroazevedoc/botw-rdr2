@@ -242,18 +242,27 @@ export const useProgressStore = create<ProgressStore>()(
         });
       },
 
-      incrementInInventory: (materialId: MaterialId, amount = 1) => {
+      incrementInInventory: (
+        materialId: MaterialId,
+        amount = 1,
+        max?: number
+      ) => {
         const delta = sanitizeCount(amount);
         if (delta === 0) return;
+        const cap = max !== undefined ? sanitizeCount(max) : undefined;
 
         set((state) => ({
           materials: updateMaterialRecord(
             state.materials,
             materialId,
-            (current) => ({
-              ...current,
-              inInventory: current.inInventory + delta,
-            })
+            (current) => {
+              const nextValue = current.inInventory + delta;
+              return {
+                ...current,
+                inInventory:
+                  cap !== undefined ? Math.min(cap, nextValue) : nextValue,
+              };
+            }
           ),
         }));
       },
@@ -277,22 +286,28 @@ export const useProgressStore = create<ProgressStore>()(
       incrementDelivered: (
         materialId: MaterialId,
         vendor: VendorId,
-        amount = 1
+        amount = 1,
+        max?: number
       ) => {
         const delta = sanitizeCount(amount);
         if (delta === 0) return;
+        const cap = max !== undefined ? sanitizeCount(max) : undefined;
 
         set((state) => ({
           materials: updateMaterialRecord(
             state.materials,
             materialId,
-            (current) => ({
-              ...current,
-              deliveredByVendor: {
-                ...current.deliveredByVendor,
-                [vendor]: (current.deliveredByVendor[vendor] ?? 0) + delta,
-              },
-            })
+            (current) => {
+              const nextValue = (current.deliveredByVendor[vendor] ?? 0) + delta;
+              return {
+                ...current,
+                deliveredByVendor: {
+                  ...current.deliveredByVendor,
+                  [vendor]:
+                    cap !== undefined ? Math.min(cap, nextValue) : nextValue,
+                },
+              };
+            }
           ),
         }));
       },
@@ -326,25 +341,36 @@ export const useProgressStore = create<ProgressStore>()(
       deliverFromInventory: (
         materialId: MaterialId,
         vendor: VendorId,
-        amount = 1
+        amount = 1,
+        maxDelivered?: number
       ) => {
         const requested = sanitizeCount(amount);
         if (requested === 0) return;
+        const cap =
+          maxDelivered !== undefined ? sanitizeCount(maxDelivered) : undefined;
 
         set((state) => ({
           materials: updateMaterialRecord(
             state.materials,
             materialId,
             (current) => {
-              const transferable = Math.min(requested, current.inInventory);
+              const currentDelivered = current.deliveredByVendor[vendor] ?? 0;
+              const maxTransferable =
+                cap !== undefined
+                  ? Math.max(0, cap - currentDelivered)
+                  : requested;
+              const transferable = Math.min(
+                requested,
+                current.inInventory,
+                maxTransferable
+              );
               if (transferable === 0) return current;
 
               return {
                 inInventory: current.inInventory - transferable,
                 deliveredByVendor: {
                   ...current.deliveredByVendor,
-                  [vendor]:
-                    (current.deliveredByVendor[vendor] ?? 0) + transferable,
+                  [vendor]: currentDelivered + transferable,
                 },
               };
             }

@@ -165,12 +165,17 @@ export interface ProgressActions {
     deliveredAdjustments?: DeliveredStockAdjustment[]
   ) => void;
   applyBulkSync: (payload: BulkSyncPayload) => void;
-  incrementInInventory: (materialId: MaterialId, amount?: number) => void;
+  incrementInInventory: (
+    materialId: MaterialId,
+    amount?: number,
+    max?: number
+  ) => void;
   decrementInInventory: (materialId: MaterialId, amount?: number) => void;
   incrementDelivered: (
     materialId: MaterialId,
     vendor: VendorId,
-    amount?: number
+    amount?: number,
+    max?: number
   ) => void;
   decrementDelivered: (
     materialId: MaterialId,
@@ -181,7 +186,8 @@ export interface ProgressActions {
   deliverFromInventory: (
     materialId: MaterialId,
     vendor: VendorId,
-    amount?: number
+    amount?: number,
+    maxDelivered?: number
   ) => void;
   setMaterialProgress: (
     materialId: MaterialId,

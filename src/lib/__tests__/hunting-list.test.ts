@@ -5,6 +5,7 @@ import {
   calculateHuntingList,
   getHuntingListSummary,
   getImpliedLegendaryDeliveries,
+  getMaterialMaxUnits,
   getRecipeProgress,
   invertDeliveredAdjustments,
 } from "../hunting-list.ts";
@@ -469,5 +470,12 @@ describe("calculateCraftMaterialConsumption", () => {
     );
 
     assert.deepEqual(adjustments, []);
+  });
+
+  it("caps maximum units to 1 only for legendary materials", () => {
+    assert.equal(getMaterialMaxUnits({ quality: "legendary" }), 1);
+    assert.equal(getMaterialMaxUnits({ quality: "perfect" }), undefined);
+    assert.equal(getMaterialMaxUnits({ quality: "any" }), undefined);
+    assert.equal(getMaterialMaxUnits(undefined), undefined);
   });
 });
