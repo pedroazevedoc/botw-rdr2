@@ -1,6 +1,6 @@
 # Arquitetura — The Best of the West
 
-> Última atualização: 2026-12-15
+> Última atualização: 2026-12-16
 
 ## Stack e Dependências
 
@@ -111,16 +111,16 @@ Extraído de `package.json`:
 - **Contratos (`src/types/game.ts`):** define `Material`, `Recipe`, `PersistedProgressState`, `BulkSyncPayload`, `ProgressStore`, `ConsolidatedMaterialNeed` e `ProgressBackupFile` com textos bilíngues (`LocalizedText = Record<"pt" | "en", string>`).
 - **Dados e índices (`src/data/`, `src/lib/game-data.ts`):** expõe `VENDORS`, `MATERIALS`, `RECIPES`, mapas `ReadonlyMap` (`MATERIALS_BY_ID`, `RECIPES_BY_ID`, `VENDORS_BY_ID`) e `getRecipesByVendor`.
 - **Validação (`src/lib/validate-game-data.ts` + `scripts/validate-data.ts`):** verifica unicidade e formato `kebab-case` dos IDs, integridade referencial de `materialId` e `prerequisiteRecipeIds`, completude bilíngue (`pt` e `en`) e higiene de dados (materiais órfãos e nomes duplicados por idioma); executável via `npm run validate:data`.
-- **Visão Reversa (`src/lib/hunting-list.ts`):** funções puras `calculateHuntingList`, `getHuntingListSummary` e `getRecipeProgress` (entregas independentes por vendedor, demanda não acumulativa e inferência automática de entrega para materiais `legendary` quando uma receita que os usa já foi concluída, status `missing` / `in-inventory` / `delivered` e ordenação estável por `totalRequired` + `materialId`).
+- **Visão Reversa (`src/lib/hunting-list.ts`):** funções puras `calculateHuntingList`, `getHuntingListSummary`, `getRecipeProgress`, `getImpliedLegendaryDeliveries`, `calculateCraftMaterialConsumption`, `invertDeliveredAdjustments` e `getMaterialMaxUnits` (`LEGENDARY_MAX_UNITS = 1`), cobrindo entregas independentes por vendedor, consumo/estorno de estoque entregue de materiais não-lendários ao fabricar/desmarcar receitas, demanda não acumulativa com inferência automática e teto de 1 unidade para materiais `legendary`, status `missing` / `in-inventory` / `delivered` e ordenação estável por `totalRequired` + `materialId`.
 - **Sincronização rápida e lote (`src/lib/quick-sync.ts`):** funções puras `collectRecipeWithPrerequisites`, `collectRecipesWithPrerequisites`, `getSectionBatchState`, agrupadores (`getLegendaryAnimalGroups`, `getPearsonQuickSyncGroups`, `getTrapperQuickSyncGroups`) e `buildBulkSyncPayload`.
 - **Busca bilíngue (`src/lib/search.ts`):** índices Fuse.js (`createMaterialSearchIndex`, `createRecipeSearchIndex`) e buscas (`searchMaterialIds`, `searchRecipeIds`) com `ignoreDiacritics: true`, `ignoreLocation: true` e `threshold: 0.18`, indexando `pt`/`en` de nomes, animais, aliases, regiões, conjuntos e ingredientes.
 - **Filtros combináveis (`src/lib/filters.ts`):** funções puras `filterHuntingList` (busca + status, qualidade, tipo de entrega e vendedor) e `filterVendorRecipes` (busca + categoria e status `pending`/`ready`/`completed`).
 - **Backup local (`src/lib/backup.ts`):** funções puras `serializeProgressBackup`, `buildBackupFilename` e `parseProgressBackup` (valida `schemaVersion`, estrutura, vendedores, contadores não negativos e descarta IDs desconhecidos sem corromper o estado atual).
-- **Testes (`src/lib/__tests__/`):** 6 suítes (`backup`, `filters`, `hunting-list`, `quick-sync`, `search`, `validate-game-data`, 28 testes) executadas com `npm test` via `node --test`.
+- **Testes (`src/lib/__tests__/`):** 6 suítes (`backup`, `filters`, `hunting-list`, `quick-sync`, `search`, `validate-game-data`, 33 testes) executadas com `npm test` via `node --test`.
 
 ### 4. Estado Persistido (`src/store/use-progress-store.ts`)
 
-- Store Zustand `useProgressStore` com middleware `persist` na chave `botw-rdr2-progress` (`version: 1`), incluindo mutações individuais e em lote (`setRecipesCompleted` e `applyBulkSync`).
+- Store Zustand `useProgressStore` com middleware `persist` na chave `botw-rdr2-progress` (`version: 1`), incluindo mutações individuais e em lote (`setRecipesCompleted`, `applyBulkSync`), ajustes atômicos de consumo/estorno no estoque entregue ao concluir/reverter receitas e teto opcional (`maxUnits`) nos contadores de inventário/entrega para materiais lendários.
 - `clientStorage` retorna `undefined` no SSR (`typeof window === "undefined"`), evitando warnings de `localStorage` no Node e mantendo `hasHydrated = false` até `onRehydrateStorage`.
 - `partialize` persiste apenas `version`, `completedRecipeIds` e `materials` (IDs e contadores sanitizados, removendo entradas zeradas).
 
