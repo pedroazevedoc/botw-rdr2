@@ -69,7 +69,7 @@ export function CraftedMaterialCard({
 
           <Badge
             variant="outline"
-            className="border-status-delivered/40 bg-status-delivered/10 text-status-delivered"
+            className="border-status-crafted/40 bg-status-crafted/10 text-status-crafted"
           >
             {tStatus("completed")}
           </Badge>
@@ -78,7 +78,7 @@ export function CraftedMaterialCard({
 
       <CardContent className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-muted/60 px-3 py-2.5 text-sm">
-          <div className="flex items-center gap-2 text-status-delivered">
+          <div className="flex items-center gap-2 text-status-crafted">
             <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
             <span className="font-medium">
               {tPage("craftedRecipesSummary", {
