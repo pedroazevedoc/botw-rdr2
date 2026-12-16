@@ -32,6 +32,7 @@
   --color-status-missing: var(--status-missing);
   --color-status-inventory: var(--status-inventory);
   --color-status-delivered: var(--status-delivered);
+  --color-status-crafted: var(--status-crafted);
 
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
@@ -70,7 +71,8 @@
 
   --status-missing: #8b1e1e;
   --status-inventory: #9a5b13;
-  --status-delivered: #2f5d3a;
+  --status-delivered: #2a5470;
+  --status-crafted: #2f5d3a;
 
   --radius: 0.375rem;
 }
@@ -106,7 +108,8 @@
 
   --status-missing: #d45b52;
   --status-inventory: #d8963e;
-  --status-delivered: #58a06a;
+  --status-delivered: #68a2c8;
+  --status-crafted: #58a06a;
 }
 
 @layer base {

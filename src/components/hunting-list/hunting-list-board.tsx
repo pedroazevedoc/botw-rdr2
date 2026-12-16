@@ -281,24 +281,40 @@ export function HuntingListBoard() {
           value={summary.totalUnitsToHunt}
           icon={Crosshair}
           toneClassName="text-status-missing"
+          description={tPage("summaryToHuntHelp")}
+          infoAriaLabel={tPage("summaryInfoAria", {
+            label: tPage("summaryToHunt"),
+          })}
         />
         <MetricCard
           label={tPage("summaryInInventory")}
           value={summary.totalUnitsInInventory}
           icon={Backpack}
           toneClassName="text-status-inventory"
+          description={tPage("summaryInInventoryHelp")}
+          infoAriaLabel={tPage("summaryInfoAria", {
+            label: tPage("summaryInInventory"),
+          })}
         />
         <MetricCard
           label={tPage("summaryReadyDelivered")}
           value={`${summary.deliveredCount}/${summary.totalMaterials}`}
           icon={PackageCheck}
           toneClassName="text-status-delivered"
+          description={tPage("summaryReadyDeliveredHelp")}
+          infoAriaLabel={tPage("summaryInfoAria", {
+            label: tPage("summaryReadyDelivered"),
+          })}
         />
         <MetricCard
           label={tPage("summaryCraftedMaterials")}
           value={`${craftedMaterials.length}/${totalCatalogMaterials}`}
           icon={CheckCircle2}
-          toneClassName="text-status-delivered"
+          toneClassName="text-status-crafted"
+          description={tPage("summaryCraftedMaterialsHelp")}
+          infoAriaLabel={tPage("summaryInfoAria", {
+            label: tPage("summaryCraftedMaterials"),
+          })}
         />
       </div>
 
@@ -362,7 +378,7 @@ export function HuntingListBoard() {
           <EmptyHeader>
             <EmptyMedia variant="icon">
               <CheckCircle2
-                className="text-status-delivered"
+                className="text-status-crafted"
                 aria-hidden="true"
               />
             </EmptyMedia>
