@@ -298,5 +298,24 @@
     "back": "Voltar",
     "next": "Próximo",
     "apply": "Aplicar progresso"
+  },
+  "sorting": {
+    "ariaLabel": "Ordenar itens",
+    "hunting": {
+      "totalDesc": "Maior demanda total",
+      "totalAsc": "Menor demanda total",
+      "missingDesc": "Mais faltantes para caçar",
+      "missingAsc": "Menos faltantes para caçar",
+      "inInventoryDesc": "Mais no cavalo",
+      "deliveredDesc": "Mais entregues",
+      "nameAsc": "Nome (A → Z)"
+    },
+    "catalog": {
+      "default": "Padrão do catálogo",
+      "readyFirst": "Prontas para fabricar primeiro",
+      "nameAsc": "Nome (A → Z)",
+      "priceAsc": "Menor preço",
+      "priceDesc": "Maior preço"
+    }
   }
 }

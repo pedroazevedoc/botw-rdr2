@@ -28,6 +28,11 @@ import {
   getSectionBatchState,
 } from "@/lib/quick-sync";
 import { createRecipeSearchIndex, searchRecipeIds } from "@/lib/search";
+import {
+  DEFAULT_CATALOG_SORT,
+  sortCatalogRecipes,
+  type CatalogSortOption,
+} from "@/lib/sorting";
 import { useProgressStore } from "@/store/use-progress-store";
 import type {
   Locale,
@@ -63,6 +68,7 @@ import {
   SearchFilterBar,
   type ActiveFilterBadge,
 } from "@/components/shared/search-filter-bar";
+import { SortSelect, type SortOption } from "@/components/shared/sort-select";
 
 const VENDOR_CATEGORY_ORDER: Record<VendorId, readonly RecipeCategory[]> = {
   pearson: [
@@ -206,6 +212,7 @@ export function VendorCatalog() {
   const tCategories = useTranslations("categories");
   const tSearch = useTranslations("search");
   const tFilters = useTranslations("filters");
+  const tSorting = useTranslations("sorting");
   const tToast = useTranslations("toast");
 
   const [activeVendor, setActiveVendor] = useState<VendorId>("pearson");
@@ -214,6 +221,8 @@ export function VendorCatalog() {
   const [filters, setFilters] = useState<CatalogFilterState>(
     DEFAULT_CATALOG_FILTERS
   );
+  const [sortBy, setSortBy] =
+    useState<CatalogSortOption>(DEFAULT_CATALOG_SORT);
   const [selectedMaterialId, setSelectedMaterialId] =
     useState<MaterialId | null>(null);
 
@@ -376,6 +385,12 @@ export function VendorCatalog() {
       ...prev,
       category: "all",
     }));
+    if (
+      vendor === "pearson" &&
+      (sortBy === "price-asc" || sortBy === "price-desc")
+    ) {
+      setSortBy(DEFAULT_CATALOG_SORT);
+    }
   };
 
   const matchingRecipeIds = useMemo(
@@ -403,20 +418,39 @@ export function VendorCatalog() {
   );
 
   const recipeGroups = useMemo(() => {
-    if (activeVendor === "trapper" && trapperGroupBy === "outfitSet") {
-      return groupTrapperRecipesByOutfitSet(
-        filteredRecipes,
-        locale,
-        tCatalog("standaloneClothingTitle"),
-        tCatalog("saddlesSectionTitle")
-      );
+    const rawGroups =
+      activeVendor === "trapper" && trapperGroupBy === "outfitSet"
+        ? groupTrapperRecipesByOutfitSet(
+            filteredRecipes,
+            locale,
+            tCatalog("standaloneClothingTitle"),
+            tCatalog("saddlesSectionTitle")
+          )
+        : groupRecipesByCategory(
+            filteredRecipes,
+            activeVendorCategories,
+            (category) => tCategories(category)
+          );
+
+    if (sortBy === "default") {
+      return rawGroups;
     }
 
-    return groupRecipesByCategory(
-      filteredRecipes,
-      activeVendorCategories,
-      (category) => tCategories(category)
-    );
+    const progressSnapshot = {
+      completedRecipeIds,
+      materials: materialsProgress,
+    };
+
+    return rawGroups.map((group) => ({
+      ...group,
+      items: sortCatalogRecipes(
+        group.items,
+        progressSnapshot,
+        sortBy,
+        locale,
+        impliedLegendaryDeliveries
+      ),
+    }));
   }, [
     activeVendor,
     trapperGroupBy,
@@ -425,7 +459,29 @@ export function VendorCatalog() {
     activeVendorCategories,
     tCatalog,
     tCategories,
+    sortBy,
+    completedRecipeIds,
+    materialsProgress,
+    impliedLegendaryDeliveries,
   ]);
+
+  const sortOptions: SortOption<CatalogSortOption>[] = [
+    { value: "default", label: tSorting("catalog.default") },
+    { value: "ready-first", label: tSorting("catalog.readyFirst") },
+    { value: "name-asc", label: tSorting("catalog.nameAsc") },
+    ...(activeVendor !== "pearson"
+      ? [
+          {
+            value: "price-asc" as const,
+            label: tSorting("catalog.priceAsc"),
+          },
+          {
+            value: "price-desc" as const,
+            label: tSorting("catalog.priceDesc"),
+          },
+        ]
+      : []),
+  ];
 
   const completedCount = useMemo(() => {
     const completedSet = new Set(completedRecipeIds);
@@ -540,6 +596,14 @@ export function VendorCatalog() {
             activeFilters={activeFilterBadges}
             hasAnyFilter={hasActiveCatalogFilters(filters)}
             onClearAll={() => setFilters(DEFAULT_CATALOG_FILTERS)}
+            sortControl={
+              <SortSelect
+                value={sortBy}
+                options={sortOptions}
+                onChange={setSortBy}
+                ariaLabel={tSorting("ariaLabel")}
+              />
+            }
           >
             <FilterChipGroup
               label={tFilters("categoryLabel")}

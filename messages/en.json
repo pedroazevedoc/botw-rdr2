@@ -298,5 +298,24 @@
     "back": "Back",
     "next": "Next",
     "apply": "Apply progress"
+  },
+  "sorting": {
+    "ariaLabel": "Sort items",
+    "hunting": {
+      "totalDesc": "Most required (total)",
+      "totalAsc": "Least required (total)",
+      "missingDesc": "Most remaining to hunt",
+      "missingAsc": "Least remaining to hunt",
+      "inInventoryDesc": "Most on horse",
+      "deliveredDesc": "Most delivered",
+      "nameAsc": "Name (A → Z)"
+    },
+    "catalog": {
+      "default": "Catalogue default",
+      "readyFirst": "Ready to craft first",
+      "nameAsc": "Name (A → Z)",
+      "priceAsc": "Lowest price",
+      "priceDesc": "Highest price"
+    }
   }
 }

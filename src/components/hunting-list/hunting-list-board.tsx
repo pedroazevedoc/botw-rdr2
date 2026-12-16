@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CheckCircle2, RotateCcw, SearchX } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { MATERIALS, MATERIALS_BY_ID, RECIPES, VENDORS } from "@/lib/game-data";
 import {
   DEFAULT_HUNTING_FILTERS,
@@ -16,9 +16,15 @@ import {
   getMaterialMaxUnits,
 } from "@/lib/hunting-list";
 import { createMaterialSearchIndex, searchMaterialIds } from "@/lib/search";
+import {
+  DEFAULT_HUNTING_SORT,
+  sortHuntingList,
+  type HuntingListSortOption,
+} from "@/lib/sorting";
 import { useProgressStore } from "@/store/use-progress-store";
 import type {
   DeliveryType,
+  Locale,
   MaterialHuntingStatus,
   MaterialId,
   MaterialQuality,
@@ -51,6 +57,7 @@ import {
   SearchFilterBar,
   type ActiveFilterBadge,
 } from "@/components/shared/search-filter-bar";
+import { SortSelect, type SortOption } from "@/components/shared/sort-select";
 
 const MATERIAL_SEARCH_INDEX = createMaterialSearchIndex(MATERIALS);
 
@@ -73,9 +80,11 @@ function HuntingListSkeleton() {
 }
 
 export function HuntingListBoard() {
+  const locale = useLocale() as Locale;
   const tPage = useTranslations("huntingListPage");
   const tSearch = useTranslations("search");
   const tFilters = useTranslations("filters");
+  const tSorting = useTranslations("sorting");
   const tStatus = useTranslations("status");
   const tQuality = useTranslations("quality");
   const tDelivery = useTranslations("delivery");
@@ -84,6 +93,8 @@ export function HuntingListBoard() {
   const [filters, setFilters] = useState<HuntingListFilterState>(
     DEFAULT_HUNTING_FILTERS
   );
+  const [sortBy, setSortBy] =
+    useState<HuntingListSortOption>(DEFAULT_HUNTING_SORT);
   const [selectedMaterialId, setSelectedMaterialId] =
     useState<MaterialId | null>(null);
 
@@ -132,6 +143,21 @@ export function HuntingListBoard() {
     () => filterHuntingList(needs, MATERIALS_BY_ID, filters, matchingIds),
     [needs, filters, matchingIds]
   );
+
+  const sortedNeeds = useMemo(
+    () => sortHuntingList(filteredNeeds, MATERIALS_BY_ID, sortBy, locale),
+    [filteredNeeds, sortBy, locale]
+  );
+
+  const sortOptions: readonly SortOption<HuntingListSortOption>[] = [
+    { value: "total-desc", label: tSorting("hunting.totalDesc") },
+    { value: "total-asc", label: tSorting("hunting.totalAsc") },
+    { value: "missing-desc", label: tSorting("hunting.missingDesc") },
+    { value: "missing-asc", label: tSorting("hunting.missingAsc") },
+    { value: "in-inventory-desc", label: tSorting("hunting.inInventoryDesc") },
+    { value: "delivered-desc", label: tSorting("hunting.deliveredDesc") },
+    { value: "name-asc", label: tSorting("hunting.nameAsc") },
+  ];
 
   const statusOptions: FilterChipOption<MaterialHuntingStatus | "all">[] = [
     { value: "all", label: tFilters("all") },
@@ -245,6 +271,14 @@ export function HuntingListBoard() {
           activeFilters={activeFilterBadges}
           hasAnyFilter={hasActiveHuntingFilters(filters)}
           onClearAll={() => setFilters(DEFAULT_HUNTING_FILTERS)}
+          sortControl={
+            <SortSelect
+              value={sortBy}
+              options={sortOptions}
+              onChange={setSortBy}
+              ariaLabel={tSorting("ariaLabel")}
+            />
+          }
         >
           <FilterChipGroup
             label={tFilters("vendorLabel")}
@@ -318,7 +352,7 @@ export function HuntingListBoard() {
         </Empty>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
-          {filteredNeeds.map((need) => {
+          {sortedNeeds.map((need) => {
             const material = MATERIALS_BY_ID.get(need.materialId);
             if (!material) return null;
             const maxUnits = getMaterialMaxUnits(material);
