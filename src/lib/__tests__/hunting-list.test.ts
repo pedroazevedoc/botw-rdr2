@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  calculateCraftMaterialConsumption,
   calculateHuntingList,
   getHuntingListSummary,
   getImpliedLegendaryDeliveries,
   getRecipeProgress,
+  invertDeliveredAdjustments,
 } from "../hunting-list.ts";
 import type {
   Material,
@@ -320,5 +322,152 @@ describe("calculateHuntingList", () => {
     );
     assert.equal(vestProgress.satisfiedIngredientsCount, 1);
     assert.equal(vestProgress.readyToCraft, true);
+  });
+});
+
+describe("calculateCraftMaterialConsumption", () => {
+  const pigHide: Material = {
+    id: "perfect-pig-hide",
+    name: { pt: "Pele Perfeita de Porco", en: "Perfect Pig Hide" },
+    quality: "perfect",
+    deliveryType: "pelt",
+    region: { pt: "Flatneck Station", en: "Flatneck Station" },
+  };
+
+  const legendaryGator: Material = {
+    id: "legendary-alligator-skin",
+    name: { pt: "Couro de Jacaré Lendário", en: "Legendary Alligator Skin" },
+    quality: "legendary",
+    deliveryType: "pelt",
+    region: { pt: "Bayou Nwa", en: "Bayou Nwa" },
+  };
+
+  const pigGloves: Recipe = {
+    id: "pigskin-rifleman-gloves",
+    name: { pt: "Luvas Fuzileiro Pele de Porco", en: "Pigskin Rifleman Gloves" },
+    vendor: "trapper",
+    category: "gloves",
+    price: 8,
+    ingredients: [{ materialId: "perfect-pig-hide", quantity: 1 }],
+  };
+
+  const wranglerVest: Recipe = {
+    id: "rugged-wrangler-vest",
+    name: { pt: "Colete do Vaqueiro Rústico", en: "Rugged Wrangler Vest" },
+    vendor: "trapper",
+    category: "vest",
+    price: 23,
+    ingredients: [{ materialId: "perfect-pig-hide", quantity: 1 }],
+  };
+
+  const gatorHat: Recipe = {
+    id: "legendary-alligator-gamblers-hat",
+    name: { pt: "Chapéu", en: "Hat" },
+    vendor: "trapper",
+    category: "hat",
+    price: 22,
+    ingredients: [{ materialId: "legendary-alligator-skin", quantity: 1 }],
+  };
+
+  const materialsById = new Map<string, Material>([
+    [pigHide.id, pigHide],
+    [legendaryGator.id, legendaryGator],
+  ]);
+
+  const recipesById = new Map<string, Recipe>([
+    [pigGloves.id, pigGloves],
+    [wranglerVest.id, wranglerVest],
+    [gatorHat.id, gatorHat],
+  ]);
+
+  it("consumes delivered non-legendary hide when crafting one of two recipes, leaving the second missing", () => {
+    const adjustments = calculateCraftMaterialConsumption(
+      [pigGloves.id],
+      recipesById,
+      materialsById,
+      {
+        "perfect-pig-hide": {
+          inInventory: 0,
+          deliveredByVendor: { trapper: 1 },
+        },
+      }
+    );
+
+    assert.deepEqual(adjustments, [
+      { materialId: "perfect-pig-hide", vendor: "trapper", delta: -1 },
+    ]);
+
+    const progressAfterCraft: PersistedProgressState = {
+      version: 1,
+      completedRecipeIds: [pigGloves.id],
+      materials: {},
+    };
+
+    const needs = calculateHuntingList(
+      [pigGloves, wranglerVest],
+      progressAfterCraft,
+      materialsById
+    );
+    assert.equal(needs.length, 1);
+    assert.equal(needs[0].materialId, "perfect-pig-hide");
+    assert.equal(needs[0].totalRequired, 1);
+    assert.equal(needs[0].totalDelivered, 0);
+    assert.equal(needs[0].remainingToDeliver, 1);
+    assert.equal(needs[0].remainingToHunt, 1);
+    assert.equal(needs[0].status, "missing");
+
+    const vestProgress = getRecipeProgress(wranglerVest, progressAfterCraft);
+    assert.equal(vestProgress.satisfiedIngredientsCount, 0);
+    assert.equal(vestProgress.readyToCraft, false);
+  });
+
+  it("clamps batch consumption to available stock and inverts cleanly for undo", () => {
+    const adjustments = calculateCraftMaterialConsumption(
+      [pigGloves.id, wranglerVest.id],
+      recipesById,
+      materialsById,
+      {
+        "perfect-pig-hide": {
+          inInventory: 0,
+          deliveredByVendor: { trapper: 1 },
+        },
+      }
+    );
+
+    assert.deepEqual(adjustments, [
+      { materialId: "perfect-pig-hide", vendor: "trapper", delta: -1 },
+    ]);
+
+    assert.deepEqual(invertDeliveredAdjustments(adjustments), [
+      { materialId: "perfect-pig-hide", vendor: "trapper", delta: 1 },
+    ]);
+  });
+
+  it("returns no adjustments when crafting without prior deliveries (avoids phantom stock on undo)", () => {
+    const adjustments = calculateCraftMaterialConsumption(
+      [pigGloves.id],
+      recipesById,
+      materialsById,
+      {}
+    );
+
+    assert.deepEqual(adjustments, []);
+    assert.deepEqual(invertDeliveredAdjustments(adjustments), []);
+  });
+
+  it("never consumes legendary materials when crafting legendary recipes", () => {
+    const adjustments = calculateCraftMaterialConsumption(
+      [gatorHat.id],
+      recipesById,
+      materialsById,
+      {
+        "legendary-alligator-skin": {
+          inInventory: 0,
+          deliveredByVendor: { trapper: 1 },
+        },
+      }
+    );
+
+    assert.deepEqual(adjustments, []);
   });
 });

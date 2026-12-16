@@ -4,6 +4,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import type {
   BulkSyncPayload,
+  DeliveredStockAdjustment,
   MaterialId,
   MaterialProgress,
   PersistedProgressState,
@@ -83,6 +84,37 @@ function updateMaterialRecord(
   };
 }
 
+function applyDeliveredAdjustments(
+  materials: Record<MaterialId, MaterialProgress>,
+  adjustments?: readonly DeliveredStockAdjustment[]
+): Record<MaterialId, MaterialProgress> {
+  if (!adjustments || adjustments.length === 0) return materials;
+
+  let nextMaterials = materials;
+  for (const adjustment of adjustments) {
+    if (!Number.isFinite(adjustment.delta)) continue;
+    const delta = Math.trunc(adjustment.delta);
+    if (delta === 0) continue;
+
+    nextMaterials = updateMaterialRecord(
+      nextMaterials,
+      adjustment.materialId,
+      (current) => ({
+        ...current,
+        deliveredByVendor: {
+          ...current.deliveredByVendor,
+          [adjustment.vendor]: Math.max(
+            0,
+            (current.deliveredByVendor[adjustment.vendor] ?? 0) + delta
+          ),
+        },
+      })
+    );
+  }
+
+  return nextMaterials;
+}
+
 export const useProgressStore = create<ProgressStore>()(
   persist(
     (set) => ({
@@ -119,32 +151,56 @@ export const useProgressStore = create<ProgressStore>()(
           return state;
         }),
 
-      setRecipesCompletedBatch: (recipeIds: RecipeId[], completed: boolean) => {
-        if (recipeIds.length === 0) return;
+      setRecipesCompletedBatch: (
+        recipeIds: RecipeId[],
+        completed: boolean,
+        deliveredAdjustments?: DeliveredStockAdjustment[]
+      ) => {
+        const hasAdjustments = Boolean(
+          deliveredAdjustments && deliveredAdjustments.length > 0
+        );
+        if (recipeIds.length === 0 && !hasAdjustments) return;
 
         set((state) => {
           const nextSet = new Set(state.completedRecipeIds);
-          let changed = false;
+          let recipesChanged = false;
 
           for (const id of recipeIds) {
             if (completed && !nextSet.has(id)) {
               nextSet.add(id);
-              changed = true;
+              recipesChanged = true;
             } else if (!completed && nextSet.has(id)) {
               nextSet.delete(id);
-              changed = true;
+              recipesChanged = true;
             }
           }
 
-          if (!changed) return state;
-          return { completedRecipeIds: Array.from(nextSet) };
+          const nextMaterials = applyDeliveredAdjustments(
+            state.materials,
+            deliveredAdjustments
+          );
+          const materialsChanged = nextMaterials !== state.materials;
+
+          if (!recipesChanged && !materialsChanged) return state;
+
+          return {
+            completedRecipeIds: recipesChanged
+              ? Array.from(nextSet)
+              : state.completedRecipeIds,
+            materials: nextMaterials,
+          };
         });
       },
 
       applyBulkSync: (payload: BulkSyncPayload) => {
+        const hasAdjustments = Boolean(
+          payload.deliveredAdjustments &&
+            payload.deliveredAdjustments.length > 0
+        );
         if (
           payload.completedRecipeIdsToAdd.length === 0 &&
-          payload.deliveredUpdates.length === 0
+          payload.deliveredUpdates.length === 0 &&
+          !hasAdjustments
         ) {
           return;
         }
@@ -155,7 +211,10 @@ export const useProgressStore = create<ProgressStore>()(
             nextCompleted.add(recipeId);
           }
 
-          let nextMaterials = state.materials;
+          let nextMaterials = applyDeliveredAdjustments(
+            state.materials,
+            payload.deliveredAdjustments
+          );
           for (const update of payload.deliveredUpdates) {
             const minCount = sanitizeCount(update.minDelivered);
             if (minCount === 0) continue;

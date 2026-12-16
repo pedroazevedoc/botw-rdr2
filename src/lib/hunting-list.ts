@@ -1,8 +1,10 @@
 import type {
   ConsolidatedMaterialNeed,
+  DeliveredStockAdjustment,
   Material,
   MaterialHuntingStatus,
   MaterialId,
+  MaterialProgress,
   PersistedProgressState,
   Recipe,
   RecipeId,
@@ -271,4 +273,92 @@ export function getRecipeProgress(
     satisfiedIngredientsCount,
     totalIngredientsCount,
   };
+}
+
+/**
+ * Calcula exatamente quanto de cada material não-lendário atualmente entregue
+ * (`deliveredByVendor`) deve ser consumido ao marcar um conjunto de receitas
+ * como fabricadas.
+ *
+ * Regras de domínio (RDR2):
+ * - Materiais lendários (`quality === "legendary"`) nunca são abatidos do estoque,
+ *   pois uma única pele lendária entregue cobre todas as receitas daquele animal.
+ * - Cada material não-lendário só consome até o estoque disponível no vendedor
+ *   (nunca gera saldo negativo nem cria estoque fantasma ao desfazer).
+ */
+export function calculateCraftMaterialConsumption(
+  recipeIds: readonly RecipeId[],
+  recipesById: ReadonlyMap<RecipeId, Recipe>,
+  materialsById: ReadonlyMap<MaterialId, Material>,
+  currentMaterials: Readonly<Record<MaterialId, MaterialProgress>>
+): DeliveredStockAdjustment[] {
+  if (recipeIds.length === 0) return [];
+
+  const availableByKey = new Map<string, number>();
+  const consumedByKey = new Map<
+    string,
+    { materialId: MaterialId; vendor: VendorId; amount: number }
+  >();
+
+  for (const recipeId of recipeIds) {
+    const recipe = recipesById.get(recipeId);
+    if (!recipe) continue;
+
+    for (const ingredient of recipe.ingredients) {
+      if (materialsById.get(ingredient.materialId)?.quality === "legendary") {
+        continue;
+      }
+
+      const key = `${ingredient.materialId}::${recipe.vendor}`;
+      if (!availableByKey.has(key)) {
+        availableByKey.set(
+          key,
+          clampNonNegative(
+            currentMaterials[ingredient.materialId]?.deliveredByVendor?.[
+              recipe.vendor
+            ]
+          )
+        );
+      }
+
+      const available = availableByKey.get(key) ?? 0;
+      const needed = clampNonNegative(ingredient.quantity);
+      const consumed = Math.min(available, needed);
+
+      if (consumed === 0) continue;
+
+      availableByKey.set(key, available - consumed);
+      const existing = consumedByKey.get(key);
+      if (existing) {
+        existing.amount += consumed;
+      } else {
+        consumedByKey.set(key, {
+          materialId: ingredient.materialId,
+          vendor: recipe.vendor,
+          amount: consumed,
+        });
+      }
+    }
+  }
+
+  return Array.from(consumedByKey.values()).map(
+    ({ materialId, vendor, amount }) => ({
+      materialId,
+      vendor,
+      delta: -amount,
+    })
+  );
+}
+
+/**
+ * Inverte os deltas de ajuste de estoque entregue (usado para restaurar exatamente
+ * o estado anterior em ações de Desfazer / Undo).
+ */
+export function invertDeliveredAdjustments(
+  adjustments: readonly DeliveredStockAdjustment[]
+): DeliveredStockAdjustment[] {
+  return adjustments.map((adjustment) => ({
+    ...adjustment,
+    delta: -adjustment.delta,
+  }));
 }

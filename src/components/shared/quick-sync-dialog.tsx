@@ -3,7 +3,13 @@
 import * as React from "react";
 import { ArrowLeft, ArrowRight, Check, CheckCheck, ListChecks } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { MATERIALS, RECIPES, RECIPES_BY_ID } from "@/lib/game-data";
+import {
+  MATERIALS,
+  MATERIALS_BY_ID,
+  RECIPES,
+  RECIPES_BY_ID,
+} from "@/lib/game-data";
+import { calculateCraftMaterialConsumption } from "@/lib/hunting-list";
 import {
   buildBulkSyncPayload,
   getLegendaryAnimalGroups,
@@ -135,7 +141,21 @@ export function QuickSyncDialog({
       materials: structuredClone(materials),
     };
 
-    applyBulkSync(payload);
+    const completedSet = new Set(completedRecipeIds);
+    const newlyCompletedIds = payload.completedRecipeIdsToAdd.filter(
+      (recipeId) => !completedSet.has(recipeId)
+    );
+    const deliveredAdjustments = calculateCraftMaterialConsumption(
+      newlyCompletedIds,
+      RECIPES_BY_ID,
+      MATERIALS_BY_ID,
+      materials
+    );
+
+    applyBulkSync({
+      ...payload,
+      deliveredAdjustments,
+    });
     setOpen(false);
     resetWizard();
 
