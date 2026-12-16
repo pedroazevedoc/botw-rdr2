@@ -1,6 +1,7 @@
 import { getRecipeProgress } from "./hunting-list.ts";
 import type {
   ConsolidatedMaterialNeed,
+  CraftedMaterialSummary,
   DeliveryType,
   Material,
   MaterialHuntingStatus,
@@ -13,9 +14,14 @@ import type {
   VendorId,
 } from "../types/game.ts";
 
+export type HuntingListStatusFilter =
+  | MaterialHuntingStatus
+  | "crafted"
+  | "all";
+
 export interface HuntingListFilterState {
   query: string;
-  status: MaterialHuntingStatus | "all";
+  status: HuntingListStatusFilter;
   quality: MaterialQuality | "all";
   deliveryType: DeliveryType | "all";
   vendor: VendorId | "all";
@@ -47,6 +53,10 @@ export function filterHuntingList(
   filters: HuntingListFilterState,
   matchingMaterialIds: ReadonlySet<MaterialId> | null
 ): ConsolidatedMaterialNeed[] {
+  if (filters.status === "crafted") {
+    return [];
+  }
+
   return needs.filter((need) => {
     if (matchingMaterialIds && !matchingMaterialIds.has(need.materialId)) {
       return false;
@@ -65,6 +75,51 @@ export function filterHuntingList(
     }
 
     const material = materialsById.get(need.materialId);
+    if (!material) return false;
+
+    if (filters.quality !== "all" && material.quality !== filters.quality) {
+      return false;
+    }
+
+    if (
+      filters.deliveryType !== "all" &&
+      material.deliveryType !== filters.deliveryType
+    ) {
+      return false;
+    }
+
+    return true;
+  });
+}
+
+/**
+ * Filtra materiais 100% fabricados para exibição na Lista de Caça.
+ * - Exibidos apenas quando `filters.status === "crafted"` OU quando o usuário
+ *   busca explicitamente por um termo com `filters.status === "all"`.
+ */
+export function filterCraftedMaterials(
+  crafted: readonly CraftedMaterialSummary[],
+  materialsById: ReadonlyMap<MaterialId, Material>,
+  filters: HuntingListFilterState,
+  matchingMaterialIds: ReadonlySet<MaterialId> | null
+): CraftedMaterialSummary[] {
+  const showInAllWithSearch =
+    filters.status === "all" && filters.query.trim().length > 0;
+
+  if (filters.status !== "crafted" && !showInAllWithSearch) {
+    return [];
+  }
+
+  return crafted.filter((item) => {
+    if (matchingMaterialIds && !matchingMaterialIds.has(item.materialId)) {
+      return false;
+    }
+
+    if (filters.vendor !== "all" && !item.vendors.includes(filters.vendor)) {
+      return false;
+    }
+
+    const material = materialsById.get(item.materialId);
     if (!material) return false;
 
     if (filters.quality !== "all" && material.quality !== filters.quality) {
