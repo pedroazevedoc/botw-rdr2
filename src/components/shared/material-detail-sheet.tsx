@@ -14,6 +14,7 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { buildMaterialIssueUrl } from "@/config/site";
 import { MATERIALS_BY_ID, RECIPES } from "@/lib/game-data";
+import { getImpliedLegendaryDeliveries } from "@/lib/hunting-list";
 import { useProgressStore } from "@/store/use-progress-store";
 import type { Locale, MaterialId, Recipe, VendorId } from "@/types/game";
 import { Badge } from "@/components/ui/badge";
@@ -97,6 +98,15 @@ export function MaterialDetailSheet({
 
     return grouped;
   }, [completedRecipeIds, materialId]);
+
+  const impliedLegendaryDeliveries = useMemo(() => {
+    if (material?.quality !== "legendary") return undefined;
+    return getImpliedLegendaryDeliveries(
+      RECIPES,
+      new Set(completedRecipeIds),
+      MATERIALS_BY_ID
+    );
+  }, [completedRecipeIds, material?.quality]);
 
   const inInventory = materialProgress?.inInventory ?? 0;
 
@@ -219,8 +229,16 @@ export function MaterialDetailSheet({
                       material.quality === "legendary"
                         ? Math.max(...entries.map((item) => item.quantity))
                         : entries.reduce((sum, item) => sum + item.quantity, 0);
-                    const delivered =
+                    const explicitDelivered =
                       materialProgress?.deliveredByVendor?.[vendorId] ?? 0;
+                    const impliedDelivered =
+                      impliedLegendaryDeliveries?.get(material.id)?.[
+                        vendorId
+                      ] ?? 0;
+                    const delivered = Math.max(
+                      explicitDelivered,
+                      impliedDelivered
+                    );
 
                     return (
                       <VendorDeliveryControls

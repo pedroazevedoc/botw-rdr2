@@ -141,9 +141,17 @@ export interface BulkDeliveredUpdate {
   minDelivered: number;
 }
 
+export interface DeliveredStockAdjustment {
+  materialId: MaterialId;
+  vendor: VendorId;
+  /** Valor negativo consome estoque entregue; positivo restaura (ex.: Undo). */
+  delta: number;
+}
+
 export interface BulkSyncPayload {
   completedRecipeIdsToAdd: RecipeId[];
   deliveredUpdates: BulkDeliveredUpdate[];
+  deliveredAdjustments?: DeliveredStockAdjustment[];
 }
 
 /** Ações expostas pelo store Zustand de progresso. */
@@ -151,7 +159,11 @@ export interface ProgressActions {
   setHasHydrated: (hydrated: boolean) => void;
   toggleRecipeCompleted: (recipeId: RecipeId) => void;
   setRecipeCompleted: (recipeId: RecipeId, completed: boolean) => void;
-  setRecipesCompletedBatch: (recipeIds: RecipeId[], completed: boolean) => void;
+  setRecipesCompletedBatch: (
+    recipeIds: RecipeId[],
+    completed: boolean,
+    deliveredAdjustments?: DeliveredStockAdjustment[]
+  ) => void;
   applyBulkSync: (payload: BulkSyncPayload) => void;
   incrementInInventory: (materialId: MaterialId, amount?: number) => void;
   decrementInInventory: (materialId: MaterialId, amount?: number) => void;

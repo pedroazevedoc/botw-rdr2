@@ -10,7 +10,11 @@ import {
   RECIPES_BY_ID,
   VENDORS,
 } from "@/lib/game-data";
-import { getImpliedLegendaryDeliveries } from "@/lib/hunting-list";
+import {
+  calculateCraftMaterialConsumption,
+  getImpliedLegendaryDeliveries,
+  invertDeliveredAdjustments,
+} from "@/lib/hunting-list";
 import {
   DEFAULT_CATALOG_FILTERS,
   filterVendorRecipes,
@@ -258,7 +262,14 @@ export function VendorCatalog() {
 
     if (newlyCompletedIds.length === 0) return;
 
-    setRecipesCompletedBatch(newlyCompletedIds, true);
+    const consumption = calculateCraftMaterialConsumption(
+      newlyCompletedIds,
+      RECIPES_BY_ID,
+      MATERIALS_BY_ID,
+      materialsProgress
+    );
+
+    setRecipesCompletedBatch(newlyCompletedIds, true, consumption);
 
     const recipe = RECIPES_BY_ID.get(recipeId);
     if (!recipe) return;
@@ -278,7 +289,11 @@ export function VendorCatalog() {
       actionProps: {
         children: tToast("undo"),
         onClick: () => {
-          setRecipesCompletedBatch(newlyCompletedIds, false);
+          setRecipesCompletedBatch(
+            newlyCompletedIds,
+            false,
+            invertDeliveredAdjustments(consumption)
+          );
           toast.close(id);
         },
       },
@@ -322,7 +337,14 @@ export function VendorCatalog() {
     );
     if (newlyCompletedIds.length === 0) return;
 
-    setRecipesCompletedBatch(newlyCompletedIds, true);
+    const consumption = calculateCraftMaterialConsumption(
+      newlyCompletedIds,
+      RECIPES_BY_ID,
+      MATERIALS_BY_ID,
+      materialsProgress
+    );
+
+    setRecipesCompletedBatch(newlyCompletedIds, true, consumption);
 
     const id = toast.add({
       type: "success",
@@ -333,7 +355,11 @@ export function VendorCatalog() {
       actionProps: {
         children: tToast("undo"),
         onClick: () => {
-          setRecipesCompletedBatch(newlyCompletedIds, false);
+          setRecipesCompletedBatch(
+            newlyCompletedIds,
+            false,
+            invertDeliveredAdjustments(consumption)
+          );
           toast.close(id);
         },
       },
