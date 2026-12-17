@@ -146,8 +146,6 @@ export function CatalogTable({
         id: "category",
         meta: {
           label: tTable("columns.category"),
-          headerClassName: "hidden md:table-cell",
-          cellClassName: "hidden md:table-cell",
         } satisfies DataTableColumnMeta,
         header: ({ column }) => (
           <DataTableColumnHeader
@@ -169,8 +167,6 @@ export function CatalogTable({
         id: "outfitSet",
         meta: {
           label: tTable("columns.outfitSet"),
-          headerClassName: "hidden lg:table-cell",
-          cellClassName: "hidden lg:table-cell",
         } satisfies DataTableColumnMeta,
         header: ({ column }) => (
           <DataTableColumnHeader
@@ -195,8 +191,7 @@ export function CatalogTable({
         id: "ingredients",
         meta: {
           label: tTable("columns.ingredients"),
-          headerClassName: "hidden sm:table-cell",
-          cellClassName: "hidden sm:table-cell whitespace-normal",
+          cellClassName: "whitespace-normal",
         } satisfies DataTableColumnMeta,
         header: ({ column }) => (
           <DataTableColumnHeader
@@ -309,8 +304,8 @@ export function CatalogTable({
         accessorKey: "price",
         meta: {
           label: tTable("columns.price"),
-          headerClassName: "hidden md:table-cell text-right",
-          cellClassName: "hidden md:table-cell text-right tabular-nums",
+          headerClassName: "text-right",
+          cellClassName: "text-right tabular-nums",
         } satisfies DataTableColumnMeta,
         header: ({ column }) => (
           <DataTableColumnHeader
