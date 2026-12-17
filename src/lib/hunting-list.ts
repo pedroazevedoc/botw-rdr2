@@ -447,3 +447,71 @@ export function invertDeliveredAdjustments(
     delta: -adjustment.delta,
   }));
 }
+
+export interface MaterialRecipeEntry {
+  recipe: Recipe;
+  quantity: number;
+}
+
+export interface MaterialRecipesByStatus {
+  pendingByVendor: Map<VendorId, MaterialRecipeEntry[]>;
+  craftedByVendor: Map<VendorId, MaterialRecipeEntry[]>;
+  pendingCount: number;
+  craftedCount: number;
+  totalCount: number;
+}
+
+/**
+ * Agrupa todas as receitas que utilizam um material específico, separando-as
+ * entre pendentes e já fabricadas (ambas agrupadas por vendedor).
+ */
+export function getMaterialRecipesByStatus(
+  recipes: readonly Recipe[],
+  materialId: MaterialId | null,
+  completedRecipeIds: readonly RecipeId[]
+): MaterialRecipesByStatus {
+  const pendingByVendor = new Map<VendorId, MaterialRecipeEntry[]>();
+  const craftedByVendor = new Map<VendorId, MaterialRecipeEntry[]>();
+
+  if (!materialId) {
+    return {
+      pendingByVendor,
+      craftedByVendor,
+      pendingCount: 0,
+      craftedCount: 0,
+      totalCount: 0,
+    };
+  }
+
+  const completedSet = new Set<RecipeId>(completedRecipeIds);
+  let pendingCount = 0;
+  let craftedCount = 0;
+
+  for (const recipe of recipes) {
+    const ingredient = recipe.ingredients.find(
+      (item) => item.materialId === materialId
+    );
+    if (!ingredient) continue;
+
+    const targetMap = completedSet.has(recipe.id)
+      ? craftedByVendor
+      : pendingByVendor;
+    const list = targetMap.get(recipe.vendor) ?? [];
+    list.push({ recipe, quantity: ingredient.quantity });
+    targetMap.set(recipe.vendor, list);
+
+    if (completedSet.has(recipe.id)) {
+      craftedCount += 1;
+    } else {
+      pendingCount += 1;
+    }
+  }
+
+  return {
+    pendingByVendor,
+    craftedByVendor,
+    pendingCount,
+    craftedCount,
+    totalCount: pendingCount + craftedCount,
+  };
+}
