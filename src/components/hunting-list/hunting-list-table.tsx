@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { Fragment, useMemo } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import {
   ArrowRight,
@@ -49,6 +49,7 @@ import type {
   DataTableColumnMeta,
   DataTableFeatures,
 } from "@/components/shared/data-table/features";
+import { QualityBadge } from "@/components/shared/quality-badge";
 
 interface HuntingListTableProps {
   needs: readonly ConsolidatedMaterialNeed[];
@@ -95,6 +96,12 @@ interface RowAction {
   onSelect: () => void;
 }
 
+interface RowActionGroup {
+  id: string;
+  label: string;
+  actions: RowAction[];
+}
+
 export function HuntingListTable({
   needs,
   crafted,
@@ -107,7 +114,6 @@ export function HuntingListTable({
   const locale = useLocale() as Locale;
   const tTable = useTranslations("tableView");
   const tStatus = useTranslations("status");
-  const tQuality = useTranslations("quality");
   const tDelivery = useTranslations("delivery");
   const tVendors = useTranslations("vendors");
 
@@ -116,30 +122,36 @@ export function HuntingListTable({
     [needs, crafted, locale]
   );
 
-  const getRowActions = (
+  const getRowActionGroups = (
     row: HuntingTableRow
-  ): { progressActions: RowAction[]; detailAction: RowAction } => {
-    const progressActions: RowAction[] = [];
+  ): { groups: RowActionGroup[]; detailAction: RowAction } => {
+    const groups: RowActionGroup[] = [];
 
     if (!row.isCrafted) {
       const maxUnits = getMaterialMaxUnits(row.material);
       const isInventoryAtMax =
-        maxUnits !== undefined && row.inInventory + row.totalDelivered >= maxUnits;
+        maxUnits !== undefined &&
+        row.inInventory + row.totalDelivered >= maxUnits;
 
-      progressActions.push({
-        id: "add-horse",
-        label: tTable("addToHorse"),
-        icon: Plus,
-        disabled: isInventoryAtMax,
-        onSelect: () => onIncrementInventory(row.id, maxUnits),
-      });
-
-      progressActions.push({
-        id: "remove-horse",
-        label: tTable("removeFromHorse"),
-        icon: Minus,
-        disabled: row.inInventory === 0,
-        onSelect: () => onDecrementInventory(row.id),
+      groups.push({
+        id: "horse",
+        label: tTable("horseGroupLabel"),
+        actions: [
+          {
+            id: "add-horse",
+            label: tTable("addToHorse"),
+            icon: Plus,
+            disabled: isInventoryAtMax,
+            onSelect: () => onIncrementInventory(row.id, maxUnits),
+          },
+          {
+            id: "remove-horse",
+            label: tTable("removeFromHorse"),
+            icon: Minus,
+            disabled: row.inInventory === 0,
+            onSelect: () => onDecrementInventory(row.id),
+          },
+        ],
       });
 
       for (const vendorId of row.vendors) {
@@ -149,26 +161,31 @@ export function HuntingListTable({
         const isAtMaxDelivered =
           maxUnits !== undefined && vendorNeed.delivered >= maxUnits;
 
-        progressActions.push({
-          id: `deliver-${vendorId}`,
-          label: tTable("deliverToVendor", { vendor: vendorName }),
-          icon: ArrowRight,
-          disabled: row.inInventory === 0 || isAtMaxDelivered,
-          onSelect: () => onDeliverFromInventory(row.id, vendorId, maxUnits),
-        });
-
-        progressActions.push({
-          id: `add-delivered-${vendorId}`,
-          label: tTable("addDeliveredToVendor", { vendor: vendorName }),
-          icon: Plus,
-          disabled: isAtMaxDelivered,
-          onSelect: () => onIncrementDelivered(row.id, vendorId, maxUnits),
+        groups.push({
+          id: `vendor-${vendorId}`,
+          label: `${vendorName} (${vendorNeed.delivered}/${vendorNeed.required})`,
+          actions: [
+            {
+              id: `deliver-${vendorId}`,
+              label: tTable("deliverOneAction"),
+              icon: ArrowRight,
+              disabled: row.inInventory === 0 || isAtMaxDelivered,
+              onSelect: () => onDeliverFromInventory(row.id, vendorId, maxUnits),
+            },
+            {
+              id: `add-delivered-${vendorId}`,
+              label: tTable("addDeliveredAction"),
+              icon: Plus,
+              disabled: isAtMaxDelivered,
+              onSelect: () => onIncrementDelivered(row.id, vendorId, maxUnits),
+            },
+          ],
         });
       }
     }
 
     return {
-      progressActions,
+      groups,
       detailAction: {
         id: "details",
         label: tTable("viewDetails"),
@@ -342,9 +359,7 @@ export function HuntingListTable({
             title={tTable("columns.quality")}
           />
         ),
-        cell: ({ row }) => (
-          <Badge variant="outline">{tQuality(row.original.quality)}</Badge>
-        ),
+        cell: ({ row }) => <QualityBadge quality={row.original.quality} />,
       },
       {
         accessorKey: "deliveryType",
@@ -373,7 +388,7 @@ export function HuntingListTable({
         } satisfies DataTableColumnMeta,
         header: () => <span className="sr-only">{tTable("actionsLabel")}</span>,
         cell: ({ row }) => {
-          const { progressActions, detailAction } = getRowActions(row.original);
+          const { groups, detailAction } = getRowActionGroups(row.original);
           const DetailIcon = detailAction.icon;
 
           return (
@@ -393,13 +408,11 @@ export function HuntingListTable({
                 <MoreHorizontal aria-hidden="true" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-auto min-w-48">
-                {progressActions.length > 0 && (
-                  <>
+                {groups.map((group) => (
+                  <Fragment key={group.id}>
                     <DropdownMenuGroup>
-                      <DropdownMenuLabel>
-                        {tTable("actionsLabel")}
-                      </DropdownMenuLabel>
-                      {progressActions.map((action) => {
+                      <DropdownMenuLabel>{group.label}</DropdownMenuLabel>
+                      {group.actions.map((action) => {
                         const Icon = action.icon;
                         return (
                           <DropdownMenuItem
@@ -414,8 +427,8 @@ export function HuntingListTable({
                       })}
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
-                  </>
-                )}
+                  </Fragment>
+                ))}
                 <DropdownMenuGroup>
                   <DropdownMenuItem onClick={detailAction.onSelect}>
                     <DetailIcon aria-hidden="true" />
@@ -429,7 +442,7 @@ export function HuntingListTable({
       },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [tTable, tStatus, tQuality, tDelivery, tVendors]
+    [tTable, tStatus, tDelivery, tVendors]
   );
 
   return (
@@ -437,20 +450,18 @@ export function HuntingListTable({
       data={rows}
       columns={columns}
       initialSorting={[{ id: "remainingToHunt", desc: true }]}
-      getRowClassName={(row) =>
-        row.isCrafted ? "opacity-75" : undefined
-      }
+      getRowClassName={(row) => (row.isCrafted ? "opacity-75" : undefined)}
       renderRowContextMenu={(row) => {
-        const { progressActions, detailAction } = getRowActions(row);
+        const { groups, detailAction } = getRowActionGroups(row);
         const DetailIcon = detailAction.icon;
 
         return (
           <>
-            {progressActions.length > 0 && (
-              <>
+            {groups.map((group) => (
+              <Fragment key={group.id}>
                 <ContextMenuGroup>
-                  <ContextMenuLabel>{row.name}</ContextMenuLabel>
-                  {progressActions.map((action) => {
+                  <ContextMenuLabel>{group.label}</ContextMenuLabel>
+                  {group.actions.map((action) => {
                     const Icon = action.icon;
                     return (
                       <ContextMenuItem
@@ -465,8 +476,8 @@ export function HuntingListTable({
                   })}
                 </ContextMenuGroup>
                 <ContextMenuSeparator />
-              </>
-            )}
+              </Fragment>
+            ))}
             <ContextMenuGroup>
               <ContextMenuItem onClick={detailAction.onSelect}>
                 <DetailIcon aria-hidden="true" />
