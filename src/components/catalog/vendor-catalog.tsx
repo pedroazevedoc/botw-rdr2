@@ -1,7 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CheckCheck, LayoutGrid, Layers, RotateCcw, SearchX } from "lucide-react";
+import {
+  ChevronsDownUp,
+  ChevronsUpDown,
+  LayoutGrid,
+  Layers,
+  RotateCcw,
+  SearchX,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   getRecipesByVendor,
@@ -58,8 +65,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { toast } from "@/components/ui/toast";
+import { CatalogSection } from "@/components/catalog/catalog-section";
 import { CatalogTable } from "@/components/catalog/catalog-table";
-import { RecipeCard } from "@/components/catalog/recipe-card";
 import { TrapperInfoSheet } from "@/components/catalog/trapper-info-sheet";
 import {
   FilterChipGroup,
@@ -227,6 +234,9 @@ export function VendorCatalog() {
   const [sortBy, setSortBy] =
     useState<CatalogSortOption>(DEFAULT_CATALOG_SORT);
   const [viewMode, setViewMode] = useViewMode("botw-rdr2-view-mode:catalog");
+  const [sectionOpenOverrides, setSectionOpenOverrides] = useState<
+    Record<string, boolean>
+  >({});
   const [selectedMaterialId, setSelectedMaterialId] =
     useState<MaterialId | null>(null);
 
@@ -670,71 +680,99 @@ export function VendorCatalog() {
               onInspectMaterial={setSelectedMaterialId}
             />
           ) : (
-            <div className="flex flex-col gap-8">
-              {recipeGroups.map(({ key, title, items }, index) => {
+            (() => {
+              const hasSearchQuery = filters.query.trim().length > 0;
+              const sectionsWithState = recipeGroups.map((group) => {
                 const sectionState = getSectionBatchState(
-                  items,
+                  group.items,
                   completedRecipeSet
                 );
+                const isOpen = hasSearchQuery
+                  ? true
+                  : (sectionOpenOverrides[group.key] ??
+                    !sectionState.allCompleted);
+                return { group, sectionState, isOpen };
+              });
 
-                return (
-                  <section key={key} className="flex flex-col gap-4">
-                    {index > 0 && <Separator />}
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <h2 className="text-xl font-bold text-foreground">
-                          {title}
-                        </h2>
-                        <Badge variant="secondary" className="tabular-nums">
-                          {sectionState.completedCount}/{sectionState.totalCount}
-                        </Badge>
-                      </div>
+              const allCollapsed = sectionsWithState.every(
+                (section) => !section.isOpen
+              );
 
+              const handleToggleAllSections = () => {
+                const nextOpen = allCollapsed;
+                setSectionOpenOverrides((prev) => {
+                  const next = { ...prev };
+                  for (const { group } of sectionsWithState) {
+                    next[group.key] = nextOpen;
+                  }
+                  return next;
+                });
+              };
+
+              return (
+                <div className="flex flex-col gap-6">
+                  {sectionsWithState.length > 1 && !hasSearchQuery && (
+                    <div className="flex justify-end">
                       <Button
                         type="button"
                         variant="ghost"
                         size="xs"
-                        onClick={() => handleToggleSection(title, items)}
+                        onClick={handleToggleAllSections}
                       >
-                        {sectionState.allCompleted ? (
+                        {allCollapsed ? (
                           <>
-                            <RotateCcw
+                            <ChevronsUpDown
                               data-icon="inline-start"
                               aria-hidden="true"
                             />
-                            <span>{tCatalog("unmarkSectionAll")}</span>
+                            <span>{tCatalog("expandAllSections")}</span>
                           </>
                         ) : (
                           <>
-                            <CheckCheck
+                            <ChevronsDownUp
                               data-icon="inline-start"
                               aria-hidden="true"
                             />
-                            <span>{tCatalog("markSectionAll")}</span>
+                            <span>{tCatalog("collapseAllSections")}</span>
                           </>
                         )}
                       </Button>
                     </div>
+                  )}
 
-                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                      {items.map((recipe) => (
-                        <RecipeCard
-                          key={recipe.id}
-                          recipe={recipe}
+                  <div className="flex flex-col gap-8">
+                    {sectionsWithState.map(
+                      ({ group, sectionState, isOpen }, index) => (
+                        <CatalogSection
+                          key={group.key}
+                          title={group.title}
+                          items={group.items}
+                          isOpen={isOpen}
+                          onOpenChange={(nextOpen) =>
+                            setSectionOpenOverrides((prev) => ({
+                              ...prev,
+                              [group.key]: nextOpen,
+                            }))
+                          }
+                          showDivider={index > 0}
+                          sectionState={sectionState}
                           completedRecipeIds={completedRecipeIds}
                           materialsProgress={materialsProgress}
                           impliedLegendaryDeliveries={
                             impliedLegendaryDeliveries
                           }
-                          onToggleCompleted={handleToggleRecipe}
+                          onToggleSection={() =>
+                            handleToggleSection(group.title, group.items)
+                          }
+                          onToggleRecipe={handleToggleRecipe}
                           onInspectMaterial={setSelectedMaterialId}
                         />
-                      ))}
-                    </div>
-                  </section>
-                );
-              })}
-            </div>
+                      )
+                    )}
+                  </div>
+                </div>
+              );
+            })()
           )}
         </TabsContent>
       </Tabs>

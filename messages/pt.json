@@ -165,7 +165,10 @@
     "standaloneClothingTitle": "Peças Avulsas",
     "saddlesSectionTitle": "Selas",
     "markSectionAll": "Marcar tudo",
-    "unmarkSectionAll": "Desmarcar tudo"
+    "unmarkSectionAll": "Desmarcar tudo",
+    "collapseAllSections": "Recolher todas",
+    "expandAllSections": "Expandir todas",
+    "toggleSectionAria": "Alternar seção {section}"
   },
   "huntingListPage": {
     "title": "Lista de Caça Consolidada",

@@ -165,7 +165,10 @@
     "standaloneClothingTitle": "Non-Set Piece Clothing",
     "saddlesSectionTitle": "Saddles",
     "markSectionAll": "Mark all",
-    "unmarkSectionAll": "Unmark all"
+    "unmarkSectionAll": "Unmark all",
+    "collapseAllSections": "Collapse all",
+    "expandAllSections": "Expand all",
+    "toggleSectionAria": "Toggle {section} section"
   },
   "huntingListPage": {
     "title": "Consolidated Hunting List",
