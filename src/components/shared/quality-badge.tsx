@@ -43,10 +43,7 @@ export function QualityBadge({ quality }: QualityBadgeProps) {
 
   if (quality === "legendary") {
     return (
-      <Badge
-        variant="outline"
-        className="gap-1 border-status-inventory/40 bg-status-inventory/10 text-status-inventory"
-      >
+      <Badge variant="inventory" className="gap-1">
         <Crown className="size-3" aria-hidden="true" />
         <span>{label}</span>
       </Badge>

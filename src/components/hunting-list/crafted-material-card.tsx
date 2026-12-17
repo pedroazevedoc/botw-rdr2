@@ -67,12 +67,7 @@ export function CraftedMaterialCard({
             </div>
           </div>
 
-          <Badge
-            variant="outline"
-            className="border-status-crafted/40 bg-status-crafted/10 text-status-crafted"
-          >
-            {tStatus("completed")}
-          </Badge>
+          <Badge variant="crafted">{tStatus("completed")}</Badge>
         </div>
       </CardHeader>
 

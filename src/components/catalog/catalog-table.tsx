@@ -41,6 +41,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { DataTable } from "@/components/shared/data-table/data-table";
 import { DataTableColumnHeader } from "@/components/shared/data-table/data-table-column-header";
 import type {
@@ -205,17 +210,18 @@ export function CatalogTable({
             <div className="flex max-w-xs flex-wrap items-center gap-1">
               {recipe.ingredients.map((ingredient) => {
                 const material = MATERIALS_BY_ID.get(ingredient.materialId);
+                const matProgress = materialsProgress[ingredient.materialId];
                 const explicitDelivered =
-                  materialsProgress[ingredient.materialId]?.deliveredByVendor?.[
-                    recipe.vendor
-                  ] ?? 0;
+                  matProgress?.deliveredByVendor?.[recipe.vendor] ?? 0;
                 const impliedDelivered =
                   impliedLegendaryDeliveries?.get(ingredient.materialId)?.[
                     recipe.vendor
                   ] ?? 0;
                 const delivered = Math.max(explicitDelivered, impliedDelivered);
+                const inInventory = matProgress?.inInventory ?? 0;
                 const isSatisfied =
                   progressInfo.isCompleted || delivered >= ingredient.quantity;
+                const hasInHorse = !isSatisfied && inInventory > 0;
                 const shownCount = progressInfo.isCompleted
                   ? ingredient.quantity
                   : Math.min(delivered, ingredient.quantity);
@@ -223,22 +229,23 @@ export function CatalogTable({
                   ? material.name[locale]
                   : ingredient.materialId;
 
-                return (
+                const badgeVariant = progressInfo.isCompleted
+                  ? "crafted"
+                  : isSatisfied
+                    ? "delivered"
+                    : hasInHorse
+                      ? "inventory"
+                      : "outline";
+
+                const ingredientButton = (
                   <button
-                    key={ingredient.materialId}
                     type="button"
                     onClick={() => onInspectMaterial(ingredient.materialId)}
                     className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <Badge
-                      variant="outline"
-                      className={cn(
-                        "cursor-pointer gap-1 text-[11px] font-normal hover:border-primary",
-                        isSatisfied &&
-                          (progressInfo.isCompleted
-                            ? "border-status-crafted/40 bg-status-crafted/10 text-status-crafted"
-                            : "border-status-delivered/40 bg-status-delivered/10 text-status-delivered")
-                      )}
+                      variant={badgeVariant}
+                      className="cursor-pointer gap-1 text-[11px] font-normal hover:border-primary"
                     >
                       <span className="max-w-36 truncate">{materialName}</span>
                       <span className="tabular-nums opacity-80">
@@ -246,6 +253,21 @@ export function CatalogTable({
                       </span>
                     </Badge>
                   </button>
+                );
+
+                if (!hasInHorse) {
+                  return (
+                    <span key={ingredient.materialId}>{ingredientButton}</span>
+                  );
+                }
+
+                return (
+                  <Tooltip key={ingredient.materialId}>
+                    <TooltipTrigger render={ingredientButton} />
+                    <TooltipContent>
+                      {tCatalog("inHorseShort", { count: inInventory })}
+                    </TooltipContent>
+                  </Tooltip>
                 );
               })}
             </div>
@@ -269,24 +291,12 @@ export function CatalogTable({
             row.original.progressInfo;
 
           if (isCompleted) {
-            return (
-              <Badge
-                variant="outline"
-                className="border-status-crafted/40 bg-status-crafted/10 text-status-crafted"
-              >
-                {tStatus("completed")}
-              </Badge>
-            );
+            return <Badge variant="crafted">{tStatus("completed")}</Badge>;
           }
 
           if (readyToCraft) {
             return (
-              <Badge
-                variant="outline"
-                className="border-status-delivered/40 bg-status-delivered/10 text-status-delivered"
-              >
-                {tCatalog("readyToCraft")}
-              </Badge>
+              <Badge variant="delivered">{tCatalog("readyToCraft")}</Badge>
             );
           }
 
