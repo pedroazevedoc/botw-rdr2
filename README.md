@@ -71,3 +71,9 @@ Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamen
 - [Arquitetura](docs/architecture.md) — stack, camadas, decisões técnicas e contratos de domínio.
 - [PRD](docs/PRD.md) — requisitos e escopo completo do MVP.
 - [Roadmap](docs/ROADMAP.md) — fases de entrega e progresso.
+
+## Segurança e Licença
+
+- **Segurança:** para reportar vulnerabilidades de forma privada, consulte [SECURITY.md](SECURITY.md).
+- **Licença:** o código-fonte deste projeto está licenciado sob a [MIT License](LICENSE).
+- **Aviso legal:** projeto independente feito por fã para *Red Dead Redemption 2*, sem vínculo oficial com a Rockstar Games ou Take-Two Interactive.

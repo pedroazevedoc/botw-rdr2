@@ -1,6 +1,7 @@
 {
   "name": "botw-rdr2",
   "version": "0.1.1",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "dev": "next dev",
