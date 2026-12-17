@@ -69,13 +69,14 @@ interface HuntingListTableProps {
   ) => void;
 }
 
-const STATUS_BADGE_STYLES: Record<HuntingTableStatus, string> = {
-  missing: "border-status-missing/40 bg-status-missing/10 text-status-missing",
-  "in-inventory":
-    "border-status-inventory/40 bg-status-inventory/10 text-status-inventory",
-  delivered:
-    "border-status-delivered/40 bg-status-delivered/10 text-status-delivered",
-  crafted: "border-status-crafted/40 bg-status-crafted/10 text-status-crafted",
+const STATUS_BADGE_VARIANT: Record<
+  HuntingTableStatus,
+  "missing" | "inventory" | "delivered" | "crafted"
+> = {
+  missing: "missing",
+  "in-inventory": "inventory",
+  delivered: "delivered",
+  crafted: "crafted",
 };
 
 const STATUS_LABEL_KEY: Record<
@@ -234,10 +235,7 @@ export function HuntingListTable({
           />
         ),
         cell: ({ row }) => (
-          <Badge
-            variant="outline"
-            className={STATUS_BADGE_STYLES[row.original.status]}
-          >
+          <Badge variant={STATUS_BADGE_VARIANT[row.original.status]}>
             {tStatus(STATUS_LABEL_KEY[row.original.status])}
           </Badge>
         ),

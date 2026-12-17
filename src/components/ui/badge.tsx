@@ -18,6 +18,14 @@ const badgeVariants = cva(
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
+        missing:
+          "border-status-missing/40 bg-status-missing/10 text-status-missing hover:bg-status-missing/20",
+        inventory:
+          "border-status-inventory/40 bg-status-inventory/10 text-status-inventory hover:bg-status-inventory/20",
+        delivered:
+          "border-status-delivered/40 bg-status-delivered/10 text-status-delivered hover:bg-status-delivered/20",
+        crafted:
+          "border-status-crafted/40 bg-status-crafted/10 text-status-crafted hover:bg-status-crafted/20",
       },
     },
     defaultVariants: {

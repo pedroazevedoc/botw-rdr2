@@ -84,17 +84,11 @@ export function RecipeCard({
           </CardTitle>
 
           {progressInfo.isCompleted ? (
-            <Badge
-              variant="outline"
-              className="shrink-0 border-status-crafted/40 bg-status-crafted/10 text-status-crafted"
-            >
+            <Badge variant="crafted" className="shrink-0">
               {tStatus("completed")}
             </Badge>
           ) : progressInfo.readyToCraft ? (
-            <Badge
-              variant="outline"
-              className="shrink-0 border-status-delivered/40 bg-status-delivered/10 text-status-delivered"
-            >
+            <Badge variant="delivered" className="shrink-0">
               {tCatalog("readyToCraft")}
             </Badge>
           ) : (

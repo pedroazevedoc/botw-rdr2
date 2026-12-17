@@ -31,12 +31,13 @@ interface HuntingMaterialCardProps {
   onDeliverFromInventory: (materialId: MaterialId, vendor: VendorId) => void;
 }
 
-const STATUS_BADGE_STYLES: Record<MaterialHuntingStatus, string> = {
-  missing: "border-status-missing/40 bg-status-missing/10 text-status-missing",
-  "in-inventory":
-    "border-status-inventory/40 bg-status-inventory/10 text-status-inventory",
-  delivered:
-    "border-status-delivered/40 bg-status-delivered/10 text-status-delivered",
+const STATUS_BADGE_VARIANT: Record<
+  MaterialHuntingStatus,
+  "missing" | "inventory" | "delivered"
+> = {
+  missing: "missing",
+  "in-inventory": "inventory",
+  delivered: "delivered",
 };
 
 const STATUS_LABEL_KEY: Record<
@@ -115,7 +116,7 @@ export function HuntingMaterialCard({
             </div>
           </div>
 
-          <Badge variant="outline" className={STATUS_BADGE_STYLES[need.status]}>
+          <Badge variant={STATUS_BADGE_VARIANT[need.status]}>
             {tStatus(STATUS_LABEL_KEY[need.status])}
           </Badge>
         </div>
