@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { QualityBadge } from "@/components/shared/quality-badge";
 import { VendorDeliveryControls } from "@/components/shared/vendor-delivery-controls";
 
 interface HuntingMaterialCardProps {
@@ -60,7 +61,6 @@ export function HuntingMaterialCard({
   const locale = useLocale() as Locale;
   const tPage = useTranslations("huntingListPage");
   const tStatus = useTranslations("status");
-  const tQuality = useTranslations("quality");
   const tDelivery = useTranslations("delivery");
   const tSheet = useTranslations("materialSheet");
 
@@ -105,7 +105,7 @@ export function HuntingMaterialCard({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <Badge variant="outline">{tQuality(material.quality)}</Badge>
+              <QualityBadge quality={material.quality} />
               <Badge variant="secondary">
                 {tDelivery(material.deliveryType)}
               </Badge>
