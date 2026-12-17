@@ -19,6 +19,11 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Separator } from "@/components/ui/separator";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { RecipeCard } from "@/components/catalog/recipe-card";
 
 interface CatalogSectionProps {
@@ -54,6 +59,9 @@ export function CatalogSection({
   onInspectMaterial,
 }: CatalogSectionProps) {
   const tCatalog = useTranslations("catalogPage");
+  const toggleAllLabel = sectionState.allCompleted
+    ? tCatalog("unmarkSectionAll")
+    : tCatalog("markSectionAll");
 
   return (
     <Collapsible
@@ -63,13 +71,13 @@ export function CatalogSection({
     >
       {showDivider && <Separator />}
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2">
         <CollapsibleTrigger
           render={
             <button
               type="button"
               aria-label={tCatalog("toggleSectionAria", { section: title })}
-              className="group/trigger flex min-w-0 items-center gap-2 rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group/trigger flex min-w-0 flex-1 items-center gap-2 rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           }
         >
@@ -80,7 +88,7 @@ export function CatalogSection({
             )}
             aria-hidden="true"
           />
-          <h2 className="truncate text-xl font-bold text-foreground transition-colors group-hover/trigger:text-primary">
+          <h2 className="truncate text-lg font-bold text-foreground transition-colors group-hover/trigger:text-primary sm:text-xl">
             {title}
           </h2>
           <Badge
@@ -91,24 +99,28 @@ export function CatalogSection({
           </Badge>
         </CollapsibleTrigger>
 
-        <Button
-          type="button"
-          variant="ghost"
-          size="xs"
-          onClick={onToggleSection}
-        >
-          {sectionState.allCompleted ? (
-            <>
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                type="button"
+                variant="ghost"
+                size="xs"
+                className="shrink-0"
+                onClick={onToggleSection}
+                aria-label={toggleAllLabel}
+              />
+            }
+          >
+            {sectionState.allCompleted ? (
               <RotateCcw data-icon="inline-start" aria-hidden="true" />
-              <span>{tCatalog("unmarkSectionAll")}</span>
-            </>
-          ) : (
-            <>
+            ) : (
               <CheckCheck data-icon="inline-start" aria-hidden="true" />
-              <span>{tCatalog("markSectionAll")}</span>
-            </>
-          )}
-        </Button>
+            )}
+            <span className="hidden sm:inline">{toggleAllLabel}</span>
+          </TooltipTrigger>
+          <TooltipContent>{toggleAllLabel}</TooltipContent>
+        </Tooltip>
       </div>
 
       <CollapsibleContent>
