@@ -32,6 +32,7 @@ import {
   sortHuntingList,
   type HuntingListSortOption,
 } from "@/lib/sorting";
+import { useViewMode } from "@/hooks/use-view-mode";
 import { useProgressStore } from "@/store/use-progress-store";
 import type {
   DeliveryType,
@@ -52,6 +53,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CraftedMaterialCard } from "@/components/hunting-list/crafted-material-card";
+import { HuntingListTable } from "@/components/hunting-list/hunting-list-table";
 import { HuntingMaterialCard } from "@/components/hunting-list/hunting-material-card";
 import {
   FilterChipGroup,
@@ -64,6 +66,7 @@ import {
   type ActiveFilterBadge,
 } from "@/components/shared/search-filter-bar";
 import { SortSelect, type SortOption } from "@/components/shared/sort-select";
+import { ViewModeToggle } from "@/components/shared/view-mode-toggle";
 
 const MATERIAL_SEARCH_INDEX = createMaterialSearchIndex(MATERIALS);
 
@@ -102,6 +105,9 @@ export function HuntingListBoard() {
   );
   const [sortBy, setSortBy] =
     useState<HuntingListSortOption>(DEFAULT_HUNTING_SORT);
+  const [viewMode, setViewMode] = useViewMode(
+    "botw-rdr2-view-mode:hunting-list"
+  );
   const [selectedMaterialId, setSelectedMaterialId] =
     useState<MaterialId | null>(null);
 
@@ -332,13 +338,18 @@ export function HuntingListBoard() {
           activeFilters={activeFilterBadges}
           hasAnyFilter={hasActiveHuntingFilters(filters)}
           onClearAll={() => setFilters(DEFAULT_HUNTING_FILTERS)}
+          viewModeControl={
+            <ViewModeToggle value={viewMode} onChange={setViewMode} />
+          }
           sortControl={
-            <SortSelect
-              value={sortBy}
-              options={sortOptions}
-              onChange={setSortBy}
-              ariaLabel={tSorting("ariaLabel")}
-            />
+            viewMode === "grid" ? (
+              <SortSelect
+                value={sortBy}
+                options={sortOptions}
+                onChange={setSortBy}
+                ariaLabel={tSorting("ariaLabel")}
+              />
+            ) : undefined
           }
         >
           <FilterChipGroup
@@ -411,6 +422,20 @@ export function HuntingListBoard() {
             </Button>
           </EmptyContent>
         </Empty>
+      ) : viewMode === "table" ? (
+        <HuntingListTable
+          needs={filteredNeeds}
+          crafted={filteredCrafted}
+          onInspectMaterial={setSelectedMaterialId}
+          onIncrementInventory={(id, max) => incrementInInventory(id, 1, max)}
+          onDecrementInventory={decrementInInventory}
+          onIncrementDelivered={(id, vendor, max) =>
+            incrementDelivered(id, vendor, 1, max)
+          }
+          onDeliverFromInventory={(id, vendor, max) =>
+            deliverFromInventory(id, vendor, 1, max)
+          }
+        />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {sortedNeeds.map((need) => {
