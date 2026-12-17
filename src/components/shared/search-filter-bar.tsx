@@ -33,6 +33,7 @@ interface SearchFilterBarProps {
   hasAnyFilter: boolean;
   onClearAll: () => void;
   sortControl?: React.ReactNode;
+  viewModeControl?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -47,6 +48,7 @@ export function SearchFilterBar({
   hasAnyFilter,
   onClearAll,
   sortControl,
+  viewModeControl,
   children,
 }: SearchFilterBarProps) {
   const tFilters = useTranslations("filters");
@@ -65,6 +67,7 @@ export function SearchFilterBar({
 
         <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
           <div className="flex flex-wrap items-center gap-2">
+            {viewModeControl}
             {sortControl}
 
             <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
