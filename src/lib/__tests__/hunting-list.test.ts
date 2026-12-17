@@ -7,6 +7,7 @@ import {
   getHuntingListSummary,
   getImpliedLegendaryDeliveries,
   getMaterialMaxUnits,
+  getMaterialRecipesByStatus,
   getRecipeProgress,
   invertDeliveredAdjustments,
 } from "../hunting-list.ts";
@@ -516,5 +517,29 @@ describe("calculateCraftMaterialConsumption", () => {
       completedRecipeIds: [gatorHat.id],
       vendors: ["trapper"],
     });
+  });
+
+  it("groups recipes by pending and crafted status per vendor in getMaterialRecipesByStatus", () => {
+    const partial = getMaterialRecipesByStatus(
+      SAMPLE_RECIPES,
+      "perfect-buck-pelt",
+      ["tonics-satchel"]
+    );
+    assert.equal(partial.pendingCount, 1);
+    assert.equal(partial.craftedCount, 1);
+    assert.equal(partial.totalCount, 2);
+    assert.equal(partial.craftedByVendor.get("pearson")?.length, 1);
+    assert.equal(partial.pendingByVendor.get("trapper")?.length, 1);
+
+    const allCrafted = getMaterialRecipesByStatus(
+      SAMPLE_RECIPES,
+      "perfect-buck-pelt",
+      ["tonics-satchel", "trapper-buck-vest"]
+    );
+    assert.equal(allCrafted.pendingCount, 0);
+    assert.equal(allCrafted.craftedCount, 2);
+    assert.equal(allCrafted.totalCount, 2);
+    assert.equal(allCrafted.pendingByVendor.size, 0);
+    assert.equal(allCrafted.craftedByVendor.size, 2);
   });
 });
