@@ -11,6 +11,7 @@ import type {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { QualityBadge } from "@/components/shared/quality-badge";
 
 interface CraftedMaterialCardProps {
   item: CraftedMaterialSummary;
@@ -26,7 +27,6 @@ export function CraftedMaterialCard({
   const locale = useLocale() as Locale;
   const tPage = useTranslations("huntingListPage");
   const tStatus = useTranslations("status");
-  const tQuality = useTranslations("quality");
   const tDelivery = useTranslations("delivery");
   const tVendors = useTranslations("vendors");
   const tSheet = useTranslations("materialSheet");
@@ -60,7 +60,7 @@ export function CraftedMaterialCard({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <Badge variant="outline">{tQuality(material.quality)}</Badge>
+              <QualityBadge quality={material.quality} />
               <Badge variant="secondary">
                 {tDelivery(material.deliveryType)}
               </Badge>

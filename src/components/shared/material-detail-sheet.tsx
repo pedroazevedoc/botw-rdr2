@@ -44,6 +44,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { QualityBadge } from "@/components/shared/quality-badge";
 import { VendorDeliveryControls } from "@/components/shared/vendor-delivery-controls";
 
 interface MaterialDetailSheetProps {
@@ -133,7 +134,6 @@ export function MaterialDetailSheet({
   const altLocale: Locale = locale === "pt" ? "en" : "pt";
 
   const tSheet = useTranslations("materialSheet");
-  const tQuality = useTranslations("quality");
   const tDelivery = useTranslations("delivery");
   const tVendors = useTranslations("vendors");
   const tHunting = useTranslations("huntingListPage");
@@ -214,7 +214,7 @@ export function MaterialDetailSheet({
               </SheetTitle>
               <SheetDescription>{material.name[altLocale]}</SheetDescription>
               <div className="flex flex-wrap gap-1.5 pt-1">
-                <Badge variant="outline">{tQuality(material.quality)}</Badge>
+                <QualityBadge quality={material.quality} />
                 <Badge variant="secondary">
                   {tDelivery(material.deliveryType)}
                 </Badge>
