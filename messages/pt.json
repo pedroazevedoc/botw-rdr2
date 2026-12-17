@@ -328,5 +328,43 @@
       "priceAsc": "Menor preço",
       "priceDesc": "Maior preço"
     }
+  },
+  "tableView": {
+    "viewModeAria": "Alternar modo de visualização",
+    "gridLabel": "Grade",
+    "tableLabel": "Tabela",
+    "columnsButton": "Colunas",
+    "toggleColumnsLabel": "Exibir ou ocultar colunas",
+    "rowsPerPage": "Por página",
+    "pageOf": "Página {current} de {total}",
+    "firstPageAria": "Primeira página",
+    "prevPageAria": "Página anterior",
+    "nextPageAria": "Próxima página",
+    "lastPageAria": "Última página",
+    "actionsAria": "Abrir ações de {name}",
+    "actionsLabel": "Ações",
+    "viewDetails": "Ver detalhes do material",
+    "addToHorse": "+1 no cavalo",
+    "removeFromHorse": "-1 no cavalo",
+    "deliverToVendor": "Entregar 1 para {vendor}",
+    "addDeliveredToVendor": "+1 entregue para {vendor}",
+    "inspectIngredientsLabel": "Inspecionar ingredientes",
+    "noOutfitSet": "Avulso",
+    "freePrice": "Grátis",
+    "columns": {
+      "material": "Material",
+      "recipe": "Receita",
+      "category": "Categoria",
+      "outfitSet": "Conjunto",
+      "ingredients": "Materiais",
+      "status": "Status",
+      "remaining": "Faltam",
+      "inHorse": "No cavalo",
+      "delivered": "Entregue",
+      "vendors": "Vendedores",
+      "quality": "Qualidade",
+      "deliveryType": "Entrega",
+      "price": "Preço"
+    }
   }
 }

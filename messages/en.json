@@ -328,5 +328,43 @@
       "priceAsc": "Lowest price",
       "priceDesc": "Highest price"
     }
+  },
+  "tableView": {
+    "viewModeAria": "Switch view mode",
+    "gridLabel": "Grid",
+    "tableLabel": "Table",
+    "columnsButton": "Columns",
+    "toggleColumnsLabel": "Toggle visible columns",
+    "rowsPerPage": "Per page",
+    "pageOf": "Page {current} of {total}",
+    "firstPageAria": "First page",
+    "prevPageAria": "Previous page",
+    "nextPageAria": "Next page",
+    "lastPageAria": "Last page",
+    "actionsAria": "Open actions for {name}",
+    "actionsLabel": "Actions",
+    "viewDetails": "View material details",
+    "addToHorse": "+1 on horse",
+    "removeFromHorse": "-1 on horse",
+    "deliverToVendor": "Deliver 1 to {vendor}",
+    "addDeliveredToVendor": "+1 delivered to {vendor}",
+    "inspectIngredientsLabel": "Inspect ingredients",
+    "noOutfitSet": "Standalone",
+    "freePrice": "Free",
+    "columns": {
+      "material": "Material",
+      "recipe": "Recipe",
+      "category": "Category",
+      "outfitSet": "Set",
+      "ingredients": "Materials",
+      "status": "Status",
+      "remaining": "Left",
+      "inHorse": "On horse",
+      "delivered": "Delivered",
+      "vendors": "Vendors",
+      "quality": "Quality",
+      "deliveryType": "Delivery",
+      "price": "Price"
+    }
   }
 }

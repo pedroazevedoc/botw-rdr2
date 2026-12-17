@@ -33,6 +33,7 @@ import {
   sortCatalogRecipes,
   type CatalogSortOption,
 } from "@/lib/sorting";
+import { useViewMode } from "@/hooks/use-view-mode";
 import { useProgressStore } from "@/store/use-progress-store";
 import type {
   Locale,
@@ -57,6 +58,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { toast } from "@/components/ui/toast";
+import { CatalogTable } from "@/components/catalog/catalog-table";
 import { RecipeCard } from "@/components/catalog/recipe-card";
 import { TrapperInfoSheet } from "@/components/catalog/trapper-info-sheet";
 import {
@@ -69,6 +71,7 @@ import {
   type ActiveFilterBadge,
 } from "@/components/shared/search-filter-bar";
 import { SortSelect, type SortOption } from "@/components/shared/sort-select";
+import { ViewModeToggle } from "@/components/shared/view-mode-toggle";
 
 const VENDOR_CATEGORY_ORDER: Record<VendorId, readonly RecipeCategory[]> = {
   pearson: [
@@ -223,6 +226,7 @@ export function VendorCatalog() {
   );
   const [sortBy, setSortBy] =
     useState<CatalogSortOption>(DEFAULT_CATALOG_SORT);
+  const [viewMode, setViewMode] = useViewMode("botw-rdr2-view-mode:catalog");
   const [selectedMaterialId, setSelectedMaterialId] =
     useState<MaterialId | null>(null);
 
@@ -546,26 +550,28 @@ export function VendorCatalog() {
           <div className="flex flex-wrap items-center gap-2">
             {activeVendor === "trapper" && (
               <>
-                <ToggleGroup
-                  variant="outline"
-                  size="sm"
-                  spacing={0}
-                  value={[trapperGroupBy]}
-                  onValueChange={(values) => {
-                    const next = values[0] as TrapperGroupMode | undefined;
-                    if (next) setTrapperGroupBy(next);
-                  }}
-                  aria-label={tCatalog("groupByLabel")}
-                >
-                  <ToggleGroupItem value="outfitSet">
-                    <Layers data-icon="inline-start" aria-hidden="true" />
-                    <span>{tCatalog("groupByOutfitSet")}</span>
-                  </ToggleGroupItem>
-                  <ToggleGroupItem value="category">
-                    <LayoutGrid data-icon="inline-start" aria-hidden="true" />
-                    <span>{tCatalog("groupByCategory")}</span>
-                  </ToggleGroupItem>
-                </ToggleGroup>
+                {viewMode === "grid" && (
+                  <ToggleGroup
+                    variant="outline"
+                    size="sm"
+                    spacing={0}
+                    value={[trapperGroupBy]}
+                    onValueChange={(values) => {
+                      const next = values[0] as TrapperGroupMode | undefined;
+                      if (next) setTrapperGroupBy(next);
+                    }}
+                    aria-label={tCatalog("groupByLabel")}
+                  >
+                    <ToggleGroupItem value="outfitSet">
+                      <Layers data-icon="inline-start" aria-hidden="true" />
+                      <span>{tCatalog("groupByOutfitSet")}</span>
+                    </ToggleGroupItem>
+                    <ToggleGroupItem value="category">
+                      <LayoutGrid data-icon="inline-start" aria-hidden="true" />
+                      <span>{tCatalog("groupByCategory")}</span>
+                    </ToggleGroupItem>
+                  </ToggleGroup>
+                )}
 
                 <TrapperInfoSheet />
               </>
@@ -596,13 +602,18 @@ export function VendorCatalog() {
             activeFilters={activeFilterBadges}
             hasAnyFilter={hasActiveCatalogFilters(filters)}
             onClearAll={() => setFilters(DEFAULT_CATALOG_FILTERS)}
+            viewModeControl={
+              <ViewModeToggle value={viewMode} onChange={setViewMode} />
+            }
             sortControl={
-              <SortSelect
-                value={sortBy}
-                options={sortOptions}
-                onChange={setSortBy}
-                ariaLabel={tSorting("ariaLabel")}
-              />
+              viewMode === "grid" ? (
+                <SortSelect
+                  value={sortBy}
+                  options={sortOptions}
+                  onChange={setSortBy}
+                  ariaLabel={tSorting("ariaLabel")}
+                />
+              ) : undefined
             }
           >
             <FilterChipGroup
@@ -647,6 +658,17 @@ export function VendorCatalog() {
                 </Button>
               </EmptyContent>
             </Empty>
+          ) : viewMode === "table" ? (
+            <CatalogTable
+              key={activeVendor}
+              vendor={activeVendor}
+              recipes={filteredRecipes}
+              completedRecipeIds={completedRecipeIds}
+              materialsProgress={materialsProgress}
+              impliedLegendaryDeliveries={impliedLegendaryDeliveries}
+              onToggleCompleted={handleToggleRecipe}
+              onInspectMaterial={setSelectedMaterialId}
+            />
           ) : (
             <div className="flex flex-col gap-8">
               {recipeGroups.map(({ key, title, items }, index) => {
