@@ -256,8 +256,8 @@ export function HuntingListTable({
         accessorKey: "inInventory",
         meta: {
           label: tTable("columns.inHorse"),
-          headerClassName: "hidden sm:table-cell text-right",
-          cellClassName: "hidden sm:table-cell text-right tabular-nums",
+          headerClassName: "text-right",
+          cellClassName: "text-right tabular-nums",
         } satisfies DataTableColumnMeta,
         header: ({ column }) => (
           <DataTableColumnHeader
@@ -282,8 +282,8 @@ export function HuntingListTable({
         accessorKey: "totalDelivered",
         meta: {
           label: tTable("columns.delivered"),
-          headerClassName: "hidden sm:table-cell text-right",
-          cellClassName: "hidden sm:table-cell text-right tabular-nums",
+          headerClassName: "text-right",
+          cellClassName: "text-right tabular-nums",
         } satisfies DataTableColumnMeta,
         header: ({ column }) => (
           <DataTableColumnHeader
@@ -304,8 +304,6 @@ export function HuntingListTable({
           item.vendors.map((v) => tVendors(`${v}.name`)).join(", "),
         meta: {
           label: tTable("columns.vendors"),
-          headerClassName: "hidden md:table-cell",
-          cellClassName: "hidden md:table-cell",
         } satisfies DataTableColumnMeta,
         header: ({ column }) => (
           <DataTableColumnHeader
@@ -337,8 +335,6 @@ export function HuntingListTable({
         accessorKey: "quality",
         meta: {
           label: tTable("columns.quality"),
-          headerClassName: "hidden lg:table-cell",
-          cellClassName: "hidden lg:table-cell",
         } satisfies DataTableColumnMeta,
         header: ({ column }) => (
           <DataTableColumnHeader
@@ -354,8 +350,6 @@ export function HuntingListTable({
         accessorKey: "deliveryType",
         meta: {
           label: tTable("columns.deliveryType"),
-          headerClassName: "hidden lg:table-cell",
-          cellClassName: "hidden lg:table-cell",
         } satisfies DataTableColumnMeta,
         header: ({ column }) => (
           <DataTableColumnHeader
