@@ -1,7 +1,7 @@
-import type { ComponentType } from "react";
-import { ArrowRight, BookOpen, Crosshair, Flame, Shield, Tent } from "lucide-react";
+import { ArrowRight, BookOpen, Crosshair } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { MATERIALS, RECIPES, VENDORS } from "@/lib/game-data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,40 +9,35 @@ import {
   CardContent,
   CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { IntroBanner } from "@/components/home/intro-banner";
-import type { VendorId } from "@/types/game";
-
-const VENDOR_CARDS: ReadonlyArray<{
-  id: VendorId;
-  icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
-}> = [
-  { id: "pearson", icon: Tent },
-  { id: "trapper", icon: Flame },
-  { id: "fence", icon: Shield },
-];
+import { HomeContributeSection } from "@/components/home/home-contribute-section";
+import { HomeDashboard } from "@/components/home/home-dashboard";
+import { HomeFeaturesSection } from "@/components/home/home-features-section";
+import { WelcomeDialog } from "@/components/home/welcome-dialog";
 
 export default async function HomePage() {
   const tHome = await getTranslations("home");
-  const tVendors = await getTranslations("vendors");
 
   return (
-    <div className="flex flex-col gap-8">
-      <IntroBanner />
-
-      <Card>
+    <div className="flex flex-col gap-10">
+      <Card className="border-primary/25 bg-card/90">
         <CardHeader className="gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline">{tHome("eyebrow")}</Badge>
-            <Badge variant="secondary">{tHome("phaseBadge")}</Badge>
+            <Badge variant="secondary" className="tabular-nums">
+              {tHome("statsBadge", {
+                recipes: RECIPES.length,
+                materials: MATERIALS.length,
+                vendors: VENDORS.length,
+              })}
+            </Badge>
           </div>
-          <h1 className="max-w-3xl text-2xl font-bold leading-tight text-foreground sm:text-3xl">
+          <h1 className="max-w-3xl text-2xl font-bold leading-tight text-foreground sm:text-4xl">
             {tHome("headline")}
           </h1>
           <CardDescription className="max-w-2xl text-base leading-relaxed sm:text-lg">
-            {tHome("lead")} 
+            {tHome("lead")}
           </CardDescription>
         </CardHeader>
 
@@ -67,51 +62,19 @@ export default async function HomePage() {
               <Crosshair data-icon="inline-start" aria-hidden="true" />
               <span>{tHome("ctaHuntingList")}</span>
             </Button>
+
+            <WelcomeDialog />
           </div>
         </CardContent>
       </Card>
 
+      <HomeDashboard />
+
       <Separator />
 
-      <section className="flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <h2 className="text-2xl font-bold text-foreground">
-            {tHome("quickOverviewTitle")}
-          </h2>
-          <p className="text-sm text-muted-foreground">
-            {tHome("quickOverviewSubtitle")}
-          </p>
-        </div>
+      <HomeFeaturesSection />
 
-        <div className="grid gap-4 md:grid-cols-3">
-          {VENDOR_CARDS.map(({ id, icon: Icon }) => (
-            <Card key={id}>
-              <CardHeader className="gap-2">
-                <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="text-xl">
-                    {tVendors(`${id}.name`)}
-                  </CardTitle>
-                  <span className="flex size-8 items-center justify-center rounded-sm border border-border bg-secondary text-primary">
-                    <Icon className="size-4" aria-hidden={true} />
-                  </span>
-                </div>
-                <CardDescription className="text-xs font-medium uppercase tracking-wider text-primary">
-                  {tVendors(`${id}.role`)}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {tVendors(`${id}.description`)}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <p className="rounded-md border border-dashed border-border bg-card/60 px-4 py-3 text-xs text-muted-foreground">
-          {tHome("phaseNote")}
-        </p>
-      </section>
+      <HomeContributeSection />
     </div>
   );
 }
