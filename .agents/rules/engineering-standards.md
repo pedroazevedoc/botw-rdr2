@@ -27,6 +27,7 @@ Aplique estas diretrizes continuamente em todo código escrito ou refatorado nes
     - Prefira `size-*` em vez de `w-* h-*` para dimensões iguais, e `gap-*` em vez de `space-x-*`/`space-y-*`.
     - Prefira variantes nativas (`variant`, `size`) e tokens semânticos (`bg-card`, `text-muted-foreground`, `text-status-*`) em vez de cores cruas ou overrides manuais de `dark:`.
     - Todo `Sheet`/`Dialog` deve conter `SheetTitle`/`DialogTitle` acessível.
+    - Após adicionar componentes via `npx shadcn@latest add`, revise os arquivos gerados e substitua qualquer `import { cn } from "cn"` por `import { cn } from "@/lib/utils"`.
 - **Zustand v5 (`persist`):**
   - Mantenha seletores granulares para evitar re-renderizações desnecessárias.
   - Sempre proteja leituras persistidas na UI com `hasHydrated` + `Skeleton` consistente no SSR.
@@ -37,3 +38,10 @@ Antes de implementar, corrigir ou refatorar qualquer código que dependa de um f
 1. **Verifique skills disponíveis:** se já houver uma skill instalada para a ferramenta (ex.: `.agents/skills/shadcn`), leia e siga suas instruções rigorosamente. Se não houver, verifique se existe uma skill relevante apenas quando fizer sentido — nunca instale skills automaticamente sem aprovação.
 2. **Consulte a versão exata instalada:** confira a versão em `package.json` e priorize a documentação empacotada (ex.: `node_modules/next/dist/docs/`) e as definições de tipo (`.d.ts`) da biblioteca instalada como fonte da verdade.
 3. **Siga os padrões oficiais:** na ausência de skill local, consulte a documentação oficial da versão em uso antes de escrever código. Prefira sempre as APIs, opções e padrões recomendados pela própria biblioteca em vez de APIs legadas ou workarounds manuais.
+
+## 4. Checklist de Validação Antes de Encerrar Entregas
+Antes de concluir qualquer implementação ou correção de código, valide sempre o que for aplicável:
+- `node --test src/lib/__tests__/*.test.ts` (testes unitários de domínio)
+- `npx tsc --noEmit` (tipagem estrita)
+- `npm run lint` (ESLint sem erros/avisos)
+- `npm run build` (build de produção Next.js)

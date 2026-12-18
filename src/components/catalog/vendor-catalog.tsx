@@ -1,14 +1,27 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { LayoutGrid, Layers, RotateCcw, SearchX } from "lucide-react";
+import {
+  ChevronsDownUp,
+  ChevronsUpDown,
+  LayoutGrid,
+  Layers,
+  RotateCcw,
+  SearchX,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   getRecipesByVendor,
   MATERIALS_BY_ID,
+  RECIPES,
   RECIPES_BY_ID,
   VENDORS,
 } from "@/lib/game-data";
+import {
+  calculateCraftMaterialConsumption,
+  getImpliedLegendaryDeliveries,
+  invertDeliveredAdjustments,
+} from "@/lib/hunting-list";
 import {
   DEFAULT_CATALOG_FILTERS,
   filterVendorRecipes,
@@ -16,7 +29,18 @@ import {
   type CatalogFilterState,
   type CatalogRecipeStatusFilter,
 } from "@/lib/filters";
+import {
+  collectRecipesWithPrerequisites,
+  collectRecipeWithPrerequisites,
+  getSectionBatchState,
+} from "@/lib/quick-sync";
 import { createRecipeSearchIndex, searchRecipeIds } from "@/lib/search";
+import {
+  DEFAULT_CATALOG_SORT,
+  sortCatalogRecipes,
+  type CatalogSortOption,
+} from "@/lib/sorting";
+import { useViewMode } from "@/hooks/use-view-mode";
 import { useProgressStore } from "@/store/use-progress-store";
 import type {
   Locale,
@@ -41,7 +65,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { toast } from "@/components/ui/toast";
-import { RecipeCard } from "@/components/catalog/recipe-card";
+import { CatalogSection } from "@/components/catalog/catalog-section";
+import { CatalogTable } from "@/components/catalog/catalog-table";
 import { TrapperInfoSheet } from "@/components/catalog/trapper-info-sheet";
 import {
   FilterChipGroup,
@@ -52,6 +77,8 @@ import {
   SearchFilterBar,
   type ActiveFilterBadge,
 } from "@/components/shared/search-filter-bar";
+import { SortSelect, type SortOption } from "@/components/shared/sort-select";
+import { ViewModeToggle } from "@/components/shared/view-mode-toggle";
 
 const VENDOR_CATEGORY_ORDER: Record<VendorId, readonly RecipeCategory[]> = {
   pearson: [
@@ -195,6 +222,7 @@ export function VendorCatalog() {
   const tCategories = useTranslations("categories");
   const tSearch = useTranslations("search");
   const tFilters = useTranslations("filters");
+  const tSorting = useTranslations("sorting");
   const tToast = useTranslations("toast");
 
   const [activeVendor, setActiveVendor] = useState<VendorId>("pearson");
@@ -203,6 +231,12 @@ export function VendorCatalog() {
   const [filters, setFilters] = useState<CatalogFilterState>(
     DEFAULT_CATALOG_FILTERS
   );
+  const [sortBy, setSortBy] =
+    useState<CatalogSortOption>(DEFAULT_CATALOG_SORT);
+  const [viewMode, setViewMode] = useViewMode("botw-rdr2-view-mode:catalog");
+  const [sectionOpenOverrides, setSectionOpenOverrides] = useState<
+    Record<string, boolean>
+  >({});
   const [selectedMaterialId, setSelectedMaterialId] =
     useState<MaterialId | null>(null);
 
@@ -211,33 +245,148 @@ export function VendorCatalog() {
     (state) => state.completedRecipeIds
   );
   const materialsProgress = useProgressStore((state) => state.materials);
-  const toggleRecipeCompleted = useProgressStore(
-    (state) => state.toggleRecipeCompleted
-  );
   const setRecipeCompleted = useProgressStore(
     (state) => state.setRecipeCompleted
   );
+  const setRecipesCompletedBatch = useProgressStore(
+    (state) => state.setRecipesCompletedBatch
+  );
+
+  const completedRecipeSet = useMemo(
+    () => new Set(completedRecipeIds),
+    [completedRecipeIds]
+  );
+
+  const impliedLegendaryDeliveries = useMemo(
+    () =>
+      getImpliedLegendaryDeliveries(
+        RECIPES,
+        completedRecipeSet,
+        MATERIALS_BY_ID
+      ),
+    [completedRecipeSet]
+  );
 
   const handleToggleRecipe = (recipeId: RecipeId) => {
-    const wasCompleted = completedRecipeIds.includes(recipeId);
-    toggleRecipeCompleted(recipeId);
+    const wasCompleted = completedRecipeSet.has(recipeId);
 
-    if (!wasCompleted) {
-      const recipe = RECIPES_BY_ID.get(recipeId);
-      if (!recipe) return;
+    if (wasCompleted) {
+      setRecipeCompleted(recipeId, false);
+      return;
+    }
+
+    const idsToComplete = collectRecipeWithPrerequisites(
+      recipeId,
+      RECIPES_BY_ID
+    );
+    const newlyCompletedIds = idsToComplete.filter(
+      (id) => !completedRecipeSet.has(id)
+    );
+
+    if (newlyCompletedIds.length === 0) return;
+
+    const consumption = calculateCraftMaterialConsumption(
+      newlyCompletedIds,
+      RECIPES_BY_ID,
+      MATERIALS_BY_ID,
+      materialsProgress
+    );
+
+    setRecipesCompletedBatch(newlyCompletedIds, true, consumption);
+
+    const recipe = RECIPES_BY_ID.get(recipeId);
+    if (!recipe) return;
+
+    const autoPrereqCount = newlyCompletedIds.length - 1;
+    const title =
+      autoPrereqCount > 0
+        ? tToast("recipeCraftedWithPrereqs", {
+            name: recipe.name[locale],
+            count: autoPrereqCount,
+          })
+        : tToast("recipeCrafted", { name: recipe.name[locale] });
+
+    const id = toast.add({
+      type: "success",
+      title,
+      actionProps: {
+        children: tToast("undo"),
+        onClick: () => {
+          setRecipesCompletedBatch(
+            newlyCompletedIds,
+            false,
+            invertDeliveredAdjustments(consumption)
+          );
+          toast.close(id);
+        },
+      },
+    });
+  };
+
+  const handleToggleSection = (title: string, items: readonly Recipe[]) => {
+    const { allCompleted } = getSectionBatchState(items, completedRecipeSet);
+
+    if (allCompleted) {
+      const idsToUnmark = items
+        .map((r) => r.id)
+        .filter((id) => completedRecipeSet.has(id));
+      if (idsToUnmark.length === 0) return;
+
+      setRecipesCompletedBatch(idsToUnmark, false);
 
       const id = toast.add({
-        type: "success",
-        title: tToast("recipeCrafted", { name: recipe.name[locale] }),
+        type: "info",
+        title: tToast("sectionUnmarked", {
+          section: title,
+          count: idsToUnmark.length,
+        }),
         actionProps: {
           children: tToast("undo"),
           onClick: () => {
-            setRecipeCompleted(recipeId, false);
+            setRecipesCompletedBatch(idsToUnmark, true);
             toast.close(id);
           },
         },
       });
+      return;
     }
+
+    const idsToComplete = collectRecipesWithPrerequisites(
+      items.map((r) => r.id),
+      RECIPES_BY_ID
+    );
+    const newlyCompletedIds = idsToComplete.filter(
+      (id) => !completedRecipeSet.has(id)
+    );
+    if (newlyCompletedIds.length === 0) return;
+
+    const consumption = calculateCraftMaterialConsumption(
+      newlyCompletedIds,
+      RECIPES_BY_ID,
+      MATERIALS_BY_ID,
+      materialsProgress
+    );
+
+    setRecipesCompletedBatch(newlyCompletedIds, true, consumption);
+
+    const id = toast.add({
+      type: "success",
+      title: tToast("sectionMarked", {
+        section: title,
+        count: newlyCompletedIds.length,
+      }),
+      actionProps: {
+        children: tToast("undo"),
+        onClick: () => {
+          setRecipesCompletedBatch(
+            newlyCompletedIds,
+            false,
+            invertDeliveredAdjustments(consumption)
+          );
+          toast.close(id);
+        },
+      },
+    });
   };
 
   const activeVendorRecipes = RECIPES_BY_VENDOR[activeVendor];
@@ -250,6 +399,12 @@ export function VendorCatalog() {
       ...prev,
       category: "all",
     }));
+    if (
+      vendor === "pearson" &&
+      (sortBy === "price-asc" || sortBy === "price-desc")
+    ) {
+      setSortBy(DEFAULT_CATALOG_SORT);
+    }
   };
 
   const matchingRecipeIds = useMemo(
@@ -263,7 +418,8 @@ export function VendorCatalog() {
         activeVendorRecipes,
         { completedRecipeIds, materials: materialsProgress },
         filters,
-        matchingRecipeIds
+        matchingRecipeIds,
+        impliedLegendaryDeliveries
       ),
     [
       activeVendorRecipes,
@@ -271,24 +427,44 @@ export function VendorCatalog() {
       materialsProgress,
       filters,
       matchingRecipeIds,
+      impliedLegendaryDeliveries,
     ]
   );
 
   const recipeGroups = useMemo(() => {
-    if (activeVendor === "trapper" && trapperGroupBy === "outfitSet") {
-      return groupTrapperRecipesByOutfitSet(
-        filteredRecipes,
-        locale,
-        tCatalog("standaloneClothingTitle"),
-        tCatalog("saddlesSectionTitle")
-      );
+    const rawGroups =
+      activeVendor === "trapper" && trapperGroupBy === "outfitSet"
+        ? groupTrapperRecipesByOutfitSet(
+            filteredRecipes,
+            locale,
+            tCatalog("standaloneClothingTitle"),
+            tCatalog("saddlesSectionTitle")
+          )
+        : groupRecipesByCategory(
+            filteredRecipes,
+            activeVendorCategories,
+            (category) => tCategories(category)
+          );
+
+    if (sortBy === "default") {
+      return rawGroups;
     }
 
-    return groupRecipesByCategory(
-      filteredRecipes,
-      activeVendorCategories,
-      (category) => tCategories(category)
-    );
+    const progressSnapshot = {
+      completedRecipeIds,
+      materials: materialsProgress,
+    };
+
+    return rawGroups.map((group) => ({
+      ...group,
+      items: sortCatalogRecipes(
+        group.items,
+        progressSnapshot,
+        sortBy,
+        locale,
+        impliedLegendaryDeliveries
+      ),
+    }));
   }, [
     activeVendor,
     trapperGroupBy,
@@ -297,7 +473,29 @@ export function VendorCatalog() {
     activeVendorCategories,
     tCatalog,
     tCategories,
+    sortBy,
+    completedRecipeIds,
+    materialsProgress,
+    impliedLegendaryDeliveries,
   ]);
+
+  const sortOptions: SortOption<CatalogSortOption>[] = [
+    { value: "default", label: tSorting("catalog.default") },
+    { value: "ready-first", label: tSorting("catalog.readyFirst") },
+    { value: "name-asc", label: tSorting("catalog.nameAsc") },
+    ...(activeVendor !== "pearson"
+      ? [
+          {
+            value: "price-asc" as const,
+            label: tSorting("catalog.priceAsc"),
+          },
+          {
+            value: "price-desc" as const,
+            label: tSorting("catalog.priceDesc"),
+          },
+        ]
+      : []),
+  ];
 
   const completedCount = useMemo(() => {
     const completedSet = new Set(completedRecipeIds);
@@ -362,26 +560,28 @@ export function VendorCatalog() {
           <div className="flex flex-wrap items-center gap-2">
             {activeVendor === "trapper" && (
               <>
-                <ToggleGroup
-                  variant="outline"
-                  size="sm"
-                  spacing={0}
-                  value={[trapperGroupBy]}
-                  onValueChange={(values) => {
-                    const next = values[0] as TrapperGroupMode | undefined;
-                    if (next) setTrapperGroupBy(next);
-                  }}
-                  aria-label={tCatalog("groupByLabel")}
-                >
-                  <ToggleGroupItem value="outfitSet">
-                    <Layers data-icon="inline-start" aria-hidden="true" />
-                    <span>{tCatalog("groupByOutfitSet")}</span>
-                  </ToggleGroupItem>
-                  <ToggleGroupItem value="category">
-                    <LayoutGrid data-icon="inline-start" aria-hidden="true" />
-                    <span>{tCatalog("groupByCategory")}</span>
-                  </ToggleGroupItem>
-                </ToggleGroup>
+                {viewMode === "grid" && (
+                  <ToggleGroup
+                    variant="outline"
+                    size="sm"
+                    spacing={0}
+                    value={[trapperGroupBy]}
+                    onValueChange={(values) => {
+                      const next = values[0] as TrapperGroupMode | undefined;
+                      if (next) setTrapperGroupBy(next);
+                    }}
+                    aria-label={tCatalog("groupByLabel")}
+                  >
+                    <ToggleGroupItem value="outfitSet">
+                      <Layers data-icon="inline-start" aria-hidden="true" />
+                      <span>{tCatalog("groupByOutfitSet")}</span>
+                    </ToggleGroupItem>
+                    <ToggleGroupItem value="category">
+                      <LayoutGrid data-icon="inline-start" aria-hidden="true" />
+                      <span>{tCatalog("groupByCategory")}</span>
+                    </ToggleGroupItem>
+                  </ToggleGroup>
+                )}
 
                 <TrapperInfoSheet />
               </>
@@ -412,6 +612,19 @@ export function VendorCatalog() {
             activeFilters={activeFilterBadges}
             hasAnyFilter={hasActiveCatalogFilters(filters)}
             onClearAll={() => setFilters(DEFAULT_CATALOG_FILTERS)}
+            viewModeControl={
+              <ViewModeToggle value={viewMode} onChange={setViewMode} />
+            }
+            sortControl={
+              viewMode === "grid" ? (
+                <SortSelect
+                  value={sortBy}
+                  options={sortOptions}
+                  onChange={setSortBy}
+                  ariaLabel={tSorting("ariaLabel")}
+                />
+              ) : undefined
+            }
           >
             <FilterChipGroup
               label={tFilters("categoryLabel")}
@@ -436,7 +649,7 @@ export function VendorCatalog() {
                 <EmptyMedia variant="icon">
                   <SearchX aria-hidden="true" />
                 </EmptyMedia>
-                <EmptyTitle className="font-serif text-lg">
+                <EmptyTitle className="text-lg">
                   {tFilters("emptyTitle")}
                 </EmptyTitle>
                 <EmptyDescription>
@@ -455,33 +668,111 @@ export function VendorCatalog() {
                 </Button>
               </EmptyContent>
             </Empty>
+          ) : viewMode === "table" ? (
+            <CatalogTable
+              key={activeVendor}
+              vendor={activeVendor}
+              recipes={filteredRecipes}
+              completedRecipeIds={completedRecipeIds}
+              materialsProgress={materialsProgress}
+              impliedLegendaryDeliveries={impliedLegendaryDeliveries}
+              onToggleCompleted={handleToggleRecipe}
+              onInspectMaterial={setSelectedMaterialId}
+            />
           ) : (
-            <div className="flex flex-col gap-8">
-              {recipeGroups.map(({ key, title, items }, index) => (
-                <section key={key} className="flex flex-col gap-4">
-                  {index > 0 && <Separator />}
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-xl font-bold text-foreground">
-                      {title}
-                    </h2>
-                    <Badge variant="secondary">{items.length}</Badge>
-                  </div>
+            (() => {
+              const hasSearchQuery = filters.query.trim().length > 0;
+              const sectionsWithState = recipeGroups.map((group) => {
+                const sectionState = getSectionBatchState(
+                  group.items,
+                  completedRecipeSet
+                );
+                const isOpen = hasSearchQuery
+                  ? true
+                  : (sectionOpenOverrides[group.key] ??
+                    !sectionState.allCompleted);
+                return { group, sectionState, isOpen };
+              });
 
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {items.map((recipe) => (
-                      <RecipeCard
-                        key={recipe.id}
-                        recipe={recipe}
-                        completedRecipeIds={completedRecipeIds}
-                        materialsProgress={materialsProgress}
-                        onToggleCompleted={handleToggleRecipe}
-                        onInspectMaterial={setSelectedMaterialId}
-                      />
-                    ))}
+              const allCollapsed = sectionsWithState.every(
+                (section) => !section.isOpen
+              );
+
+              const handleToggleAllSections = () => {
+                const nextOpen = allCollapsed;
+                setSectionOpenOverrides((prev) => {
+                  const next = { ...prev };
+                  for (const { group } of sectionsWithState) {
+                    next[group.key] = nextOpen;
+                  }
+                  return next;
+                });
+              };
+
+              return (
+                <div className="flex flex-col gap-6">
+                  {sectionsWithState.length > 1 && !hasSearchQuery && (
+                    <div className="flex justify-end">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="xs"
+                        onClick={handleToggleAllSections}
+                      >
+                        {allCollapsed ? (
+                          <>
+                            <ChevronsUpDown
+                              data-icon="inline-start"
+                              aria-hidden="true"
+                            />
+                            <span>{tCatalog("expandAllSections")}</span>
+                          </>
+                        ) : (
+                          <>
+                            <ChevronsDownUp
+                              data-icon="inline-start"
+                              aria-hidden="true"
+                            />
+                            <span>{tCatalog("collapseAllSections")}</span>
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  )}
+
+                  <div className="flex flex-col gap-8">
+                    {sectionsWithState.map(
+                      ({ group, sectionState, isOpen }, index) => (
+                        <CatalogSection
+                          key={group.key}
+                          title={group.title}
+                          items={group.items}
+                          isOpen={isOpen}
+                          onOpenChange={(nextOpen) =>
+                            setSectionOpenOverrides((prev) => ({
+                              ...prev,
+                              [group.key]: nextOpen,
+                            }))
+                          }
+                          showDivider={index > 0}
+                          sectionState={sectionState}
+                          completedRecipeIds={completedRecipeIds}
+                          materialsProgress={materialsProgress}
+                          impliedLegendaryDeliveries={
+                            impliedLegendaryDeliveries
+                          }
+                          onToggleSection={() =>
+                            handleToggleSection(group.title, group.items)
+                          }
+                          onToggleRecipe={handleToggleRecipe}
+                          onInspectMaterial={setSelectedMaterialId}
+                        />
+                      )
+                    )}
                   </div>
-                </section>
-              ))}
-            </div>
+                </div>
+              );
+            })()
           )}
         </TabsContent>
       </Tabs>

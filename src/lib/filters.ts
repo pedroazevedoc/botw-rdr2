@@ -1,6 +1,7 @@
 import { getRecipeProgress } from "./hunting-list.ts";
 import type {
   ConsolidatedMaterialNeed,
+  CraftedMaterialSummary,
   DeliveryType,
   Material,
   MaterialHuntingStatus,
@@ -13,9 +14,14 @@ import type {
   VendorId,
 } from "../types/game.ts";
 
+export type HuntingListStatusFilter =
+  | MaterialHuntingStatus
+  | "crafted"
+  | "all";
+
 export interface HuntingListFilterState {
   query: string;
-  status: MaterialHuntingStatus | "all";
+  status: HuntingListStatusFilter;
   quality: MaterialQuality | "all";
   deliveryType: DeliveryType | "all";
   vendor: VendorId | "all";
@@ -47,13 +53,21 @@ export function filterHuntingList(
   filters: HuntingListFilterState,
   matchingMaterialIds: ReadonlySet<MaterialId> | null
 ): ConsolidatedMaterialNeed[] {
+  if (filters.status === "crafted") {
+    return [];
+  }
+
   return needs.filter((need) => {
     if (matchingMaterialIds && !matchingMaterialIds.has(need.materialId)) {
       return false;
     }
 
-    if (filters.status !== "all" && need.status !== filters.status) {
-      return false;
+    if (filters.status !== "all") {
+      if (filters.status === "in-inventory") {
+        if (need.inInventory === 0) return false;
+      } else if (need.status !== filters.status) {
+        return false;
+      }
     }
 
     if (filters.vendor !== "all" && !need.byVendor[filters.vendor]) {
@@ -61,6 +75,51 @@ export function filterHuntingList(
     }
 
     const material = materialsById.get(need.materialId);
+    if (!material) return false;
+
+    if (filters.quality !== "all" && material.quality !== filters.quality) {
+      return false;
+    }
+
+    if (
+      filters.deliveryType !== "all" &&
+      material.deliveryType !== filters.deliveryType
+    ) {
+      return false;
+    }
+
+    return true;
+  });
+}
+
+/**
+ * Filtra materiais 100% fabricados para exibição na Lista de Caça.
+ * - Exibidos apenas quando `filters.status === "crafted"` OU quando o usuário
+ *   busca explicitamente por um termo com `filters.status === "all"`.
+ */
+export function filterCraftedMaterials(
+  crafted: readonly CraftedMaterialSummary[],
+  materialsById: ReadonlyMap<MaterialId, Material>,
+  filters: HuntingListFilterState,
+  matchingMaterialIds: ReadonlySet<MaterialId> | null
+): CraftedMaterialSummary[] {
+  const showInAllWithSearch =
+    filters.status === "all" && filters.query.trim().length > 0;
+
+  if (filters.status !== "crafted" && !showInAllWithSearch) {
+    return [];
+  }
+
+  return crafted.filter((item) => {
+    if (matchingMaterialIds && !matchingMaterialIds.has(item.materialId)) {
+      return false;
+    }
+
+    if (filters.vendor !== "all" && !item.vendors.includes(filters.vendor)) {
+      return false;
+    }
+
+    const material = materialsById.get(item.materialId);
     if (!material) return false;
 
     if (filters.quality !== "all" && material.quality !== filters.quality) {
@@ -108,7 +167,11 @@ export function filterVendorRecipes(
   recipes: readonly Recipe[],
   progress: Pick<PersistedProgressState, "completedRecipeIds" | "materials">,
   filters: CatalogFilterState,
-  matchingRecipeIds: ReadonlySet<RecipeId> | null
+  matchingRecipeIds: ReadonlySet<RecipeId> | null,
+  impliedLegendaryDeliveries?: ReadonlyMap<
+    MaterialId,
+    Partial<Record<VendorId, number>>
+  >
 ): Recipe[] {
   return recipes.filter((recipe) => {
     if (matchingRecipeIds && !matchingRecipeIds.has(recipe.id)) {
@@ -120,7 +183,11 @@ export function filterVendorRecipes(
     }
 
     if (filters.status !== "all") {
-      const info = getRecipeProgress(recipe, progress);
+      const info = getRecipeProgress(
+        recipe,
+        progress,
+        impliedLegendaryDeliveries
+      );
       if (filters.status === "completed" && !info.isCompleted) return false;
       if (filters.status === "pending" && info.isCompleted) return false;
       if (filters.status === "ready" && !info.readyToCraft) return false;

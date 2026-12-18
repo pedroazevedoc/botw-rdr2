@@ -135,17 +135,47 @@ export interface PersistedProgressState {
   materials: Record<MaterialId, MaterialProgress>;
 }
 
+export interface BulkDeliveredUpdate {
+  materialId: MaterialId;
+  vendor: VendorId;
+  minDelivered: number;
+}
+
+export interface DeliveredStockAdjustment {
+  materialId: MaterialId;
+  vendor: VendorId;
+  /** Valor negativo consome estoque entregue; positivo restaura (ex.: Undo). */
+  delta: number;
+}
+
+export interface BulkSyncPayload {
+  completedRecipeIdsToAdd: RecipeId[];
+  deliveredUpdates: BulkDeliveredUpdate[];
+  deliveredAdjustments?: DeliveredStockAdjustment[];
+}
+
 /** Ações expostas pelo store Zustand de progresso. */
 export interface ProgressActions {
   setHasHydrated: (hydrated: boolean) => void;
   toggleRecipeCompleted: (recipeId: RecipeId) => void;
   setRecipeCompleted: (recipeId: RecipeId, completed: boolean) => void;
-  incrementInInventory: (materialId: MaterialId, amount?: number) => void;
+  setRecipesCompletedBatch: (
+    recipeIds: RecipeId[],
+    completed: boolean,
+    deliveredAdjustments?: DeliveredStockAdjustment[]
+  ) => void;
+  applyBulkSync: (payload: BulkSyncPayload) => void;
+  incrementInInventory: (
+    materialId: MaterialId,
+    amount?: number,
+    max?: number
+  ) => void;
   decrementInInventory: (materialId: MaterialId, amount?: number) => void;
   incrementDelivered: (
     materialId: MaterialId,
     vendor: VendorId,
-    amount?: number
+    amount?: number,
+    max?: number
   ) => void;
   decrementDelivered: (
     materialId: MaterialId,
@@ -156,7 +186,8 @@ export interface ProgressActions {
   deliverFromInventory: (
     materialId: MaterialId,
     vendor: VendorId,
-    amount?: number
+    amount?: number,
+    maxDelivered?: number
   ) => void;
   setMaterialProgress: (
     materialId: MaterialId,
@@ -207,6 +238,15 @@ export interface ConsolidatedMaterialNeed {
   status: MaterialHuntingStatus;
   pendingRecipeIds: RecipeId[];
   byVendor: Partial<Record<VendorId, VendorMaterialNeed>>;
+}
+
+/** Resumo de um material cujas receitas já foram 100% fabricadas. */
+export interface CraftedMaterialSummary {
+  materialId: MaterialId;
+  /** Total de unidades utilizadas (para lendários, consolidado como 1 por vendedor). */
+  totalUnitsUsed: number;
+  completedRecipeIds: RecipeId[];
+  vendors: VendorId[];
 }
 
 // ---------------------------------------------------------------------------

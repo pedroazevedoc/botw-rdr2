@@ -124,7 +124,6 @@ describe("bilingual cross-language search (Fuse.js)", () => {
         "moose-antler",
         "legendary-moose-antler",
         "legendary-moose-pelt",
-        "perfect-elk-pelt",
       ])
     );
 

@@ -1,6 +1,6 @@
 # Arquitetura — The Best of the West
 
-> Última atualização: 2026-12-13
+> Última atualização: 2026-12-18
 
 ## Stack e Dependências
 
@@ -18,6 +18,7 @@ Extraído de `package.json`:
 | i18n | `next-intl` | `^4.17.2` |
 | Estado & Persistência | `zustand` | `^5.1.0` |
 | Busca Bilíngue | `fuse.js` | `^7.5.0` |
+| Tabelas | `@tanstack/react-table` | `^9.3.1` |
 | Telemetria (Vercel) | `@vercel/analytics` + `@vercel/speed-insights` | `^2.0.1` / `^2.1.1` |
 | Lint & Testes | ESLint (`eslint-config-next`) + `node --test` | `^10` / `16.5.1` |
 
@@ -43,17 +44,17 @@ Extraído de `package.json`:
     │   └── [locale]/
     │       ├── layout.tsx             # Root layout por locale, generateMetadata, fontes, ThemeProvider e NextIntlClientProvider
     │       ├── opengraph-image.tsx    # Imagem Open Graph bilíngue 1200x630 via ImageResponse
-    │       ├── page.tsx               # Página inicial (IntroBanner, overview dos vendedores e atalhos)
+    │       ├── page.tsx               # Página inicial (Hero editorial, WelcomeDialog, HomeDashboard, HomeFeaturesSection e HomeContributeSection)
     │       ├── catalog/page.tsx       # Catálogo por vendedor (VendorCatalog)
     │       └── hunting-list/page.tsx  # Lista de caça consolidada (HuntingListBoard)
     ├── components/
-    │   ├── catalog/                   # VendorCatalog, RecipeCard, TrapperInfoSheet
-    │   ├── home/                      # IntroBanner (recolhível com persistência em localStorage)
-    │   ├── hunting-list/              # HuntingListBoard, HuntingMaterialCard
-    │   ├── layout/                    # SiteHeader, SiteFooter, PageHeader, LocaleSwitcher, ThemeToggle, BackupSheet
+    │   ├── catalog/                   # VendorCatalog, CatalogSection, CatalogTable, RecipeCard, TrapperInfoSheet
+    │   ├── home/                      # WelcomeDialog, HomeDashboard, HomeFeaturesSection, HomeContributeSection
+    │   ├── hunting-list/              # HuntingListBoard, HuntingListTable, HuntingMaterialCard, CraftedMaterialCard
+    │   ├── layout/                    # SiteHeader, SiteFooter, PageHeader, LocaleSwitcher, ThemeToggle, BackupSheet, ScrollToTopButton
     │   ├── providers/                 # ThemeProvider (wrapper de @teispace/next-themes)
-    │   ├── shared/                    # BrandMark, SearchFilterBar, SearchInput, FilterChipGroup, MaterialDetailSheet, VendorDeliveryControls
-    │   └── ui/                        # Componentes shadcn/ui (badge, button, button-group, card, empty, input, input-group, item, separator, sheet, skeleton, tabs, textarea, toast, toggle, toggle-group)
+    │   ├── shared/                    # BrandMark, GitHubIcon, QuickSyncDialog, SearchFilterBar, SearchInput, FilterChipGroup, SortSelect, ViewModeToggle, MetricCard, QualityBadge, MaterialDetailSheet, VendorDeliveryControls, data-table/
+    │   └── ui/                        # Componentes shadcn/ui (badge, button, button-group, card, checkbox, collapsible, context-menu, dialog, dropdown-menu, empty, input, input-group, item, kbd, popover, progress, select, separator, sheet, skeleton, table, tabs, textarea, toast, toggle, toggle-group, tooltip)
     ├── config/
     │   ├── navigation.ts              # Rotas primárias (/catalog, /hunting-list) e helper isRouteActive
     │   └── site.ts                    # URL pública, links, rotas públicas, apoio, verificação Google e buildMaterialIssueUrl
@@ -61,6 +62,8 @@ Extraído de `package.json`:
     │   ├── vendors.json               # Cadastro dos 3 vendedores (pearson, trapper, fence)
     │   ├── materials.json             # 109 materiais bilíngues (caça, lendários e itens únicos)
     │   └── recipes.json               # 165 receitas bilíngues (Pearson: 24, Fence: 18, Trapper: 123)
+    ├── hooks/
+    │   └── use-view-mode.ts           # Preferência Grade/Tabela persistida em localStorage via useSyncExternalStore
     ├── i18n/
     │   ├── routing.ts                 # Locales suportados (pt, en), defaultLocale e localePrefix
     │   ├── request.ts                 # Resolução de locale via next/root-params e carga de messages/
@@ -69,12 +72,16 @@ Extraído de `package.json`:
     │   ├── utils.ts                   # Utilitário cn (clsx + tailwind-merge)
     │   ├── game-data.ts               # Carga tipada dos JSONs e mapas ReadonlyMap por ID
     │   ├── validate-game-data.ts      # Validação pura de IDs, referências, traduções e higiene de dados
+    │   ├── home-dashboard.ts          # Cálculo puro de métricas globais e por vendedor para o dashboard da página inicial
     │   ├── hunting-list.ts            # Lógica pura da Visão Reversa, resumo e progresso de receitas
+    │   ├── quick-sync.ts              # Pré-requisitos recursivos, ações em lote e payload do assistente de progresso
     │   ├── search.ts                  # Índices e busca bilíngue cruzada via Fuse.js (materiais e receitas)
     │   ├── filters.ts                 # Filtros combináveis puros para Lista de Caça e Catálogo
+    │   ├── sorting.ts                 # Ordenação pura da Lista de Caça, materiais fabricados e Catálogo
+    │   ├── table-rows.ts              # Builders puros de linhas para HuntingListTable e CatalogTable
     │   ├── backup.ts                  # Serialização e validação rigorosa de backup local (.json)
     │   ├── metadata.ts                # Builders de Metadata bilíngue (buildBaseMetadata, buildPageMetadata)
-    │   └── __tests__/                 # 5 suítes de testes unitários (backup, filters, hunting-list, search, validate-game-data)
+    │   └── __tests__/                 # 9 arquivos de testes unitários (backup, filters, home-dashboard, hunting-list, quick-sync, search, sorting, table-rows, validate-game-data)
     ├── store/
     │   └── use-progress-store.ts      # Store Zustand com persistência em localStorage e hasHydrated
     └── types/
@@ -85,7 +92,7 @@ Extraído de `package.json`:
 
 - Envolto pelo plugin `createNextIntlPlugin("./src/i18n/request.ts")`.
 - Flags habilitadas: `cacheComponents: true` e `partialPrefetching: true`.
-- `allowedDevOrigins: ["127.0.0.1"]` liberado para desenvolvimento local.
+- `allowedDevOrigins` liberado para desenvolvimento local e em rede (`["127.0.0.1", "192.168.1.11", "192.168.250.60"]`).
 - Loader `@tailwindcss/turbopack` configurado em `turbopack.rules` para arquivos `*.css`.
 
 ## Camadas Implementadas
@@ -100,25 +107,27 @@ Extraído de `package.json`:
 ### 2. UI, Tema e Navegação (`src/components/`, `src/config/`)
 
 - **Design System:** `components.json` usa o estilo `base-nova` (`rsc: true`, `cssVariables: true`) sobre `@base-ui/react` com ícones `lucide-react`.
-- **Tipografia e telemetria:** `Playfair Display` (`--font-editorial`) e `Source Sans 3` (`--font-body`) carregadas como fontes variáveis via `next/font/google` (eliminando preloads não utilizados), além de `<Analytics />` (`@vercel/analytics/next`) e `<SpeedInsights />` (`@vercel/speed-insights/next`) no `src/app/[locale]/layout.tsx`.
+- **Tipografia e telemetria:** `Source Sans 3` (`--font-body`, aplicada em `--font-sans` e `--font-heading`) padroniza toda a interface e `Playfair Display` (`--font-editorial` / `--font-serif`) permanece restrita à identidade da marca — ambas como fontes variáveis via `next/font/google`; `<Analytics />` (`@vercel/analytics/next`) e `<SpeedInsights />` (`@vercel/speed-insights/next`) ficam em `src/app/[locale]/layout.tsx`.
 - **Tema:** `ThemeProvider` (`@teispace/next-themes`, compatível com React 19, `attribute="class"`, `defaultTheme="system"`, `enableSystem`) integrado ao `ThemeToggle` no cabeçalho.
-- **Navegação, marca e rodapé:** `PRIMARY_NAV_ITEMS` (`src/config/navigation.ts`) e `BrandMark` no `SiteHeader` (desktop e menu mobile com `Sheet`); `SiteFooter` exibe selo da marca, aviso legal *fan-made*, créditos, link de feedback e botão opcional de apoio voluntário (`getSupportUrl()` em `src/config/site.ts`).
-- **Módulos de domínio e compartilhados:** `VendorCatalog` (7 categorias no Pearson, alternância categoria/`outfitSet` no Armadilheiro) + `RecipeCard` + `TrapperInfoSheet` (`src/components/catalog/`), `IntroBanner` (`src/components/home/`, persistido em `localStorage` via `useSyncExternalStore` na chave `botw-rdr2-intro-dismissed`), `HuntingListBoard` + `HuntingMaterialCard` (`src/components/hunting-list/`), `BackupSheet` (`src/components/layout/`), `Toast` (`@base-ui/react/toast`, `z-60`) e componentes reutilizáveis em `src/components/shared/` (`BrandMark`, `SearchFilterBar`, `SearchInput`, `FilterChipGroup`, `VendorDeliveryControls` e `MaterialDetailSheet` com link de reporte de erro via `buildMaterialIssueUrl`), protegidos com `Skeleton` enquanto `hasHydrated === false`.
+- **Navegação, marca e rodapé:** `PRIMARY_NAV_ITEMS` (`src/config/navigation.ts`) e `BrandMark` no `SiteHeader` (desktop e menu mobile organizado em seções dentro do `Sheet` lateral); `SiteFooter` exibe selo da marca, aviso legal *fan-made*, créditos, link de feedback e botão opcional de apoio voluntário (`getSupportUrl()` em `src/config/site.ts`); `ScrollToTopButton` (envolvido por `TooltipProvider` no layout) monitora o scroll via `useSyncExternalStore` (limiar de `400px`) respeitando `prefers-reduced-motion`.
+- **Módulos de domínio, tabelas e compartilhados:** `VendorCatalog` + `CatalogSection` (seções colapsáveis com `Collapsible`, auto-colapso em seções 100% concluídas, expansão automática na busca e controle global *Recolher/Expandir todas*) + `CatalogTable` (7 categorias no Pearson, alternância categoria/`outfitSet` no Armadilheiro, ações em lote por seção e auto-conclusão de pré-requisitos) + `RecipeCard` + `TrapperInfoSheet` (`src/components/catalog/`), `WelcomeDialog` (modal interativo de boas-vindas persistido em `localStorage` via `useSyncExternalStore` na chave `botw-rdr2-intro-dismissed`, com atalhos para `QuickSyncDialog`, `BackupSheet` ou início do zero e reabertura por *"Como funciona"*) + `HomeDashboard` (barra `<Progress />` global, 4 `MetricCard`s e cards de progresso por vendedor) + `HomeFeaturesSection` + `HomeContributeSection` (`src/components/home/`), `HuntingListBoard` + `HuntingListTable` + `HuntingMaterialCard` + `CraftedMaterialCard` (`src/components/hunting-list/`), `BackupSheet` (`src/components/layout/`), `Toast` (`@base-ui/react/toast`, `z-60`) e componentes reutilizáveis em `src/components/shared/` (`DataTable` com `@tanstack/react-table` v9, ordenação, paginação e `ContextMenu`/`DropdownMenu` com ações agrupadas por vendedor, `ViewModeToggle` integrado ao hook `useViewMode`, `SortSelect`, `MetricCard` com ícones e popover explicativo, `QualityBadge` com 3 estrelas/coroa, `BrandMark`, `GitHubIcon`, `QuickSyncDialog` em 3 passos com undo via `Toast`, `SearchFilterBar`, `SearchInput` com foco automático em desktop via `pointer: fine`, atalhos `/`, `Ctrl/Cmd+K` e `Esc` + `<Kbd>`, `FilterChipGroup`, `VendorDeliveryControls` e `MaterialDetailSheet` com abas de receitas pendentes/fabricadas e reporte de erro via `buildMaterialIssueUrl`), protegidos com `Skeleton` enquanto `hasHydrated === false`.
 
 ### 3. Dados Estáticos, Domínio Puro e Testes (`src/data/`, `src/lib/`, `src/types/game.ts`)
 
-- **Contratos (`src/types/game.ts`):** define `Material`, `Recipe`, `PersistedProgressState`, `ProgressStore`, `ConsolidatedMaterialNeed` e `ProgressBackupFile` com textos bilíngues (`LocalizedText = Record<"pt" | "en", string>`).
+- **Contratos (`src/types/game.ts`):** define `Material`, `Recipe`, `PersistedProgressState`, `BulkSyncPayload`, `ProgressStore`, `ConsolidatedMaterialNeed` e `ProgressBackupFile` com textos bilíngues (`LocalizedText = Record<"pt" | "en", string>`).
 - **Dados e índices (`src/data/`, `src/lib/game-data.ts`):** expõe `VENDORS`, `MATERIALS`, `RECIPES`, mapas `ReadonlyMap` (`MATERIALS_BY_ID`, `RECIPES_BY_ID`, `VENDORS_BY_ID`) e `getRecipesByVendor`.
 - **Validação (`src/lib/validate-game-data.ts` + `scripts/validate-data.ts`):** verifica unicidade e formato `kebab-case` dos IDs, integridade referencial de `materialId` e `prerequisiteRecipeIds`, completude bilíngue (`pt` e `en`) e higiene de dados (materiais órfãos e nomes duplicados por idioma); executável via `npm run validate:data`.
-- **Visão Reversa (`src/lib/hunting-list.ts`):** funções puras `calculateHuntingList`, `getHuntingListSummary` e `getRecipeProgress` (entregas independentes por vendedor, demanda não acumulativa para materiais `legendary` por vendedor, status `missing` / `in-inventory` / `delivered` e ordenação estável por `totalRequired` + `materialId`).
+- **Dashboard inicial (`src/lib/home-dashboard.ts`):** função pura `calculateHomeDashboard` (`HomeDashboardSummary`, `VendorDashboardProgress`), consolidando progresso global, receitas prontas para fabricar, unidades faltantes, itens no cavalo, materiais fabricados e percentuais por vendedor.
+- **Visão Reversa (`src/lib/hunting-list.ts`):** funções puras `calculateHuntingList`, `calculateCraftedMaterials`, `getHuntingListSummary`, `getRecipeProgress`, `getMaterialRecipesByStatus`, `getImpliedLegendaryDeliveries`, `calculateCraftMaterialConsumption`, `invertDeliveredAdjustments` e `getMaterialMaxUnits` (`LEGENDARY_MAX_UNITS = 1`), cobrindo entregas independentes por vendedor, consumo/estorno de estoque entregue de materiais não-lendários ao fabricar/desmarcar receitas, demanda não acumulativa com inferência automática e teto de 1 unidade para materiais `legendary`, status `missing` / `in-inventory` / `delivered` e ordenação estável por `totalRequired` + `materialId`.
+- **Sincronização rápida e lote (`src/lib/quick-sync.ts`):** funções puras `collectRecipeWithPrerequisites`, `collectRecipesWithPrerequisites`, `getSectionBatchState`, agrupadores (`getLegendaryAnimalGroups`, `getPearsonQuickSyncGroups`, `getTrapperQuickSyncGroups`) e `buildBulkSyncPayload`.
 - **Busca bilíngue (`src/lib/search.ts`):** índices Fuse.js (`createMaterialSearchIndex`, `createRecipeSearchIndex`) e buscas (`searchMaterialIds`, `searchRecipeIds`) com `ignoreDiacritics: true`, `ignoreLocation: true` e `threshold: 0.18`, indexando `pt`/`en` de nomes, animais, aliases, regiões, conjuntos e ingredientes.
-- **Filtros combináveis (`src/lib/filters.ts`):** funções puras `filterHuntingList` (busca + status, qualidade, tipo de entrega e vendedor) e `filterVendorRecipes` (busca + categoria e status `pending`/`ready`/`completed`).
+- **Filtros, ordenação e linhas de tabela (`src/lib/filters.ts`, `sorting.ts`, `table-rows.ts`):** funções puras `filterHuntingList` (busca + status incluindo inventário parcial e `crafted`, qualidade, tipo de entrega e vendedor), `filterVendorRecipes` (busca + categoria e status `pending`/`ready`/`completed`), `sortHuntingList`, `sortCraftedMaterials`, `sortCatalogRecipes`, `buildHuntingTableRows` e `buildCatalogTableRows`.
 - **Backup local (`src/lib/backup.ts`):** funções puras `serializeProgressBackup`, `buildBackupFilename` e `parseProgressBackup` (valida `schemaVersion`, estrutura, vendedores, contadores não negativos e descarta IDs desconhecidos sem corromper o estado atual).
-- **Testes (`src/lib/__tests__/`):** 5 suítes (`backup`, `filters`, `hunting-list`, `search`, `validate-game-data`, 23 testes) executadas com `npm test` via `node --test`.
+- **Testes (`src/lib/__tests__/`):** 9 arquivos (`backup`, `filters`, `home-dashboard`, `hunting-list`, `quick-sync`, `search`, `sorting`, `table-rows`, `validate-game-data`, 48 testes) executados com `npm test` via `node --test`.
 
 ### 4. Estado Persistido (`src/store/use-progress-store.ts`)
 
-- Store Zustand `useProgressStore` com middleware `persist` na chave `botw-rdr2-progress` (`version: 1`).
+- Store Zustand `useProgressStore` com middleware `persist` na chave `botw-rdr2-progress` (`version: 1`), incluindo mutações individuais e em lote (`setRecipesCompleted`, `applyBulkSync`), ajustes atômicos de consumo/estorno no estoque entregue ao concluir/reverter receitas e teto opcional (`maxUnits`) nos contadores de inventário/entrega para materiais lendários.
 - `clientStorage` retorna `undefined` no SSR (`typeof window === "undefined"`), evitando warnings de `localStorage` no Node e mantendo `hasHydrated = false` até `onRehydrateStorage`.
 - `partialize` persiste apenas `version`, `completedRecipeIds` e `materials` (IDs e contadores sanitizados, removendo entradas zeradas).
 

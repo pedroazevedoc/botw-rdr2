@@ -2,6 +2,7 @@
 
 import { Info, Minus, Plus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { getMaterialMaxUnits } from "@/lib/hunting-list";
 import { cn } from "@/lib/utils";
 import type {
   ConsolidatedMaterialNeed,
@@ -16,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { QualityBadge } from "@/components/shared/quality-badge";
 import { VendorDeliveryControls } from "@/components/shared/vendor-delivery-controls";
 
 interface HuntingMaterialCardProps {
@@ -29,12 +31,13 @@ interface HuntingMaterialCardProps {
   onDeliverFromInventory: (materialId: MaterialId, vendor: VendorId) => void;
 }
 
-const STATUS_BADGE_STYLES: Record<MaterialHuntingStatus, string> = {
-  missing: "border-status-missing/40 bg-status-missing/10 text-status-missing",
-  "in-inventory":
-    "border-status-inventory/40 bg-status-inventory/10 text-status-inventory",
-  delivered:
-    "border-status-delivered/40 bg-status-delivered/10 text-status-delivered",
+const STATUS_BADGE_VARIANT: Record<
+  MaterialHuntingStatus,
+  "missing" | "inventory" | "delivered"
+> = {
+  missing: "missing",
+  "in-inventory": "inventory",
+  delivered: "delivered",
 };
 
 const STATUS_LABEL_KEY: Record<
@@ -59,7 +62,6 @@ export function HuntingMaterialCard({
   const locale = useLocale() as Locale;
   const tPage = useTranslations("huntingListPage");
   const tStatus = useTranslations("status");
-  const tQuality = useTranslations("quality");
   const tDelivery = useTranslations("delivery");
   const tSheet = useTranslations("materialSheet");
 
@@ -68,6 +70,9 @@ export function HuntingMaterialCard({
   >;
 
   const materialName = material.name[locale];
+  const maxUnits = getMaterialMaxUnits(material);
+  const isInventoryAtMax =
+    maxUnits !== undefined && need.inInventory + need.totalDelivered >= maxUnits;
 
   return (
     <Card
@@ -85,7 +90,7 @@ export function HuntingMaterialCard({
                 onClick={() => onInspectMaterial(need.materialId)}
                 className="rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <CardTitle className="font-serif text-lg leading-snug underline-offset-4 hover:text-primary hover:underline">
+                <CardTitle className="text-lg leading-snug underline-offset-4 hover:text-primary hover:underline">
                   {materialName}
                 </CardTitle>
               </button>
@@ -101,7 +106,7 @@ export function HuntingMaterialCard({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <Badge variant="outline">{tQuality(material.quality)}</Badge>
+              <QualityBadge quality={material.quality} />
               <Badge variant="secondary">
                 {tDelivery(material.deliveryType)}
               </Badge>
@@ -111,7 +116,7 @@ export function HuntingMaterialCard({
             </div>
           </div>
 
-          <Badge variant="outline" className={STATUS_BADGE_STYLES[need.status]}>
+          <Badge variant={STATUS_BADGE_VARIANT[need.status]}>
             {tStatus(STATUS_LABEL_KEY[need.status])}
           </Badge>
         </div>
@@ -125,7 +130,7 @@ export function HuntingMaterialCard({
             </span>
             <span
               className={cn(
-                "font-serif text-2xl font-bold tabular-nums",
+                "text-2xl font-bold tabular-nums",
                 need.remainingToHunt > 0
                   ? "text-status-missing"
                   : "text-status-delivered"
@@ -157,6 +162,7 @@ export function HuntingMaterialCard({
                 type="button"
                 variant="outline"
                 size="icon-sm"
+                disabled={isInventoryAtMax}
                 onClick={() => onIncrementInventory(need.materialId)}
                 aria-label={tPage("increaseInventoryAria")}
               >
@@ -175,12 +181,20 @@ export function HuntingMaterialCard({
               delivered={vendorNeed.delivered}
               required={vendorNeed.required}
               inInventory={need.inInventory}
+              maxDelivered={maxUnits}
               onDeliverFromInventory={onDeliverFromInventory}
               onDecrementDelivered={onDecrementDelivered}
               onIncrementDelivered={onIncrementDelivered}
             />
           ))}
         </div>
+
+        {material.notes?.[locale] && (
+          <p className="flex items-start gap-1.5 rounded-md bg-muted/50 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+            <Info className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
+            <span>{material.notes[locale]}</span>
+          </p>
+        )}
       </CardContent>
     </Card>
   );

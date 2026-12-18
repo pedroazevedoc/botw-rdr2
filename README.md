@@ -9,7 +9,7 @@ Aplicação web voltada para jogadores de *Red Dead Redemption 2* (Modo Históri
 - **UI & Estilização:** Tailwind CSS 4 + `shadcn/ui` (`base-nova` / `@base-ui/react`) + `lucide-react` + `@teispace/next-themes`
 - **Internacionalização:** `next-intl` (`pt` e `en`)
 - **Estado & Persistência:** Zustand 5 (`persist` via `localStorage`)
-- **Busca Bilíngue:** Fuse.js 7
+- **Busca Bilíngue & Tabelas:** Fuse.js 7 e TanStack Table v9 (`@tanstack/react-table`)
 
 ## Pré-requisitos
 
@@ -31,7 +31,7 @@ Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamen
 ### Variáveis de ambiente opcionais (`.env.example`)
 
 - `NEXT_PUBLIC_SITE_URL`: URL pública usada em tags canônicas, `sitemap.xml`, `robots.txt` e Open Graph (padrão: `https://botw-rdr2.vercel.app`).
-- `NEXT_PUBLIC_SUPPORT_URL`: URL de apoio voluntário (ex.: Buy Me a Coffee); quando definida, exibe o botão discreto no rodapé.
+- `NEXT_PUBLIC_SUPPORT_URL`: URL de apoio voluntário (ex.: Buy Me a Coffee); quando definida, exibe o botão discreto no rodapé e na seção de contribuição da página inicial.
 - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: token de verificação do Google Search Console (meta tag).
 
 ## Scripts disponíveis
@@ -57,8 +57,9 @@ Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamen
     ├── components/        # Layout, providers, shadcn/ui, shared e módulos de domínio (home, catalog, hunting-list)
     ├── config/            # Configuração de navegação, links do projeto e URL pública (navigation.ts, site.ts)
     ├── data/              # Dados estáticos bilíngues (vendors.json, materials.json, recipes.json)
+    ├── hooks/             # Hooks compartilhados no cliente (use-view-mode.ts)
     ├── i18n/              # Roteamento, navegação e request config do next-intl
-    ├── lib/               # Utilitários, validação, Visão Reversa, busca bilíngue, filtros, backup, metadados e testes unitários
+    ├── lib/               # Utilitários, validação, dashboard inicial, Visão Reversa, sincronização rápida, busca bilíngue, filtros, ordenação, tabelas, backup, metadados e testes unitários
     ├── store/             # Store Zustand persistido em localStorage (use-progress-store.ts)
     ├── types/             # Tipagem central de domínio e estado (game.ts)
     └── proxy.ts           # Proxy de detecção e redirecionamento de locale
@@ -70,3 +71,9 @@ Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamen
 - [Arquitetura](docs/architecture.md) — stack, camadas, decisões técnicas e contratos de domínio.
 - [PRD](docs/PRD.md) — requisitos e escopo completo do MVP.
 - [Roadmap](docs/ROADMAP.md) — fases de entrega e progresso.
+
+## Segurança e Licença
+
+- **Segurança:** para reportar vulnerabilidades de forma privada, consulte [SECURITY.md](SECURITY.md).
+- **Licença:** o código-fonte deste projeto está licenciado sob a [MIT License](LICENSE).
+- **Aviso legal:** projeto independente feito por fã para *Red Dead Redemption 2*, sem vínculo oficial com a Rockstar Games ou Take-Two Interactive.
