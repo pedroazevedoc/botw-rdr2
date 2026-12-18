@@ -31,7 +31,7 @@ Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamen
 ### Variáveis de ambiente opcionais (`.env.example`)
 
 - `NEXT_PUBLIC_SITE_URL`: URL pública usada em tags canônicas, `sitemap.xml`, `robots.txt` e Open Graph (padrão: `https://botw-rdr2.vercel.app`).
-- `NEXT_PUBLIC_SUPPORT_URL`: URL de apoio voluntário (ex.: Buy Me a Coffee); quando definida, exibe o botão discreto no rodapé.
+- `NEXT_PUBLIC_SUPPORT_URL`: URL de apoio voluntário (ex.: Buy Me a Coffee); quando definida, exibe o botão discreto no rodapé e na seção de contribuição da página inicial.
 - `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: token de verificação do Google Search Console (meta tag).
 
 ## Scripts disponíveis
@@ -59,7 +59,7 @@ Acesse [http://localhost:3000](http://localhost:3000) (redireciona automaticamen
     ├── data/              # Dados estáticos bilíngues (vendors.json, materials.json, recipes.json)
     ├── hooks/             # Hooks compartilhados no cliente (use-view-mode.ts)
     ├── i18n/              # Roteamento, navegação e request config do next-intl
-    ├── lib/               # Utilitários, validação, Visão Reversa, sincronização rápida, busca bilíngue, filtros, ordenação, tabelas, backup, metadados e testes unitários
+    ├── lib/               # Utilitários, validação, dashboard inicial, Visão Reversa, sincronização rápida, busca bilíngue, filtros, ordenação, tabelas, backup, metadados e testes unitários
     ├── store/             # Store Zustand persistido em localStorage (use-progress-store.ts)
     ├── types/             # Tipagem central de domínio e estado (game.ts)
     └── proxy.ts           # Proxy de detecção e redirecionamento de locale
