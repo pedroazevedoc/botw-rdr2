@@ -31,7 +31,6 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@/components/ui/item";
-import { Separator } from "@/components/ui/separator";
 import { BackupSheet } from "@/components/layout/backup-sheet";
 import { QuickSyncDialog } from "@/components/shared/quick-sync-dialog";
 
