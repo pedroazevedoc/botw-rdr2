@@ -33,7 +33,7 @@ export default async function HomePage() {
               })}
             </Badge>
           </div>
-          <h1 className="max-w-3xl text-2xl font-bold leading-tight text-foreground sm:text-4xl">
+          <h1 className="max-w-3xl text-2xl font-bold leading-tight text-foreground sm:text-3xl">
             {tHome("headline")}
           </h1>
           <CardDescription className="max-w-2xl text-base leading-relaxed sm:text-lg">
